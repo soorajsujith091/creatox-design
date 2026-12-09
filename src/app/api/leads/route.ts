@@ -1,8 +1,31 @@
 import { NextResponse } from "next/server";
+import { configured, laravel, sameOrigin } from "@/lib/cms/server";
 import fs from "fs";
 import path from "path";
 
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === "production") {
+    if (!sameOrigin(request)) {
+      return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+    }
+    if (!configured()) {
+      return NextResponse.json({ error: "Enquiries are temporarily unavailable. Please email hello@creatoxdesigns.com." }, { status: 503 });
+    }
+    if (Number(request.headers.get("content-length")) > 20000) {
+      return NextResponse.json({ error: "Message is too long." }, { status: 413 });
+    }
+    try {
+      const response = await laravel("/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(await request.json()),
+      });
+      return NextResponse.json(await response.json(), { status: response.status });
+    } catch {
+      return NextResponse.json({ error: "Unable to send your enquiry. Please try again shortly." }, { status: 503 });
+    }
+  }
+
   try {
     const body = await request.json();
     if (!body.name || !body.email || !body.message) {

@@ -29,7 +29,7 @@ export async function GET(request: Request) {
     }
 
     // In preview mode, allow reading drafts if logged in or viewing in CMS preview
-    const content = preview && isAuth()
+    const content = process.env.NODE_ENV !== "production" && preview && isAuth()
       ? (pageData.draft || pageData.published || {})
       : (pageData.published || {});
 
