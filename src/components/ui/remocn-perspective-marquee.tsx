@@ -39,9 +39,10 @@ export function PerspectiveMarquee({ items, rotateY = -28, rotateX = 8, perspect
         {[...items, ...items, ...items].map((item, index) => {
           const center = index * itemWidth + itemWidth / 2 + offset;
           const distance = Math.min(1, Math.abs((center - 600) / 600));
-          return <div key={`${index}-${item.name}`} style={{ width: itemWidth, flexShrink: 0, padding: "0 18px", filter: `blur(${distance * 3}px)`, opacity: 1 - distance * .3 }}>
-            <div style={{ height: 112, background: "#fff", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", padding: 18 }}>
-              <PageNativeImage field="87a7c7ac9_1" section="remocn perspective marquee" src={`/images/${item.file}`} alt={item.name} width={168} height={76} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+          const edgeBlur = distance > 0.88 ? (distance - 0.88) * 6 : 0;
+          return <div key={`${index}-${item.name}`} style={{ width: itemWidth, flexShrink: 0, padding: "0 14px", filter: edgeBlur > 0 ? `blur(${edgeBlur.toFixed(1)}px)` : "none", opacity: Math.max(0.4, 1 - distance * 0.4) }}>
+            <div style={{ height: 112, background: "#ffffff", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 20px", boxShadow: "0 8px 24px rgba(0, 0, 0, 0.06)", border: "1px solid rgba(0, 0, 0, 0.05)" }}>
+              <PageNativeImage field="87a7c7ac9_1" section="remocn perspective marquee" src={`/images/${item.file}`} alt={item.name} width={180} height={80} style={{ width: "100%", height: "100%", maxHeight: 72, objectFit: "contain" }} />
             </div>
           </div>;
         })}

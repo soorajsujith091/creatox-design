@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 /* cms-native-links */
 import { PageAnchor } from "@/components/cms/PageContent";
@@ -12,10 +12,10 @@ import { projects } from "@/data/projects";
 import { projectCoverImages } from "@/data/project-cover-images";
 import "./works-wheel-section.css";
 
-const featuredProjects = projects.slice(0, 3);
+const featuredProjects = projects;
 const images = featuredProjects.map(project => ({
   src: projectCoverImages[project.id] ?? project.image,
-  alt: `${project.title} illustrative concept cover`,
+  alt: `${project.title} project showcase`,
 }));
 
 export function WorksWheelSection() {

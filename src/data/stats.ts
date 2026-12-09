@@ -1,3 +1,5 @@
+import studioData from "@/data/website/studio.json";
+
 export interface Stat {
   value: string;
   numericValue: number;
@@ -41,48 +43,49 @@ export const badges: string[] = [
 export const socialLinks = [
   {
     name: "Instagram",
-    url: "https://www.instagram.com/creatoxdesigns/",
+    url: studioData.socialLinks.instagram,
     icon: "Instagram",
   },
   {
     name: "Facebook",
-    url: "https://www.facebook.com/creatoxdesigns",
+    url: studioData.socialLinks.facebook,
     icon: "Facebook",
   },
   {
     name: "YouTube",
-    url: "https://www.youtube.com/@creatoxdesigns",
+    url: studioData.socialLinks.youtube,
     icon: "Youtube",
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/company/creatoxdesigns/",
+    url: studioData.socialLinks.linkedin,
     icon: "Linkedin",
   },
   {
     name: "Pinterest",
-    url: "https://in.pinterest.com/creatoxdesigns/",
+    url: studioData.socialLinks.pinterest,
     icon: "PinIcon",
   },
   {
     name: "Behance",
-    url: "https://www.behance.net/creatoxdesigns",
+    url: studioData.socialLinks.behance,
     icon: "Palette",
   },
 ];
 
 export const companyInfo = {
-  name: "Creatox Designs",
-  tagline: "Crafting designs and brands with love ❤ since 2019",
-  phone1: "+91 80860 82 888",
-  phone2: "+91 96138 82 888",
-  email: "hello@creatoxdesigns.com",
-  address: "3rd Floor, CCRB Complex, Melechovva, Kannur 670006, Kerala, India",
-  addressShort: "Kannur, Kerala",
-  established: "2019",
-  directorName: "Sreya Mithun",
-  directorImage:
-    "https://creatoxdesigns.com/wp-content/uploads/2026/02/compressed_420044430_-removebg-preview-300x300.png",
+  name: studioData.name,
+  tagline: studioData.tagline,
+  phone1: studioData.phone1,
+  phone2: studioData.phone2,
+  whatsapp: studioData.whatsapp || studioData.phone1,
+  email: studioData.email,
+  address: studioData.address,
+  addressShort: studioData.addressShort,
+  hours: studioData.hours || "Monday–Saturday: 9:30 am – 6:00 pm IST",
+  established: studioData.established,
+  directorName: studioData.directorName,
+  directorImage: studioData.directorImage,
 };
 
 export const footerServices = [
@@ -101,7 +104,7 @@ export const footerCompany = [
   { name: "About Us", link: "/about-us/" },
   { name: "Case Studies", link: "/case-studies/" },
   { name: "Expo 2025", link: "/grand-malabar-expo/" },
-  { name: "Projects", link: "/projects/" },
+  { name: "Works", link: "/projects/" },
   { name: "Life@Creatox", link: "/lifecreatox/" },
   { name: "Careers", link: "/career/" },
   { name: "Blog", link: "/blog/" },

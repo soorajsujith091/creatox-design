@@ -7,7 +7,7 @@ export function CmsImage({ slot, ...props }: ImageProps & { slot: string }) {
   const [override, setOverride] = useState<string>();
   useEffect(() => {
     let active = true;
-    imageRequest ??= fetch("/api/images").then(response => response.ok ? response.json() : {}).catch(() => ({}));
+    imageRequest ??= fetch("/api/images/", { cache: "no-store" }).then(response => response.ok ? response.json() : {}).catch(() => ({}));
     imageRequest.then(images => { if (active && images[slot]) setOverride(images[slot]); });
     return () => { active = false; };
   }, [slot]);

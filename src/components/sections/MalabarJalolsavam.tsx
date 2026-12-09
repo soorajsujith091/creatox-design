@@ -4,6 +4,7 @@
 import { PageAnchor } from "@/components/cms/PageContent";
 /* cms-page-fields */
 import { PageImage, PageText } from "@/components/cms/PageContent";
+import { CmsImage } from "@/components/CmsImage";
 
 import { ParallaxScrollFeature } from "../ui/parallax-scroll-feature-section";
 import { ArrowUpRight } from "lucide-react";
@@ -17,7 +18,7 @@ export function MalabarJalolsavam() {
   return (
     <section className="malabar-feature jalolsavam-feature site-gutter" aria-labelledby="jalolsavam-heading">
       <ParallaxScrollFeature reverse media={<div className="malabar-main-image jalolsavam-main-image malabar-reveal">
-          <PageImage field="4e08fb364_1" section="Malabar Jalolsavam" src={campaignImage} alt="Creatox campaign for Malabar Jalolsavam 2026, featuring snake boats, social media creatives and 5 million plus views" fill sizes="(max-width: 767px) 100vw, 42vw" />
+          <CmsImage slot="malabar_jalolsavam" src={campaignImage} alt="Creatox campaign for Malabar Jalolsavam 2026, featuring snake boats, social media creatives and 5 million plus views" fill sizes="(max-width: 767px) 100vw, 42vw" />
           <span className="malabar-image-caption"><PageText field="4e08fb364_2" section="Malabar Jalolsavam" label="Text">{"MALABAR JALOLSAVAM / 2026"}</PageText></span>
         </div>}>
 

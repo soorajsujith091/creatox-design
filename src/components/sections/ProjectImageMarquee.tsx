@@ -25,9 +25,9 @@ export function ProjectImageMarquee() {
         cards={cards}
         angle={-18}
         baseSpeed={240}
-        className="h-[480px] bg-[#0a0a0a] md:h-[680px]"
+        className="h-[480px] bg-[#080608] md:h-[680px]"
         cardClassName="h-[180px] w-[240px] rounded-xl md:h-[260px] md:w-[360px]"
-        fadeClassName="from-[#0a0a0a] dark:from-[#0a0a0a]"
+        fadeClassName="from-[#080608] dark:from-[#080608]"
       />
     </section>
   );

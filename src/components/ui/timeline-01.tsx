@@ -8,8 +8,9 @@ const timelineData: TimelineItem[] = [
   {
     title: "GRAND MALABAR EXPO", heading: "Bringing people and brands together.", date: "2025",
     description: "As the official social media partner for Grand Malabar Expo 2025, Creatox helped the event connect with audiences through creative content, digital campaigns and continuous visitor engagement.",
-    image: "https://creatoxdesigns.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-24-at-5.15.02-PM.jpeg",
-    imageAlt: "Grand Malabar Expo 2025 event", fallbackImage: "/images/project-sports-concept.png",
+    image: "/images/expo-celebration-aaha-armaadam.webp",
+    video: "/videos/grand-malabar-expo.mp4",
+    imageAlt: "Grand Malabar Expo 2025 event", fallbackImage: "/images/expo-creatox-21m-reach.jpg",
     href: "/grand-malabar-expo/", linkLabel: "Explore the partnership",
     stats: [{ label: "Happy visitors", value: "1L+" }, { label: "Views", value: "21M+" }],
   },

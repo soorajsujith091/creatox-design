@@ -5,19 +5,24 @@
 .agency-history-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-color:#DC0208 #191919;scrollbar-width:thin}
 .agency-history-viewport:focus-visible{outline:2px solid #ff6b87;outline-offset:-4px}
 .agency-history-track{display:flex;align-items:center;gap:64px;width:max-content;padding:8px clamp(20px,4vw,80px) 24px;will-change:transform}
-.agency-history-intro{width:340px;flex-shrink:0}
+.agency-history-intro,.agency-history-outro{width:340px;flex-shrink:0}
 .agency-history-image{position:relative;height:260px;border-radius:16px;overflow:hidden;background:#171717}.agency-history-image img{object-fit:cover}
-.agency-history-intro h2{font-family:var(--font-heading),sans-serif;font-size:38px;font-weight:500;line-height:1.08;letter-spacing:-.04em;margin-top:24px}.agency-history-intro h2 span{color:#999}
+.agency-history-intro h2{font-family:var(--font-heading),sans-serif;font-size:38px;font-weight:500;line-height:1.08;letter-spacing:-.04em;margin-top:0}.agency-history-intro h2 span{color:#999}
 .agency-history-milestones{position:relative;display:flex;height:440px;list-style:none;padding:0;margin:0}
 .agency-history-rail{position:absolute;top:50%;height:1px;left:0;right:0;background:#ffffff25}
 .agency-history-progress{height:100%;width:100%;background:#DC0208;transform-origin:left}
 .agency-history-item{position:relative;width:300px;flex-shrink:0;padding-inline:24px}
+.agency-history-item.has-media{width:580px}
 .agency-history-copy{position:absolute;left:24px;right:32px}
+.agency-history-item.has-media .agency-history-copy{display:flex;align-items:flex-start;gap:20px;right:24px}
+.agency-history-copy-text{flex:1;min-width:0}
 .agency-history-item.is-top .agency-history-copy{top:0}
 .agency-history-item.is-bottom .agency-history-copy{top:calc(50% + 48px)}
 .agency-history-year{font-family:var(--font-heading),sans-serif;color:#DC0208;font-size:40px;line-height:1;letter-spacing:-.04em}
 .agency-history-copy h3{font-family:var(--font-heading),sans-serif;font-size:22px;font-weight:500;line-height:1.15;margin:12px 0}
 .agency-history-copy p{font-size:14px;line-height:1.65;color:#aaa}
+.agency-history-milestone-media{position:relative;width:280px;height:205px;flex-shrink:0;border-radius:14px;overflow:hidden;background:#171717;border:1px solid #ffffff1c}
+.agency-history-milestone-media img{object-fit:cover;object-position:center 20%}
 .agency-history-stem{position:absolute;left:0;width:1px;height:calc(50% - 16px);background:#DC020880}
 .is-top .agency-history-stem{top:16px}.is-bottom .agency-history-stem{top:50%}
 .agency-history-dot{position:absolute;left:-5px;top:calc(50% - 5px);width:11px;height:11px;background:#DC0208;border-radius:50%;box-shadow:0 0 0 5px #DC020815}
@@ -27,13 +32,15 @@
   .agency-history-header{align-items:flex-start;flex-direction:column;margin-bottom:28px}
   .agency-history-track{display:block;width:auto;padding-bottom:0;will-change:auto}
   .agency-history-intro{width:100%;max-width:520px;margin-bottom:40px}
+  .agency-history-outro{width:100%;max-width:520px;margin-top:40px}
   .agency-history-image{height:auto;aspect-ratio:1.35}
   .agency-history-intro h2{font-size:32px}
   .agency-history-milestones{height:auto;display:block;margin-left:6px}
   .agency-history-rail{left:0;top:0;bottom:0;width:1px;height:auto;right:auto}
-  .agency-history-item{width:auto;padding:0 0 36px 28px}
+  .agency-history-item,.agency-history-item.has-media{width:auto;padding:0 0 36px 28px}
   .agency-history-item:last-child{padding-bottom:0}
-  .agency-history-item .agency-history-copy{position:static}
+  .agency-history-item .agency-history-copy,.agency-history-item.has-media .agency-history-copy{position:static;flex-direction:column;gap:14px}
+  .agency-history-milestone-media{width:100%;height:auto;aspect-ratio:1.45}
   .agency-history-stem{display:none}
   .agency-history-dot{top:12px}
   .agency-history-year{font-size:34px}

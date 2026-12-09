@@ -16,7 +16,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['Facebook', 'Content planning, brand communication and community engagement supported by monthly analysis.'], ['Instagram', 'Visually engaging content that introduces your brand and helps followers explore your offering.'], ['LinkedIn', 'Company updates, relevant insights and business communication for professional audiences.'], ['YouTube', 'Channel management with attention to your video presence, engagement and audience.']]),
     process: items([['Plan the channel strategy', 'Align your platform presence with the audience you want to reach.'], ['Create consistent content', 'Develop relevant visual and written content for each channel.'], ['Engage & review', 'Support community interaction and review monthly channel performance.']]),
     faqs: [faq('Which platforms can you manage?', 'The service covers Facebook, Instagram, LinkedIn and YouTube.'), faq('Does management include reporting?', 'Monthly analysis and reporting are part of the social media management offering.')],
-    image: '/images/Robotic Hands and Glowing Starburst Emblem.png', source: 'https://creatoxdesigns.com/service/social-media-management/',
+    image: '/images/desham-brings-social-media.jpg', source: 'https://creatoxdesigns.com/service/social-media-management/',
   },
   {
     slug: 'ads-and-campaigns', title: 'Ads & Campaigns', kicker: 'Creative agency defined by ideas',
@@ -43,7 +43,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['Google Ads', 'Search, Display and Shopping campaigns for different stages of customer discovery.'], ['Meta advertising', 'Facebook and Instagram campaigns with audience targeting and platform-ready creative.'], ['YouTube video ads', 'Video advertising with storytelling and strategic audience selection.'], ['Strategy, copywriting & creative', 'Brand-aligned messaging and visuals shaped around the campaign goal.'], ['LinkedIn & Twitter ads', 'B2B advertising aimed at relevant professional audiences.'], ['Testing & optimisation', 'Campaign setup, A/B testing and refinement of targeting, creative and budget.']]),
     process: items([['Set the direction', 'Use audience and competitor insights to define a campaign strategy.'], ['Build the campaign', 'Prepare messaging, creative, targeting and channel setup.'], ['Test & refine', 'Review campaign performance and adjust creative, audiences and budgets.']]),
     faqs: [faq('Do you provide B2B advertising?', 'Yes. We offer LinkedIn and Twitter advertising for B2B audiences.'), faq('Can you help with advertising creative?', 'Yes. Strategy, copywriting and creative development are part of the offering.')],
-    image: '/images/Portal Over a Neon Cosmic Horizon.png', source: 'https://creatoxdesigns.com/service/advertising/',
+    image: '/images/creatox-advertising-hero.jpg', source: 'https://creatoxdesigns.com/service/advertising/',
   },
   {
     slug: 'influencer-marketing-pr-pays', title: 'Influencer Marketing & PR', kicker: 'Where influence meets strategy',
@@ -79,7 +79,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['Reels & social content', 'Short, engaging videos shaped for fast-moving social platforms.'], ['Anchor videos', 'Presenter-led videos that add personality to brand communication.'], ['Promo videos', 'Focused content introducing a product, service or event.'], ['Podcast videos', 'Video content for your podcast communication.'], ['Short scripted videos', 'Concise stories with a clear creative direction.'], ['AI videos', 'Computer-generated visual content for imaginative brand communication.'], ['Theater advertisements', 'Cinematic creative developed for theater displays.']]),
     process: items([['Choose the format', 'Match the communication goal with a suitable video format.'], ['Shape the story', 'Develop a creative direction around your brand and message.'], ['Create the content', 'Produce visual content for the intended platform or display.']]),
     faqs: [faq('Do you create short social videos?', 'Yes. Reels and social media reels are part of the production offering.'), faq('Can you create presenter-led videos?', 'Yes. Anchor-style videos are listed as a production service.')],
-    image: '/images/creatox-immersive-brand-studio-hero.png', source: 'https://creatoxdesigns.com/service/productions/',
+    image: '/images/service-productions-hero.jpg', source: 'https://creatoxdesigns.com/service/productions/',
   },
   {
     slug: 'e-commerce-development', title: 'E-commerce Development', kicker: 'Creative agency designed for growth',
@@ -88,7 +88,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['WooCommerce development', 'Flexible online stores with customisation options suited to your business requirements.'], ['Shopify development', 'Shopify stores developed with usability, search visibility and ongoing business needs in mind.'], ['Store design', 'A considered interface and product presentation that support a comfortable shopping journey.'], ['Platform migration', 'Support for businesses moving an existing store to a new platform.']]),
     process: items([['Understand the store', 'Review your products, customers and functional needs.'], ['Design the experience', 'Create a brand-led shopping interface that works across devices.'], ['Build & support', 'Develop the store on the selected platform and provide project support.']]),
     faqs: [faq('Which store platforms do you work with?', 'We work with WooCommerce and Shopify.'), faq('Can you help with an existing store?', 'Yes. The service covers both new stores and businesses migrating from a previous platform.')],
-    image: '/images/project-beverage-concept.png', source: 'https://creatoxdesigns.com/service/e-commerce-development/',
+    image: '/images/08b7c20f9bf5d6b4b2380a969711921c.jpg', source: 'https://creatoxdesigns.com/service/e-commerce-development/',
   },
   {
     slug: 'web-and-mobile-apps', title: 'Web & Mobile Apps', kicker: 'Creative agency creating what’s next',
@@ -106,7 +106,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['Business applications', 'Purpose-built tools for managing daily operations and internal processes.'], ['Customer & staff portals', 'Dedicated spaces to access information, submit requests and track progress.'], ['Dashboards & reporting', 'Bring key business information into clear views for everyday decisions.'], ['Software modernisation', 'Review existing applications and plan improvements to usability, functionality and maintainability.']]),
     process: items([['Discover & define', 'Map your workflows, users and priorities into a clear feature scope.'], ['Design & build', 'Prototype the experience and develop the agreed features in reviewable stages.'], ['Test & launch', 'Validate core workflows, prepare the rollout and agree a support plan.']]),
     faqs: [faq('Can the software connect to our existing tools?', 'Integration depends on the APIs, permissions and export options available in your current systems. We review these during discovery.'), faq('How are cost and timeline decided?', 'Both depend on the features, integrations and complexity. A defined scope helps us provide a realistic estimate.'), faq('Can we start with a smaller version?', 'Yes. An initial release can focus on essential workflows, with additional features planned for later stages.')],
-    image: '/images/creatox-creative-studio-hero.png', source: '/service/custom-software-development/',
+    image: '/images/creatox-custom-software-hero.jpg', source: '/service/custom-software-development/',
   },
   {
     slug: 'crm-solutions', title: 'CRM Solutions', kicker: 'Better connections. Clearer follow-ups.',
@@ -115,7 +115,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['Lead & contact management', 'Organise enquiries, customer details and conversation history in one place.'], ['Sales pipelines', 'Track opportunities through the stages that match your sales process.'], ['Tasks & follow-ups', 'Assign responsibilities and schedule reminders for the next conversation.'], ['Sales reporting', 'Review pipeline activity, lead sources and progress with accessible dashboards.']]),
     process: items([['Map the sales journey', 'Understand your lead sources, sales stages and team responsibilities.'], ['Configure the CRM', 'Build or customise the agreed contact structure, workflows and reporting.'], ['Import & onboard', 'Review data quality, prepare agreed imports and help your team use the system.']]),
     faqs: [faq('Can existing customer data be imported?', 'Usually, provided it can be exported in a usable format. We review the data structure and agree any cleaning or mapping before import.'), faq('Can different team members have different access?', 'Role-based access can be included in the project scope to suit your team structure.'), faq('Will the CRM integrate with our website?', 'Website enquiry forms can be connected where the website and CRM support an appropriate integration.')],
-    image: '/images/Robotic Hands and Glowing Starburst Emblem.png', source: '/service/crm-solutions/',
+    image: '/images/custom-software-development.jpg', source: '/service/crm-solutions/',
   },
   {
     slug: 'erp-business-automation', title: 'ERP & Business Automation', kicker: 'Connected operations. Less repetitive work.',
@@ -124,7 +124,7 @@ export const innerServices: InnerService[] = [
     offerings: items([['Inventory management', 'Track stock records, movements and agreed reorder workflows.'], ['Purchasing & orders', 'Connect purchase requests, supplier records and order tracking.'], ['Approval workflows', 'Route internal requests through clear review and approval steps.'], ['Operational reporting', 'Make agreed operational metrics easier to access across departments.']]),
     process: items([['Review operations', 'Identify bottlenecks, existing systems and opportunities to reduce repeated work.'], ['Plan the modules', 'Prioritise workflows and define data structures, permissions and integrations.'], ['Roll out in phases', 'Test with relevant teams, review results and introduce the agreed modules gradually.']]),
     faqs: [faq('Do we need to replace every existing system?', 'No. Discovery helps determine which systems to retain, connect or replace based on your requirements.'), faq('Can the project begin with one department?', 'Yes. A focused first phase can address one workflow or department before expanding.'), faq('Can accounting software be connected?', 'This depends on the accounting platform, its integration capabilities and your data requirements. We assess compatibility before committing to the scope.')],
-    image: '/images/creatox-immersive-brand-studio-hero.png', source: '/service/erp-business-automation/',
+    image: '/images/creatox-erp-voxel-hero.jpg', source: '/service/erp-business-automation/',
   },
   {
     slug: 'api-integration', title: 'API Integration', kicker: 'Make your systems work together',
@@ -133,17 +133,44 @@ export const innerServices: InnerService[] = [
     offerings: items([['Third-party integrations', 'Connect supported CRM, ecommerce and business platforms through their APIs.'], ['Custom APIs', 'Create documented endpoints for agreed application features and data access.'], ['Data synchronisation', 'Plan how records move between systems, including field mapping and update rules.'], ['Workflow automation', 'Use events, webhooks or scheduled jobs to connect agreed business tasks.']]),
     process: items([['Check compatibility', 'Review API documentation, access permissions and platform limitations.'], ['Build the connection', 'Implement authentication, field mapping and agreed data flows.'], ['Validate & monitor', 'Test expected and failed requests, document the integration and plan monitoring.']]),
     faqs: [faq('Can any two platforms be connected?', 'Compatibility depends on their APIs, permissions and technical limits. Some platforms may require paid plans or offer limited access.'), faq('Will data update instantly?', 'Some connections support real-time webhooks; others require scheduled updates. We agree the approach based on platform capabilities.'), faq('Are third-party fees included?', 'Platform subscriptions, usage charges and other external costs are identified separately when scoping the integration.')],
-    image: '/images/Portal Over a Neon Cosmic Horizon.png', source: '/service/api-integration/',
+    image: '/images/03794c524536827f081eaf6c96e7c362.jpg', source: '/service/api-integration/',
   },
 ];
 
-export const agencyHistory = [
+export interface AgencyHistoryMilestone {
+  year: string;
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+export const agencyHistory: AgencyHistoryMilestone[] = [
   { year: '2019', title: 'An independent beginning', description: 'Started as a freelance agency, working on websites and international projects.' },
   { year: '2020', title: 'A home in Kannur', description: 'Established an office in Kannur and worked on social media, design and websites in Kerala and Dubai.' },
   { year: '2023', title: 'Creative partnerships', description: 'Partnered with design and marketing agencies on international branding and website projects.' },
   { year: '2024', title: 'Space to grow', description: 'Moved into a dedicated agency space with a team of more than 15 people.' },
-  { year: '2025', title: 'New connections', description: 'Joined BNI and became the Official Digital Media Partner for Grand Malabar Expo 2025.' },
-  { year: '2026', title: 'The next chapter', description: 'Opened a new office as the agency continued to grow.' },
+  {
+    year: '2025',
+    title: 'New connections',
+    description: 'Joined BNI and became the Official Digital Media Partner for Grand Malabar Expo 2025.',
+    image: '/images/creatox-bni-2025.jpg',
+    imageAlt: 'Creatox joining BNI in 2025',
+  },
+  {
+    year: '2026',
+    title: 'The next chapter',
+    description: 'Opened a new office as the agency continued to grow.',
+    image: '/images/Snapinta.App_633000875_1307809234704455_8169342679384634533_n.jpg',
+    imageAlt: 'Creatox new office in 2026',
+  },
+  {
+    year: '2027',
+    title: 'Building forward',
+    description: 'Expanding our creative team, capabilities, and studio culture together.',
+    image: '/images/creatox-team-full-studio.webp',
+    imageAlt: 'The Creatox team together at the Kannur office',
+  },
 ];
 
 export const agencyValues = items([

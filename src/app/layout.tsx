@@ -3,7 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { PageContentProvider } from "@/components/cms/PageContent";
-    import { PageTransition } from "@/components/PageTransition";
+import { PageTransition } from "@/components/PageTransition";
+import { siteUrl } from "@/lib/inner-content";
 
 const dmSans = localFont({
   src: "./fonts/DMSans-Latin.woff2",
@@ -31,6 +32,7 @@ const clashDisplay = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Creatox Designs — Full-Service Digital Agency in Kannur, Kerala",
   description:
     "We blend creativity, strategy, and technology to craft brand identities, websites, and campaigns that look premium and perform with purpose. Based in Kannur, Kerala.",
@@ -43,13 +45,39 @@ export const metadata: Metadata = {
     "social media management",
     "Creatox",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "Creatox Designs — Full-Service Digital Agency",
     description:
       "We blend creativity, strategy, and technology to craft brand identities, websites, and campaigns that look premium and perform with purpose.",
+    url: `${siteUrl}/`,
     type: "website",
     locale: "en_IN",
     siteName: "Creatox Designs",
+    images: [
+      {
+        url: "/images/creatox-immersive-brand-studio-hero.png",
+        width: 1200,
+        height: 630,
+        alt: "Creatox Designs — Full-Service Digital Agency in Kannur, Kerala",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Creatox Designs — Full-Service Digital Agency",
+    description:
+      "We blend creativity, strategy, and technology to craft brand identities, websites, and campaigns that look premium and perform with purpose.",
+    images: ["/images/creatox-immersive-brand-studio-hero.png"],
   },
 };
 

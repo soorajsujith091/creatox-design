@@ -26,7 +26,7 @@ export function ContactMini() {
     const data = new FormData(form);
     setSending(true); setError(""); setDraftOpened(false);
     try {
-      const response = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) });
+      const response = await fetch("/api/leads/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || result.message || "Unable to send your enquiry.");
       form.reset(); setDraftOpened(true);

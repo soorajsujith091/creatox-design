@@ -1,4 +1,4 @@
-.agency-intro{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start;padding:65px max(24px,4vw);background:#000000;color:#fff;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d;overflow:hidden;font-family:var(--font-body),sans-serif}
+.agency-intro{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start;padding:65px max(24px,4vw);background:#080608;color:#fff;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d;overflow:hidden;font-family:var(--font-body),sans-serif}
 .agency-intro-label{display:block;font-family:var(--font-mono),monospace;font-size:9px;letter-spacing:.07em;color:#969696;margin-bottom:18px}
 .agency-intro h2{font-family:var(--font-heading),sans-serif;font-weight:400;letter-spacing:-.035em;font-size:clamp(22px,2.25vw,36px);line-height:1.23;margin:0;max-width:650px}.agency-intro h2>span{color:#939393}.agency-intro-star{display:inline-block;vertical-align:-4px;width:29px;height:29px;color:#DC0208;animation:agency-star-turn 16s linear infinite}.agency-intro-inline{display:inline-flex;vertical-align:1px;align-items:center;justify-content:center;width:23px;height:23px;background:#eee;color:#101010;border-radius:50%;margin:0 3px}.agency-intro-copy>a{display:inline-flex;gap:10px;align-items:center;margin-top:20px;min-height:44px;font-size:11px;color:#ccc}.agency-intro-copy>a:hover{color:#DC0208}.agency-intro-copy>a:focus-visible{outline:2px solid #DC0208;outline-offset:4px}
 .agency-intro-partners{min-width:0;padding-top:0;align-self:center}.agency-intro-partners>.agency-intro-label{font-size:8px;color:#777}.agency-intro-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);padding:9px 0}.agency-intro-track{display:flex;width:max-content;animation:agency-partner-scroll 36s linear infinite}.agency-intro-brand-group{display:flex;align-items:center;gap:38px;padding-right:38px}.agency-intro-brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#a0a0a0;font-family:var(--font-heading),sans-serif;font-size:14px;font-weight:500}.agency-intro-brand>span{font-size:20px;color:#717171}.agency-intro-marquee:hover .agency-intro-track{animation-play-state:paused}
@@ -8,7 +8,7 @@
 .agency-intro h2>.magic-text{color:#fff}
 .agency-intro.agency-intro-about,.agency-intro.agency-intro-brands{grid-template-columns:1fr}
 .agency-intro-about h2{max-width:1000px;font-size:clamp(26px,3.2vw,48px)}
-.agency-about-scroll{position:relative;min-height:220svh;background:#000}
+.agency-about-scroll{position:relative;min-height:220svh;background:#080608}
 .agency-about-scroll .agency-intro-about{position:sticky;top:0;min-height:100svh;overflow:visible;align-items:center;border:0}
 .agency-intro-about .agency-intro-copy{width:100%;max-width:1000px;margin-inline:auto}
 .agency-intro-about{isolation:isolate}
@@ -23,9 +23,9 @@
 .agency-about-static{min-height:100svh}
 .agency-about-static .agency-intro-about{position:relative}
 @media(max-width:767px){.agency-about-scroll{min-height:190svh}.agency-about-static{min-height:100svh}}
-.agency-intro.agency-intro-brands{width:100%;margin:0;border:0;border-radius:0;padding-block:32px;background:#fff;color:#111}
-.agency-intro-brands .agency-intro-label,.agency-intro-brands .brand-perspective-toggle,.agency-intro-brands .agency-robot-toggle,.agency-intro-brands .agency-robot-note{color:#555}
-.agency-intro-brands .brand-perspective-toggle:hover,.agency-intro-brands .agency-robot-toggle:hover{color:#DC0208}
+.agency-intro.agency-intro-brands{width:100%;margin:0;border:0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);border-radius:0;padding-block:40px;background:radial-gradient(ellipse at 25% 50%,rgba(220,2,8,.08),transparent 65%),#080608;color:#fff}
+.agency-intro-brands .agency-intro-label,.agency-intro-brands .brand-perspective-toggle,.agency-intro-brands .agency-robot-toggle,.agency-intro-brands .agency-robot-note{color:#a1a1aa}
+.agency-intro-brands .brand-perspective-toggle:hover,.agency-intro-brands .agency-robot-toggle:hover{color:#ff4d52}
 .agency-intro-brands .agency-intro-partners{min-height:205px}
 .agency-intro.agency-intro-brands .agency-intro-partners{padding-right:0;padding-bottom:0}
 @media(max-width:767px){.agency-intro.agency-intro-brands{padding-block:28px}.agency-intro-brands .agency-intro-partners{min-height:170px}}

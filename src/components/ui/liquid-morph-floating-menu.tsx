@@ -11,7 +11,7 @@ import { ChevronDown, Plus } from "lucide-react";
 import { useScroll } from "./use-scroll";
 import "./liquid-morph-floating-menu.css";
 
-type MenuItem = { label: string; href?: string; children?: { label: string; href: string }[] };
+type MenuItem = { label: string; href?: string; children?: { label: string; href: string; isHeading?: boolean }[] };
 const ease = [0.22, 1, 0.36, 1] as const;
 
 // Adapted from the supplied liquid morph menu, with real navigation links.
@@ -67,7 +67,7 @@ export default function FloatingMenu({ items }: { items: MenuItem[] }) {
         initial={{ opacity: reduced ? 1 : 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .35, delay: reduced ? 0 : .1 }}>
         {items.map(item => item.children ? <details key={item.label}>
           <summary aria-label={item.label}><PageText field="a02fd42c6_3" section="liquid morph floating menu" label="Text">{label(item.label)}</PageText><ChevronDown size={16} aria-hidden="true" /></summary>
-          <div className="cx-liquid-submenu">{item.children.map(child => <PageLink field="a02fd42c6_4" section="liquid morph floating menu" key={child.href} href={child.href} aria-current={active(child.href) ? "page" : undefined} onClick={close}><PageText field="a02fd42c6_5" section="liquid morph floating menu" label="Text">{child.label}</PageText></PageLink>)}</div>
+          <div className="cx-liquid-submenu">{item.children.map(child => child.isHeading ? <div key={child.label} className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FF1E27] pt-3 pb-1 first:pt-1">{child.label}</div> : <PageLink field="a02fd42c6_4" section="liquid morph floating menu" key={child.href} href={child.href} aria-current={active(child.href) ? "page" : undefined} onClick={close}><PageText field="a02fd42c6_5" section="liquid morph floating menu" label="Text">{child.label}</PageText></PageLink>)}</div>
         </details> : <PageLink field="a02fd42c6_6" section="liquid morph floating menu" key={item.label} href={item.href!} aria-label={item.label} aria-current={active(item.href!) ? "page" : undefined} onClick={close}><PageText field="a02fd42c6_7" section="liquid morph floating menu" label="Text">{label(item.label)}</PageText></PageLink>)}
       </motion.nav>}
       <button ref={trigger} type="button" className="cx-liquid-trigger" aria-expanded={open} aria-controls={open ? id : undefined} aria-label={open ? "Close floating navigation" : "Open floating navigation"} onClick={() => setOpen(value => !value)}>

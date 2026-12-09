@@ -3,11 +3,10 @@
 /* cms-native-links */
 import { PageAnchor } from "@/components/cms/PageContent";
 /* cms-page-fields */
-import { PageText, PageImage } from "@/components/cms/PageContent";
+import { PageText } from "@/components/cms/PageContent";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Globe } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import "./team-01.css";
 
 function LinkedinIcon() {
@@ -15,36 +14,149 @@ function LinkedinIcon() {
 }
 
 export interface TeamMember {
+  id?: number;
   name: string;
   role?: string;
+  department?: string;
   image?: string;
   socials?: { website?: string; linkedin?: string };
 }
 
 export default function Team01({ members }: { members: TeamMember[] }) {
-  const reducedMotion = useReducedMotion();
-  const reveal = { hidden: { y: reducedMotion ? 0 : 40, opacity: 0 }, visible: { y: 0, opacity: 1 } };
+  const [teamList, setTeamList] = useState<TeamMember[]>(members);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Keep team roster in sync with updates saved from Admin Panel
+  useEffect(() => {
+    let active = true;
+    fetch("/api/cms/team/", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || !rows.length) return;
+        const mapped: TeamMember[] = rows
+          .filter((m) => m.active !== false)
+          .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.id ?? 0) - (b.id ?? 0))
+          .map((m) => ({
+            id: m.id,
+            name: m.name,
+            role: m.role || undefined,
+            department: m.department || undefined,
+            image: m.image || undefined,
+            socials:
+              m.website || m.linkedin
+                ? { website: m.website || undefined, linkedin: m.linkedin || undefined }
+                : undefined,
+          }));
+        if (mapped.length) setTeamList(mapped);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const [activeDept, setActiveDept] = useState<string>("All");
+  const departments = ["All", "Leadership", "Digital Marketing", "Design & Video", "Development", "Production"];
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const portraits = gridRef.current?.querySelectorAll<HTMLElement>("[data-team-window]");
+    if (!portraits?.length) return;
+
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(({ target, intersectionRatio }) => {
+        if (intersectionRatio >= 0.15) (target as HTMLElement).dataset.windowState = "open";
+      });
+    }, { threshold: 0.15 });
+
+    // Reset only offscreen so portraits stay open as they pass the viewport edge.
+    const reset = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) (target as HTMLElement).dataset.windowState = "closed";
+      });
+    });
+
+    portraits.forEach(portrait => {
+      portrait.dataset.windowState = "closed";
+      reveal.observe(portrait);
+      reset.observe(portrait);
+    });
+
+    return () => {
+      reveal.disconnect();
+      reset.disconnect();
+    };
+  }, [activeDept, teamList]);
+
+  const matchesDept = (role = "", dept: string) => {
+    const r = role.toLowerCase();
+    if (dept === "All") return true;
+    if (dept === "Leadership") return r.includes("ceo") || r === "gm" || r.includes("manager");
+    if (dept === "Digital Marketing") return r.includes("digital") || r.includes("seo");
+    if (dept === "Design & Video") return r.includes("graphic") || r.includes("video");
+    if (dept === "Development") return r.includes("web") || r.includes("software development");
+    if (dept === "Production") return r.includes("production");
+    return true;
+  };
+
+  const filteredList = teamList.filter((m) => matchesDept(m.role, activeDept));
+  const showLeadershipRow = activeDept === "All";
+  const leadershipMembers = showLeadershipRow
+    ? filteredList.filter((m) => {
+        const r = (m.role || "").toLowerCase();
+        return r.includes("ceo") || r === "gm";
+      })
+    : [];
+  const gridMembers = showLeadershipRow
+    ? filteredList.filter((m) => !leadershipMembers.includes(m))
+    : filteredList;
+
+  const renderMemberCard = (member: (typeof teamList)[number], index: number) => (
+    <article
+      key={member.id ?? `${member.name}-${index}`}
+      className="creatox-team-member"
+    >
+      <div className="creatox-team-portrait" data-team-window={member.image ? "" : undefined}>
+        {member.image && (
+          <div className="creatox-team-window">
+            {/* eslint-disable-next-line @next/next/no-img-element -- CMS photos can come from external hosts. */}
+            <img src={member.image} alt={member.name} loading="lazy" decoding="async" />
+          </div>
+        )}
+      </div>
+      <div className="creatox-team-details">
+        <div className="creatox-team-caption">
+          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{member.name}</h3>
+        </div>
+        {member.role && <p>{member.role}</p>}
+        {member.socials && <div className="creatox-team-socials">
+          {member.socials.website && <PageAnchor field="anchor_c74b6a04a_1" section="team-01" href={member.socials.website} target="_blank" rel="noopener noreferrer" aria-label={`${member.name}'s website`}><Globe size={16} aria-hidden="true" /></PageAnchor>}
+          {member.socials.linkedin && <PageAnchor field="anchor_c74b6a04a_2" section="team-01" href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}><LinkedinIcon /></PageAnchor>}
+        </div>}
+      </div>
+    </article>
+  );
+
+  const displayedMembers = [...leadershipMembers, ...gridMembers];
 
   return <section className="ip-section creatox-team" aria-labelledby="creatox-team-heading">
-    <motion.header className="creatox-team-heading" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal} transition={{ duration: reducedMotion ? 0 : 0.8 }}>
-      <Badge variant="outline" className="creatox-team-badge">Our team</Badge>
-      <h2 id="creatox-team-heading"><PageText field="50f725774_1" section="team 01" label="Heading">{"Meet the creative minds"}</PageText><br /><PageText field="50f725774_2" section="team 01" label="Heading">{"behind "}</PageText><span><PageText field="50f725774_3" section="team 01" label="Text">{"our success."}</PageText></span></h2>
+    <header className="creatox-team-heading">
+      <span className="creatox-team-eyebrow">Our team</span>
+      <h2 id="creatox-team-heading"><PageText field="50f725774_1" section="team 01" label="Heading">{"Meet the creative minds"}</PageText>{" "}<PageText field="50f725774_2" section="team 01" label="Heading">{"behind "}</PageText><span><PageText field="50f725774_3" section="team 01" label="Text">{"our success."}</PageText></span></h2>
       <p><PageText field="50f725774_4" section="team 01" label="Text">{"Different talents. A shared passion for creating brands that connect."}</PageText></p>
-    </motion.header>
-    <div className="creatox-team-grid">
-      {members.map((member, index) => <motion.article key={member.name} className="creatox-team-member" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={reveal} transition={{ duration: reducedMotion ? 0 : 0.8, delay: reducedMotion ? 0 : (index % 4) * 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}>
-        <div className="creatox-team-portrait">
-          {member.image && <PageImage field="50f725774_5" section="team 01" src={member.image} alt={member.name} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" unoptimized />}
-        </div>
-        <div className="creatox-team-details">
-          <h3><PageText field="50f725774_6" section="team 01" label="Heading">{member.name}</PageText></h3>
-          {member.role && <p><PageText field="50f725774_7" section="team 01" label="Text">{member.role}</PageText></p>}
-          {member.socials && <div className="creatox-team-socials">
-            {member.socials.website && <PageAnchor field="anchor_c74b6a04a_1" section="team-01" href={member.socials.website} target="_blank" rel="noopener noreferrer" aria-label={`${member.name}'s website`}><Globe size={16} aria-hidden="true" /></PageAnchor>}
-            {member.socials.linkedin && <PageAnchor field="anchor_c74b6a04a_2" section="team-01" href={member.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on LinkedIn`}><LinkedinIcon /></PageAnchor>}
-          </div>}
-        </div>
-      </motion.article>)}
+      <div className="creatox-team-filters" role="group" aria-label="Filter team by department">
+        {departments.map(dept => (
+          <button key={dept} type="button" aria-pressed={activeDept === dept} onClick={() => setActiveDept(dept)}>
+            {dept}
+          </button>
+        ))}
+      </div>
+    </header>
+
+    <div className="creatox-team-grid" ref={gridRef}>
+      {displayedMembers.map(renderMemberCard)}
+      {!displayedMembers.length && <p className="creatox-team-empty">No team members in this department.</p>}
     </div>
   </section>;
 }

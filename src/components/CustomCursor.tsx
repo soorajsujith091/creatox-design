@@ -81,12 +81,13 @@ export function CustomCursor() {
   return (
     <div
       ref={cursorRef}
-      className="creatox-custom-cursor fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference transition-[width,height] duration-300 ease-out"
+      className="creatox-custom-cursor fixed top-0 left-0 pointer-events-none z-[9999] transition-[width,height,border-color,background-color] duration-300 ease-out"
       style={{
-        width: isHovering ? "56px" : "16px",
-        height: isHovering ? "56px" : "16px",
+        width: isHovering ? "52px" : "28px",
+        height: isHovering ? "52px" : "28px",
         borderRadius: "50%",
-        backgroundColor: "#DC0208",
+        border: isHovering ? "1.5px solid rgba(220, 38, 38, 0.9)" : "1px solid rgba(220, 38, 38, 0.55)",
+        backgroundColor: isHovering ? "rgba(220, 38, 38, 0.08)" : "transparent",
         willChange: "transform",
       }}
       aria-hidden="true"

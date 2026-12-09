@@ -1,24 +1,308 @@
-.agency-principles{background:#000;color:#fff}
-.agency-principles-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,32px);padding-bottom:76px;align-items:start}
-.agency-principle-wrap-1{margin-top:48px}.agency-principle-wrap-3{margin-top:76px}
-.agency-principle-card{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:350px;border-radius:20px;overflow:hidden;padding:24px;background:#fff;color:#171717}
-.agency-principle-card>img{object-fit:cover;z-index:-2;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.agency-principle-label{align-self:flex-start;display:inline-block;max-width:100%;padding:6px 9px;border:1px solid currentColor;border-radius:20px;font-size:9px;line-height:1.4;letter-spacing:.01em;opacity:.85}
-.agency-principle-card-0 .agency-principle-label{color:#a50106;border-color:#dc020844}
-.agency-principle-copy{margin-top:64px}
-.agency-principle-number{display:block;font-family:var(--font-mono),monospace;font-size:10px;margin-bottom:12px;opacity:.65}
-.agency-principle-copy h3{font-family:var(--font-heading),sans-serif;font-size:clamp(27px,2.5vw,40px);line-height:1.08;font-weight:500;letter-spacing:-.04em;margin:0 0 16px}
-.agency-principle-card-0 h3>span{color:#dc0208}
-.agency-principle-copy p{font-size:13px;line-height:1.7;margin:0;opacity:.85}
-.agency-principle-card-1{color:#fff;background:#100001;min-height:350px}
-.agency-principle-card-1::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#10000150,#100001e8)}
-.agency-principle-card-2{background:#dc0208;color:#fff}
-.agency-principle-card-3{background:#100001;color:#fff;min-height:350px;border:1px solid #ffffff20}
-.agency-principle-card-3>img{opacity:.4;object-position:center}
-.agency-principle-card-3::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#000c,#0003 65%,#0009)}
-.agency-principle-card-3 .agency-principle-copy{margin-top:32px}
-.agency-principle-signature{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-heading),sans-serif;letter-spacing:-.04em;font-size:24px;margin-top:32px}
-@media(hover:hover){.agency-principle-card:hover>img{transform:scale(1.045)}}
-@media(max-width:1000px){.agency-principles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:32px}.agency-principle-wrap-1,.agency-principle-wrap-3{margin-top:32px}.agency-principle-card{min-height:330px}}
-@media(max-width:600px){.agency-principles-grid{grid-template-columns:1fr;gap:20px;padding-bottom:0}.agency-principle-wrap-1,.agency-principle-wrap-3{margin-top:0}.agency-principle-card{min-height:300px;padding:26px}.agency-principle-copy{margin-top:48px}.agency-principle-copy h3{font-size:34px}.agency-principle-copy p{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.agency-principle-card>img{transition:none}.agency-principle-card:hover>img{transform:none}}
+.agency-principles {
+  background: #000;
+  color: #fff;
+}
+
+.agency-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 32px);
+  padding-bottom: 76px;
+  align-items: start;
+}
+
+.agency-principle-wrap-1 {
+  margin-top: 48px;
+}
+
+.agency-principle-wrap-3 {
+  margin-top: 76px;
+}
+
+/* Base Card Styling with 60fps Elevation */
+.agency-principle-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 24px;
+  background: #0c0607;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  will-change: transform;
+}
+
+.agency-principle-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(220, 2, 8, 0.4);
+  box-shadow: 0 20px 45px -10px rgba(220, 2, 8, 0.28), 0 12px 30px rgba(0, 0, 0, 0.85);
+}
+
+/* Top-Edge Expanding Crimson Laser Line */
+.agency-principle-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #DC0208, #ff4d52);
+  box-shadow: 0 0 10px rgba(220, 2, 8, 0.8);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+}
+
+.agency-principle-card:hover::before {
+  width: 100%;
+}
+
+/* Liquid Prismatic Light Streak on Media Cards */
+.agency-principle-card-1::before,
+.agency-principle-card-3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #DC0208, #ff4d52);
+  box-shadow: 0 0 10px rgba(220, 2, 8, 0.8);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+}
+
+.agency-principle-card-1::after,
+.agency-principle-card-3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(16, 0, 1, 0.4) 0%, rgba(16, 0, 1, 0.92) 100%);
+  pointer-events: none;
+}
+
+/* Background image handling with smooth zoom */
+.agency-principle-card > img {
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+.agency-principle-card:hover > img {
+  transform: scale(1.08);
+  filter: contrast(1.05) brightness(1.02);
+}
+
+/* Labels */
+.agency-principle-label {
+  align-self: flex-start;
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid rgba(220, 2, 8, 0.3);
+  border-radius: 9999px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff5258;
+  background: rgba(220, 2, 8, 0.08);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.agency-principle-card:hover .agency-principle-label {
+  background: rgba(220, 2, 8, 0.2);
+  border-color: #DC0208;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(220, 2, 8, 0.4);
+}
+
+/* Numbers: Glowing Architectural Monospace */
+.agency-principle-copy {
+  margin-top: 56px;
+}
+
+.agency-principle-number {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.agency-principle-card:hover .agency-principle-number {
+  color: #DC0208;
+  text-shadow: 0 0 14px rgba(220, 2, 8, 0.7);
+}
+
+/* Headings */
+.agency-principle-copy h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(27px, 2.5vw, 40px);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0 0 16px;
+  color: #ffffff;
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.agency-principle-card:hover h3 {
+  text-shadow: 0 0 20px rgba(220, 2, 8, 0.3);
+}
+
+.agency-principle-card h3 > span {
+  color: #DC0208;
+}
+
+.agency-principle-copy p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.35s ease;
+}
+
+.agency-principle-card:hover p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Card Specific Themes (Preserving Color Contrast) */
+.agency-principle-card-0 {
+  background: rgba(12, 10, 12, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.agency-principle-card-1 {
+  background: rgba(14, 6, 8, 0.72);
+}
+
+.agency-principle-card-2 {
+  background: linear-gradient(145deg, #e50208 0%, #990004 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 36px rgba(220, 2, 8, 0.38);
+}
+
+.agency-principle-card-2 .agency-principle-label {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+}
+
+.agency-principle-card-2 .agency-principle-number {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.agency-principle-card-2 h3 > span {
+  color: #ffffff;
+}
+
+.agency-principle-card-2:hover .agency-principle-number {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.agency-principle-card-3 {
+  background: rgba(14, 6, 8, 0.72);
+}
+
+.agency-principle-card-3 > img {
+  opacity: 0.55;
+  object-position: center;
+}
+
+.agency-principle-card-3 .agency-principle-copy {
+  margin-top: 32px;
+}
+
+/* Interactive Signature on Card 3 */
+.agency-principle-signature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-heading), sans-serif;
+  letter-spacing: -0.04em;
+  font-size: 24px;
+  margin-top: 32px;
+  color: #ffffff;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  transition: color 0.35s ease;
+}
+
+.agency-principle-signature svg {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.35s ease;
+}
+
+.agency-principle-card:hover .agency-principle-signature {
+  color: #ff5258;
+}
+
+.agency-principle-card:hover .agency-principle-signature svg {
+  transform: translate(4px, -4px) scale(1.15);
+  color: #DC0208;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .agency-principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding-bottom: 32px;
+  }
+  .agency-principle-wrap-1,
+  .agency-principle-wrap-3 {
+    margin-top: 32px;
+  }
+  .agency-principle-card {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 600px) {
+  .agency-principles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-bottom: 0;
+  }
+  .agency-principle-wrap-1,
+  .agency-principle-wrap-3 {
+    margin-top: 0;
+  }
+  .agency-principle-card {
+    min-height: 300px;
+    padding: 26px;
+  }
+  .agency-principle-copy {
+    margin-top: 48px;
+  }
+  .agency-principle-copy h3 {
+    font-size: 34px;
+  }
+  .agency-principle-copy p {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-principle-card,
+  .agency-principle-card > img {
+    transition: none !important;
+  }
+  .agency-principle-card:hover {
+    transform: none !important;
+  }
+}

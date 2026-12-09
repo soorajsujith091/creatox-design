@@ -1,0 +1,665 @@
+/* =========================================================================
+   GROWTH, SEARCH & CAMPAIGNS SHOWCASE - OVER FIXED CRIMSON WAVE BG
+   ========================================================================= */
+
+.growth-showcase-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.growth-container {
+  max-width: 1220px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.growth-section {
+  padding: clamp(48px, 6vw, 84px) clamp(20px, 4vw, 80px);
+}
+
+/* Shared Eyebrow & Section Heading */
+.growth-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-bottom: 18px;
+}
+
+.growth-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #DC0208;
+  box-shadow: 0 0 10px rgba(220, 2, 8, 0.9);
+  flex-shrink: 0;
+}
+
+.growth-section-header {
+  margin-bottom: 34px;
+}
+
+.growth-section-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(30px, 3.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* =========================================================================
+   SECTION 01: TOP SPLIT INTRO
+   ========================================================================= */
+
+.growth-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.growth-overview-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(32px, 3.8vw, 50px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0 0 28px;
+}
+
+.growth-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.growth-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #DC0208 0%, #9e0106 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(220, 2, 8, 0.42);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.growth-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(220, 2, 8, 0.62);
+  background: linear-gradient(135deg, #ef2323 0%, #b91c1c 100%);
+}
+
+.growth-btn-primary svg {
+  transition: transform 0.3s ease;
+}
+
+.growth-btn-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.growth-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: 9999px;
+  background: rgba(14, 10, 12, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4d4d8;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+.growth-btn-secondary:hover {
+  border-color: rgba(220, 2, 8, 0.6);
+  color: #ffffff;
+  background: rgba(220, 2, 8, 0.16);
+}
+
+.growth-narrative-card {
+  background: rgba(14, 10, 12, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: clamp(24px, 3vw, 34px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.growth-narrative-card:hover {
+  border-color: rgba(220, 2, 8, 0.45);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.72), 0 0 28px rgba(220, 2, 8, 0.18);
+  transform: translateY(-2px);
+}
+
+.growth-narrative-card p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.growth-narrative-card p + p {
+  margin-top: 16px;
+}
+
+/* =========================================================================
+   SECTION 02: ADAPTIVE CAPABILITY BENTO GRIDS (4 / 5 / 6 / 7 CARDS)
+   ========================================================================= */
+
+.growth-capabilities-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.growth-capabilities-grid.is-grid-4,
+.growth-capabilities-grid.is-grid-5 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.growth-capabilities-grid.is-grid-6,
+.growth-capabilities-grid.is-grid-7 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.growth-capabilities-grid > div {
+  display: flex;
+  height: 100%;
+}
+
+.growth-capabilities-grid .is-featured-slot {
+  grid-column: 1 / -1;
+}
+
+.growth-capability-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 26px;
+  border-radius: 16px;
+  background: rgba(14, 10, 12, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.growth-capability-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #DC0208, #ef4444);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.growth-capability-card.is-featured {
+  min-height: 195px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  background: radial-gradient(circle at 88% 35%, rgba(220, 2, 8, 0.2), rgba(14, 10, 12, 0.82) 72%);
+  border-color: rgba(220, 2, 8, 0.42);
+}
+
+.growth-capability-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 2, 8, 0.65);
+  background: radial-gradient(circle at 85% 20%, rgba(220, 2, 8, 0.22), rgba(18, 11, 14, 0.86) 72%);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.78), 0 0 32px rgba(220, 2, 8, 0.24);
+}
+
+.growth-capability-card:hover::before {
+  width: 100%;
+}
+
+.growth-card-kicker {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #DC0208;
+  margin-bottom: 12px;
+}
+
+.growth-capability-top h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.growth-capability-top p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0;
+  max-width: 580px;
+  transition: color 0.3s ease;
+}
+
+.growth-capability-card:hover .growth-capability-top p {
+  color: #d4d4d8;
+}
+
+.growth-capability-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.growth-featured-spark {
+  width: 160px;
+  height: 40px;
+  opacity: 0.9;
+}
+
+.growth-featured-spark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.growth-capability-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #e4e4e7;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.growth-capability-link svg {
+  transition: transform 0.25s ease;
+}
+
+.growth-capability-card:hover .growth-capability-link {
+  color: #ef4444;
+}
+
+.growth-capability-card:hover .growth-capability-link svg {
+  transform: translateX(3px);
+}
+
+/* =========================================================================
+   SECTION 03: THE JOURNEY (3 STEP CARDS + GLOWING CONNECTORS)
+   ========================================================================= */
+
+.growth-journey-grid {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.growth-journey-card-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.growth-journey-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 28px 26px;
+  border-radius: 16px;
+  background: rgba(14, 10, 12, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.growth-journey-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #DC0208;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.growth-journey-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 2, 8, 0.55);
+  background: radial-gradient(circle at 20% 20%, rgba(220, 2, 8, 0.18), rgba(18, 12, 15, 0.86) 75%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(220, 2, 8, 0.22);
+}
+
+.growth-journey-card:hover::after {
+  width: 100%;
+}
+
+.growth-step-number {
+  display: block;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #DC0208;
+  margin-bottom: 14px;
+  transition: text-shadow 0.3s ease;
+}
+
+.growth-journey-card:hover .growth-step-number {
+  text-shadow: 0 0 14px rgba(220, 2, 8, 0.75);
+}
+
+.growth-journey-card h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.growth-journey-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.growth-journey-card:hover p {
+  color: #d4d4d8;
+}
+
+.growth-journey-connector {
+  width: 68px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.growth-journey-connector svg {
+  width: 100%;
+  height: 112px;
+}
+
+/* =========================================================================
+   SECTION 04: FAQ ACCORDION
+   ========================================================================= */
+
+.growth-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.growth-faq-item {
+  border-radius: 14px;
+  background: rgba(14, 10, 12, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease, background 0.35s ease;
+}
+
+.growth-faq-item:hover {
+  border-color: rgba(220, 2, 8, 0.48);
+  background: rgba(20, 14, 17, 0.85);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 24px rgba(220, 2, 8, 0.15);
+  transform: translateX(4px);
+}
+
+.growth-faq-item.is-open {
+  border-color: rgba(220, 2, 8, 0.65);
+}
+
+.growth-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 24px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.growth-faq-num {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: #DC0208;
+  flex-shrink: 0;
+}
+
+.growth-faq-question {
+  flex: 1;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.growth-faq-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ef4444;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.growth-faq-item.is-open .growth-faq-icon {
+  background: rgba(220, 2, 8, 0.2);
+  border-color: rgba(220, 2, 8, 0.55);
+}
+
+.growth-faq-answer {
+  padding: 0 24px 22px 60px;
+}
+
+.growth-faq-answer p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #a1a1aa;
+  margin: 0;
+  max-width: 780px;
+}
+
+/* =========================================================================
+   SECTION 05: EXPLORE MORE (2x2 SPECIALTIES)
+   ========================================================================= */
+
+.growth-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.growth-explore-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: rgba(14, 10, 12, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.growth-explore-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #DC0208, #ef4444);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.growth-explore-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 2, 8, 0.55);
+  background: radial-gradient(circle at 85% 20%, rgba(220, 2, 8, 0.2), rgba(18, 12, 15, 0.86) 72%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(220, 2, 8, 0.22);
+}
+
+.growth-explore-card:hover::before {
+  width: 100%;
+}
+
+.growth-explore-num {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  color: #DC0208;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.growth-explore-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.growth-explore-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.growth-explore-head h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.growth-explore-circle-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e4e7;
+  flex-shrink: 0;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.growth-explore-card:hover .growth-explore-circle-arrow {
+  background: #DC0208;
+  border-color: #DC0208;
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+.growth-explore-body p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  margin: 0 0 18px;
+}
+
+.growth-explore-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+  transition: color 0.25s ease;
+}
+
+.growth-explore-card:hover .growth-explore-cta {
+  color: #ef4444;
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+@media (max-width: 1000px) {
+  .growth-split-grid,
+  .growth-explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .growth-capabilities-grid.is-grid-6,
+  .growth-capabilities-grid.is-grid-7 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .growth-capability-card.is-featured {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .growth-journey-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .growth-journey-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .growth-capabilities-grid.is-grid-4,
+  .growth-capabilities-grid.is-grid-5,
+  .growth-capabilities-grid.is-grid-6,
+  .growth-capabilities-grid.is-grid-7 {
+    grid-template-columns: 1fr;
+  }
+
+  .growth-faq-answer {
+    padding: 0 20px 20px;
+  }
+}

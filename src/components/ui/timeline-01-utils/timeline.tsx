@@ -15,6 +15,7 @@ export interface TimelineItem {
   description: string;
   date: string;
   image: string;
+  video?: string;
   imageAlt: string;
   fallbackImage?: string;
   href: string;
@@ -24,6 +25,16 @@ export interface TimelineItem {
 
 function EventImage({ item }: { item: TimelineItem }) {
   const [failed, setFailed] = useState(false);
+  if (item.video) {
+    return (
+      <div
+        className="event-timeline-image"
+        style={{ width: "fit-content", maxHeight: "420px", margin: "0 auto", background: "transparent", border: "none" }}
+      >
+        <video src={item.video} autoPlay muted loop playsInline controls className="h-full max-h-[420px] w-auto object-contain block" />
+      </div>
+    );
+  }
   const image = failed && item.fallbackImage ? item.fallbackImage : item.image;
   return <div className="event-timeline-image"><PageImage field="829fe0b54_1" section="timeline" src={image} alt={failed ? "Illustrative event campaign concept" : item.imageAlt} fill sizes="(max-width: 767px) 90vw, 40vw" unoptimized={image.startsWith("https:")} onError={() => setFailed(true)} /></div>;
 }

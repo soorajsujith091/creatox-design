@@ -392,6 +392,7 @@ export function CinematicHero({
                     <video
                       className="absolute inset-0 h-full w-full object-cover"
                       src="/videos/WhatsApp%20Video%202026-10-16%20at%204.50.28%20PM%20(1).mp4"
+                      poster="/images/service-productions-hero.jpg"
                       autoPlay
                       muted
                       loop

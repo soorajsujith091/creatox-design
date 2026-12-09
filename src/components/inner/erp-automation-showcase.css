@@ -1,0 +1,656 @@
+/* =========================================================================
+   ERP & BUSINESS AUTOMATION SHOWCASE - STRICTLY SCOPED OVER FIXED WAVE BG
+   ========================================================================= */
+
+.erp-showcase-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+.erp-container {
+  max-width: 1180px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.erp-section {
+  padding: clamp(48px, 6vw, 84px) clamp(20px, 4vw, 80px);
+}
+
+/* Eyebrow & Headings */
+.erp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-bottom: 16px;
+}
+
+.erp-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.9);
+  flex-shrink: 0;
+}
+
+.erp-section-header {
+  margin-bottom: 32px;
+}
+
+.erp-section-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* =========================================================================
+   01 / OVERVIEW SPLIT
+   ========================================================================= */
+
+.erp-overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: start;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.erp-overview-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(32px, 3.8vw, 50px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0 0 26px;
+}
+
+.erp-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ef2323 0%, #dc2626 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(220, 38, 38, 0.45);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.erp-cta-pill:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  box-shadow: 0 14px 36px rgba(220, 38, 38, 0.65);
+}
+
+.erp-cta-pill svg {
+  transition: transform 0.3s ease;
+}
+
+.erp-cta-pill:hover svg {
+  transform: translateX(3px);
+}
+
+.erp-overview-copy {
+  padding-left: 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.erp-overview-copy p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.erp-overview-copy p + p {
+  margin-top: 20px;
+}
+
+/* =========================================================================
+   02 / CAPABILITIES (2x2 GLOWING RED-BORDER CARDS WITH LARGE NUMERALS)
+   ========================================================================= */
+
+.erp-capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.erp-capabilities-grid > div {
+  display: flex;
+  height: 100%;
+}
+
+.erp-capability-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 26px 28px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(28, 12, 14, 0.68) 0%, rgba(14, 10, 12, 0.78) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(220, 38, 38, 0.48);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(220, 38, 38, 0.14),
+    inset 0 1px 0 rgba(255, 110, 110, 0.16);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.erp-capability-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #ef4444, #ff6b6b);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.erp-capability-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(239, 68, 68, 0.85);
+  background: radial-gradient(circle at 85% 50%, rgba(220, 38, 38, 0.24), rgba(18, 10, 12, 0.88) 72%);
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.78),
+    0 0 36px rgba(220, 38, 38, 0.28),
+    inset 0 1px 0 rgba(255, 140, 140, 0.25);
+}
+
+.erp-capability-card:hover::before {
+  width: 100%;
+}
+
+.erp-capability-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.erp-capability-copy h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.erp-capability-copy p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.erp-capability-card:hover .erp-capability-copy p {
+  color: #d4d4d8;
+}
+
+.erp-capability-num {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(44px, 4.5vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.04);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease, text-shadow 0.35s ease;
+}
+
+.erp-capability-card:hover .erp-capability-num {
+  color: rgba(220, 38, 38, 0.18);
+  -webkit-text-stroke-color: rgba(239, 68, 68, 0.65);
+  text-shadow: 0 0 24px rgba(220, 38, 38, 0.45);
+}
+
+/* =========================================================================
+   03 / PROCESS (PROGRESS STEPS + FLOATING ORB)
+   ========================================================================= */
+
+.erp-process-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.erp-process-header {
+  margin-bottom: 0;
+}
+
+.erp-process-orb {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 142px;
+  height: 142px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.erp-process-orb::before {
+  content: "";
+  position: absolute;
+  inset: -42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(140, 2, 6, 0.42) 0%,
+    rgba(60, 1, 3, 0.2) 45%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.erp-process-orb::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 2, 6, 0.22);
+  border-top-color: rgba(180, 2, 6, 0.72);
+  border-right-color: rgba(140, 2, 6, 0.42);
+  box-shadow: 0 0 18px rgba(140, 2, 6, 0.22);
+  pointer-events: none;
+  z-index: 2;
+  animation: erpOrbHaloSpin 12s linear infinite;
+}
+
+@keyframes erpOrbHaloSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.erp-process-orb .erp-siri-orb.siri-orb-wrapper {
+  z-index: 1;
+  filter: saturate(0.92) brightness(1.02) !important;
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-ambient {
+  inset: -24%;
+  background: radial-gradient(
+    circle,
+    rgba(140, 2, 6, 0.48) 0%,
+    rgba(60, 1, 3, 0.2) 50%,
+    transparent 72%
+  );
+  filter: blur(20px);
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-sphere {
+  background: #040001;
+  border: 1px solid rgba(140, 2, 6, 0.45);
+  box-shadow:
+    inset 0 0 25px rgba(140, 2, 6, 0.9),
+    inset 0 0 50px rgba(50, 0, 2, 0.8),
+    0 12px 36px rgba(0, 0, 0, 0.75),
+    0 0 28px rgba(140, 2, 6, 0.35);
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-layer-1 {
+  background: conic-gradient(
+    from var(--orb-angle, 0deg),
+    #000000 0deg,
+    #200002 55deg,
+    #5a0004 110deg,
+    #9e0106 170deg,
+    #480103 230deg,
+    #120001 290deg,
+    #000000 360deg
+  );
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-layer-2 {
+  background: conic-gradient(
+    from calc(var(--orb-angle, 0deg) * 1.4 + 45deg),
+    rgba(0, 0, 0, 0) 0deg,
+    rgba(130, 2, 6, 0.8) 75deg,
+    rgba(45, 1, 2, 0.6) 150deg,
+    rgba(165, 2, 6, 0.85) 215deg,
+    rgba(15, 0, 1, 0.7) 290deg,
+    rgba(0, 0, 0, 0) 360deg
+  );
+  mix-blend-mode: overlay;
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-layer-3 {
+  background: conic-gradient(
+    from calc(var(--orb-angle, 0deg) * -1 + 110deg),
+    rgba(135, 2, 6, 0.7) 0deg,
+    rgba(65, 1, 3, 0.5) 60deg,
+    transparent 130deg,
+    rgba(175, 2, 6, 0.75) 220deg,
+    rgba(25, 0, 2, 0.7) 300deg,
+    rgba(135, 2, 6, 0.7) 360deg
+  );
+  mix-blend-mode: screen;
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-layer-4 {
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 24%,
+    rgba(18, 0, 2, 0.68) 60%,
+    rgba(0, 0, 0, 0.94) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-layer-5 {
+  background: radial-gradient(
+    circle at 35% 26%,
+    rgba(220, 2, 8, 0.42) 0%,
+    rgba(140, 2, 6, 0.22) 22%,
+    rgba(40, 0, 2, 0.08) 45%,
+    transparent 65%
+  );
+  mix-blend-mode: normal;
+}
+
+.erp-process-orb .erp-siri-orb .siri-orb-layer-6 {
+  box-shadow:
+    inset 0 1px 2px rgba(180, 2, 6, 0.5),
+    inset 0 -2px 8px rgba(60, 1, 3, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-process-orb::after {
+    animation: none;
+  }
+}
+
+.erp-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.erp-process-step {
+  display: flex;
+  flex-direction: column;
+  padding-block: 6px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.erp-process-step:hover {
+  transform: translateY(-4px);
+}
+
+.erp-process-num {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #a1a1aa;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.erp-process-step:hover .erp-process-num {
+  color: #ef4444;
+}
+
+.erp-process-line {
+  width: 100%;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.14);
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.erp-process-line-fill {
+  display: block;
+  width: 28%;
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, rgba(255, 255, 255, 0.6));
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
+}
+
+.erp-process-step:hover .erp-process-line-fill {
+  width: 100%;
+  background: #ef4444;
+}
+
+.erp-process-step h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.erp-process-step p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.erp-process-step:hover p {
+  color: #d4d4d8;
+}
+
+/* =========================================================================
+   04 / FAQ (HORIZONTAL DIVIDER ROWS)
+   ========================================================================= */
+
+.erp-faq-list {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.web-apps-faq-section .erp-container {
+  position: relative;
+  z-index: 3;
+}
+
+.web-apps-faq-section .erp-faq-list {
+  max-width: 680px;
+}
+
+.erp-faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  transition: border-color 0.3s ease;
+}
+
+.erp-faq-item.is-open {
+  border-bottom-color: rgba(220, 38, 38, 0.55);
+}
+
+.erp-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: #f4f4f5;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.erp-faq-item:hover .erp-faq-trigger {
+  transform: translateX(6px);
+  color: #ffffff;
+}
+
+.erp-faq-question {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+.erp-faq-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.erp-faq-item.is-open .erp-faq-plus {
+  transform: rotate(45deg);
+}
+
+.erp-faq-answer {
+  padding: 0 32px 20px 0;
+}
+
+.erp-faq-answer p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #a1a1aa;
+  margin: 0;
+  max-width: 780px;
+}
+
+/* =========================================================================
+   05 / EXPLORE MORE (2x2 RELATED SERVICES BENTO GRID)
+   ========================================================================= */
+
+.erp-explore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.erp-explore-grid > div {
+  display: flex;
+  height: 100%;
+}
+
+.erp-explore-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: rgba(14, 10, 12, 0.68);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+.erp-explore-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #ef4444, #ff6b6b);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.erp-explore-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(220, 38, 38, 0.55);
+  background: radial-gradient(circle at 85% 20%, rgba(220, 38, 38, 0.2), rgba(18, 12, 15, 0.84) 72%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 28px rgba(220, 38, 38, 0.22);
+}
+
+.erp-explore-card:hover::before {
+  width: 100%;
+}
+
+.erp-explore-card h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.erp-explore-card p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  margin: 0 0 18px;
+}
+
+.erp-explore-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e4e4e7;
+  transition: color 0.25s ease;
+}
+
+.erp-explore-link svg {
+  transition: transform 0.25s ease;
+}
+
+.erp-explore-card:hover .erp-explore-link {
+  color: #ef4444;
+}
+
+.erp-explore-card:hover .erp-explore-link svg {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+@media (max-width: 900px) {
+  .erp-overview-grid,
+  .erp-capabilities-grid,
+  .erp-process-grid,
+  .erp-explore-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .erp-overview-copy {
+    padding-left: 0;
+    border-left: 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .erp-process-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

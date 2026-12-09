@@ -8,9 +8,10 @@ export const pageGroups = [
   ] },
   { title: "Explore", links: [
     { label: "All services", href: "/services/" },
-    { label: "Projects", href: "/projects/" },
+    { label: "Works", href: "/projects/" },
     { label: "Case studies", href: "/case-studies/" },
     { label: "Grand Malabar Expo", href: "/grand-malabar-expo/" },
+    { label: "Malabar Jalolsavam", href: "/malabar-jalolsavam/" },
     { label: "Blog & insights", href: "/blog/" },
     { label: "FAQs", href: "/faq/" },
     { label: "Contact us", href: "/contact-us/" },

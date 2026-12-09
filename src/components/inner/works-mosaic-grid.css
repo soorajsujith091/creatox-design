@@ -1,0 +1,271 @@
+.cx-works-bento-section {
+  width: 100%;
+  background: #080608;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(40px, 5vw, 76px) var(--section-gutter, clamp(20px, 4vw, 64px)) clamp(56px, 7vw, 96px);
+}
+
+.cx-works-bento-container {
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+.cx-works-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
+  gap: 18px;
+  width: 100%;
+}
+
+.cx-bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #131115;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  text-decoration: none;
+  isolation: isolate;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.cx-bento-card.is-wide {
+  grid-column: span 2;
+  height: clamp(250px, 21vw, 310px);
+}
+
+.cx-bento-card.is-compact {
+  grid-column: span 1;
+  height: clamp(250px, 21vw, 310px);
+}
+
+.cx-bento-card.is-tall,
+.cx-bento-card.is-spotlight {
+  grid-column: span 1;
+  height: clamp(270px, 23vw, 340px);
+}
+
+.cx-bento-img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
+}
+
+.cx-bento-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, transparent 48%, rgba(8, 6, 8, 0.42) 76%, rgba(8, 6, 8, 0.86) 100%);
+  transition: background 0.4s ease;
+}
+
+.cx-bento-card.is-spotlight .cx-bento-overlay {
+  background:
+    radial-gradient(circle at center, rgba(16, 14, 18, 0.36) 0%, rgba(10, 8, 12, 0.72) 100%);
+}
+
+.cx-bento-featured-pill {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.cx-bento-circle-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(12, 10, 14, 0.56);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.cx-bento-copy {
+  position: relative;
+  z-index: 2;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cx-bento-kicker {
+  font-family: var(--font-mono), monospace;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.cx-bento-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(19px, 1.55vw, 24px);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+}
+
+.cx-bento-footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cx-bento-index {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cx-bento-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.cx-bento-spotlight-copy {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.cx-bento-spotlight-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(22px, 1.9vw, 28px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.cx-bento-spotlight-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.74);
+  max-width: 28ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cx-bento-spotlight-link {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Hover States (Image Zoom Only) */
+.cx-bento-card:hover .cx-bento-img,
+.cx-bento-card:focus-visible .cx-bento-img {
+  transform: scale(1.05);
+}
+
+.cx-bento-card:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .cx-works-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cx-bento-card.is-wide {
+    grid-column: span 2;
+    height: 290px;
+  }
+
+  .cx-bento-card.is-compact,
+  .cx-bento-card.is-tall,
+  .cx-bento-card.is-spotlight {
+    grid-column: span 1;
+    height: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cx-works-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .cx-bento-card.is-wide,
+  .cx-bento-card.is-compact,
+  .cx-bento-card.is-tall,
+  .cx-bento-card.is-spotlight {
+    grid-column: span 1;
+    height: 280px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cx-bento-card,
+  .cx-bento-img,
+  .cx-bento-overlay,
+  .cx-bento-circle-icon,
+  .cx-bento-open,
+  .cx-bento-spotlight-link {
+    transition: none !important;
+  }
+
+  .cx-bento-card:hover {
+    transform: none;
+  }
+}

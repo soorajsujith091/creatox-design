@@ -6,7 +6,8 @@
     "dev": "node scripts/dev.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "export:sql": "node scripts/generate_complete_sql.mjs"
   },
   "dependencies": {
     "@splinetool/react-spline": "^4.1.0",

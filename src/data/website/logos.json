@@ -1,0 +1,527 @@
+[
+  {
+    "id": 1,
+    "name": "client logo grand malabar expo 2025",
+    "file": "/images/client-logo-grand-malabar-expo-2025.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "client logo v circle",
+    "file": "/images/client-logo-v-circle.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "client logo bwp premier",
+    "file": "/images/client-logo-bwp-premier.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 4,
+    "name": "client logo charzup",
+    "file": "/images/client-logo-charzup.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 5,
+    "name": "client logo can ice",
+    "file": "/images/client-logo-can-ice.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 6,
+    "name": "client logo esource oil field",
+    "file": "/images/client-logo-esource-oil-field.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 7,
+    "name": "client logo computer care",
+    "file": "/images/client-logo-computer-care.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 8,
+    "name": "client logo dubai corporate games",
+    "file": "/images/client-logo-dubai-corporate-games.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 9,
+    "name": "client logo desham brings",
+    "file": "/images/client-logo-desham-brings.jpg",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 10,
+    "name": "client logo dr nithins pulmocare",
+    "file": "/images/client-logo-dr-nithins-pulmocare.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 11,
+    "name": "client logo edusia foreign studies",
+    "file": "/images/client-logo-edusia-foreign-studies.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 12,
+    "name": "client logo edutech",
+    "file": "/images/client-logo-edutech.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 13,
+    "name": "client logo eway renewable solutions",
+    "file": "/images/client-logo-eway-renewable-solutions.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 14,
+    "name": "client logo kvn farm rich badge",
+    "file": "/images/client-logo-kvn-farm-rich-badge.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 15,
+    "name": "client logo niki nova",
+    "file": "/images/client-logo-niki-nova.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 16,
+    "name": "client logo fizzy simply superior",
+    "file": "/images/client-logo-fizzy-simply-superior.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 17,
+    "name": "client logo grand benale",
+    "file": "/images/client-logo-grand-benale.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 18,
+    "name": "client logo ithatha restaurant",
+    "file": "/images/client-logo-ithatha-restaurant.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 19,
+    "name": "client logo tims education",
+    "file": "/images/client-logo-tims-education.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 20,
+    "name": "client logo iceberg",
+    "file": "/images/client-logo-iceberg.jpg",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 21,
+    "name": "client logo natural floor collections",
+    "file": "/images/client-logo-natural-floor-collections.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 22,
+    "name": "client logo rhythm interiors",
+    "file": "/images/client-logo-rhythm-interiors.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 23,
+    "name": "client logo sweetex",
+    "file": "/images/client-logo-sweetex.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 24,
+    "name": "client logo payyannur eye foundation",
+    "file": "/images/client-logo-payyannur-eye-foundation.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 25,
+    "name": "client logo pcure medi systems",
+    "file": "/images/client-logo-pcure-medi-systems.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 26,
+    "name": "client logo prayanaa ayurveda",
+    "file": "/images/client-logo-prayanaa-ayurveda.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 27,
+    "name": "client logo profit tuners",
+    "file": "/images/client-logo-profit-tuners.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 28,
+    "name": "client logo renovearth green",
+    "file": "/images/client-logo-renovearth-green.jpg",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 29,
+    "name": "client logo veekay trading",
+    "file": "/images/client-logo-veekay-trading.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 30,
+    "name": "client logo lakx fashion",
+    "file": "/images/client-logo-lakx-fashion.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 31,
+    "name": "client logo land sketch surveyors",
+    "file": "/images/client-logo-land-sketch-surveyors.jpg",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 32,
+    "name": "Screenshot 2024 12 30 at 9.43.21 1",
+    "file": "/images/Screenshot-2024-12-30-at-9.43.21-1.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 33,
+    "name": "WhatsApp Image 2026 04 28 at 3.55.04 PM removebg preview 1",
+    "file": "/images/WhatsApp_Image_2026-04-28_at_3.55.04_PM-removebg-preview-1.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 34,
+    "name": "KAMATH 2",
+    "file": "/images/KAMATH-2.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 35,
+    "name": "WhatsApp Image 2026 04 28 at 3.55.06 PM",
+    "file": "/images/WhatsApp-Image-2026-04-28-at-3.55.06-PM.jpeg",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 36,
+    "name": "client logo fathima hospital",
+    "file": "/images/client-logo-fathima-hospital.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 37,
+    "name": "client logo secura green smart",
+    "file": "/images/client-logo-secura-green-smart.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 38,
+    "name": "client logo amana toyota",
+    "file": "/images/client-logo-amana-toyota.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 39,
+    "name": "client logo sheetal refrigeration",
+    "file": "/images/client-logo-sheetal-refrigeration.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 40,
+    "name": "client logo best western plus",
+    "file": "/images/client-logo-best-western-plus.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 41,
+    "name": "client logo humble jo",
+    "file": "/images/client-logo-humble-jo.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 42,
+    "name": "client logo nile food products",
+    "file": "/images/client-logo-nile-food-products.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 43,
+    "name": "client logo sr engineers",
+    "file": "/images/client-logo-sr-engineers.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 44,
+    "name": "client logo bodhys",
+    "file": "/images/client-logo-bodhys.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 45,
+    "name": "client logo natural look collections",
+    "file": "/images/client-logo-natural-look-collections.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 46,
+    "name": "client logo dcg runner",
+    "file": "/images/client-logo-dcg-runner.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 47,
+    "name": "client logo dubai corporate games shutter",
+    "file": "/images/client-logo-dubai-corporate-games-shutter.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 48,
+    "name": "client logo kvn farm rich",
+    "file": "/images/client-logo-kvn-farm-rich.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 49,
+    "name": "client logo fizzy",
+    "file": "/images/client-logo-fizzy.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 50,
+    "name": "client logo nature pure dairy farm",
+    "file": "/images/client-logo-nature-pure-dairy-farm.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 51,
+    "name": "client logo new pacamara",
+    "file": "/images/client-logo-new-pacamara.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 52,
+    "name": "client logo brings traders",
+    "file": "/images/client-logo-brings-traders.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 53,
+    "name": "client logo shilpa pharma",
+    "file": "/images/client-logo-shilpa-pharma.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 54,
+    "name": "client logo aln auto spa",
+    "file": "/images/client-logo-aln-auto-spa.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 55,
+    "name": "client logo jm stonex",
+    "file": "/images/client-logo-jm-stonex.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 56,
+    "name": "client logo cute beauty parlour",
+    "file": "/images/client-logo-cute-beauty-parlour.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 57,
+    "name": "client logo myadwizor",
+    "file": "/images/client-logo-myadwizor.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 58,
+    "name": "client logo mirrorfolio",
+    "file": "/images/client-logo-mirrorfolio.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 59,
+    "name": "client logo aura infinite",
+    "file": "/images/client-logo-aura-infinite.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 60,
+    "name": "client logo rasamaya",
+    "file": "/images/client-logo-rasamaya.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 61,
+    "name": "client logo ice melt",
+    "file": "/images/client-logo-ice-melt.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 62,
+    "name": "client logo clickitchen",
+    "file": "/images/client-logo-clickitchen.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 63,
+    "name": "client logo makkiammas herbal care",
+    "file": "/images/client-logo-makkiammas-herbal-care.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 64,
+    "name": "client logo deeyem motors",
+    "file": "/images/client-logo-deeyem-motors.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 65,
+    "name": "client logo soul cloud",
+    "file": "/images/client-logo-soul-cloud.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 66,
+    "name": "client logo posh curtains",
+    "file": "/images/client-logo-posh-curtains.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 67,
+    "name": "client logo classic four",
+    "file": "/images/client-logo-classic-four.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 68,
+    "name": "client logo dsp it solutions",
+    "file": "/images/client-logo-dsp-it-solutions.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 69,
+    "name": "client logo malabar honey",
+    "file": "/images/client-logo-malabar-honey.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 70,
+    "name": "client logo mount sina hotel",
+    "file": "/images/client-logo-mount-sina-hotel.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 71,
+    "name": "client logo comorin solar",
+    "file": "/images/client-logo-comorin-solar.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 72,
+    "name": "client logo pimt",
+    "file": "/images/client-logo-pimt.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 73,
+    "name": "client logo dvr associates",
+    "file": "/images/client-logo-dvr-associates.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 74,
+    "name": "client logo rhas tourism",
+    "file": "/images/client-logo-rhas-tourism.png",
+    "href": "",
+    "active": true
+  },
+  {
+    "id": 75,
+    "name": "client logo eras",
+    "file": "/images/client-logo-eras.png",
+    "href": "",
+    "active": true
+  }
+]

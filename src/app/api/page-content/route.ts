@@ -1,15 +1,40 @@
 import { NextResponse } from "next/server";
-import { configured, isAdmin, laravel } from "@/lib/cms/server";
+import { cookies } from "next/headers";
+import fs from "fs";
+import path from "path";
+
 export const dynamic = "force-dynamic";
+
+function isAuth() {
+  const token = cookies().get("creatox-cms")?.value;
+  return Boolean(token);
+}
+
 export async function GET(request: Request) {
   const query = new URL(request.url).searchParams;
-  const path = query.get("path") || "/";
+  const rawPath = query.get("path") || "/";
+  const cleanPath = rawPath === "/" ? "/" : `/${rawPath.replace(/^\/|\/$/g, "")}/`;
   const preview = query.get("preview") === "1";
-  if (!configured()) return NextResponse.json({ content: {} });
+
   try {
-    if (preview && !await isAdmin()) return NextResponse.json({ error: "Sign in to preview drafts." }, { status: 401 });
-    const response = await laravel(`${preview ? "/admin" : ""}/page-content?path=${encodeURIComponent(path)}`, {}, preview);
-    const data = await response.json();
-    return NextResponse.json(preview ? { content: data.draft || {} } : data, { status: response.status });
-  } catch { return NextResponse.json({ content: {} }); }
+    const filePath = path.join(process.cwd(), "src/data/website/page-content.json");
+    if (!fs.existsSync(filePath)) {
+      return NextResponse.json({ content: {} });
+    }
+
+    const store = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    const pageData = store[cleanPath];
+    if (!pageData) {
+      return NextResponse.json({ content: {} });
+    }
+
+    // In preview mode, allow reading drafts if logged in or viewing in CMS preview
+    const content = preview && isAuth()
+      ? (pageData.draft || pageData.published || {})
+      : (pageData.published || {});
+
+    return NextResponse.json({ content });
+  } catch {
+    return NextResponse.json({ content: {} });
+  }
 }

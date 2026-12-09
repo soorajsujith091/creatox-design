@@ -1,11 +1,26 @@
+import fs from "fs";
+import path from "path";
 import type { Metadata } from "next";
 import { createElement } from "react";
 import sourcePages from "@/data/website/pages.json";
 import articles from "@/data/website/articles.json";
-import projects from "@/data/website/projects.json";
+import projectsSeed from "@/data/website/projects.json";
 import { innerServices } from "@/data/inner-services";
 
-export { sourcePages, articles, projects, innerServices };
+export type ProjectRecord = (typeof projectsSeed)[number];
+
+export function getProjects(): ProjectRecord[] {
+  try {
+    const filePath = path.join(process.cwd(), "src", "data", "website", "projects.json");
+    const raw = fs.readFileSync(filePath, "utf8");
+    return JSON.parse(raw) as ProjectRecord[];
+  } catch {
+    return projectsSeed;
+  }
+}
+
+export const projects = getProjects();
+export { sourcePages, articles, innerServices };
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://creatoxdesigns.com").replace(/\/$/, "");
 export const companyPages: Record<string, { title: string; description: string }> = {
   "about-us": { title: "Creative at heart. Connected by purpose.", description: "Meet Creatox, the Kannur team bringing branding, design, web development and digital marketing together since 2019." },
@@ -19,21 +34,22 @@ export const companyPages: Record<string, { title: string; description: string }
   "case-studies": { title: "Real brands. Meaningful connections.", description: "Go behind the work: explore Creatox’s case studies, creative approach and digital solutions." },
   blog: { title: "Ideas worth sharing.", description: "Branding, design and digital marketing insights from Creatox. Explore our latest articles and practical perspectives." },
   "grand-malabar-expo": { title: "Bringing people and brands together.", description: "Explore Creatox’s social media, branding, website and advertising work for Grand Malabar Expo 2025." },
+  "malabar-jalolsavam": { title: "Making waves. Reaching millions.", description: "Explore Creatox’s social media and digital campaign work for Malabar Jalolsavam 2026." },
   faq: { title: "Good questions. Clear answers.", description: "Learn about working with Creatox, our services and how to start your next branding, website or digital marketing project." },
 };
 export const aliases: Record<string, string> = { "the-art-of-storytelling": "the-art-of-storytelling-how-human-focused-videos-drive-conversions", "what-is-ppc": "what-is-ppc-learn-the-basics-of-pay-per-click-ppc-marketing", "blog-standard": "blog", "blog-grid": "blog", "portfolio-showcase": "projects", "portfolio-grid": "projects", "careers": "career" };
 export function allPaths() {
-  return [...Object.keys(companyPages), ...innerServices.map(s => `service/${s.slug}`), ...projects.map(p => `portfolio/${p.slug}`), ...articles.map(a => a.slug)];
+  return [...Object.keys(companyPages), ...innerServices.map(s => `service/${s.slug}`), ...getProjects().map(p => `portfolio/${p.slug}`), ...articles.map(a => a.slug)];
 }
 export function pageMetadata(path: string): Metadata {
   const service = innerServices.find(s => `service/${s.slug}` === path);
-  const project = projects.find(p => `portfolio/${p.slug}` === path);
+  const project = getProjects().find(p => `portfolio/${p.slug}` === path);
   const article = articles.find(a => a.slug === path);
   const page = companyPages[path];
   const title = service ? `${service.title} in Kannur` : project?.title || article?.title || (page ? path === "about-us" ? "About us" : path.replace(/-/g," ").replace(/\b\w/g,s=>s.toUpperCase()) : "Page not found");
-  const description = (service?.description || project?.description || article?.description || page?.description || "Explore Creatox Designs.").slice(0,170);
+  const description = (service?.description || project?.description || article?.description || page?.description || "Explore Creatox Designs.").slice(0,155);
   const image = service?.image || project?.image || article?.image || "/images/creatox-immersive-brand-studio-hero.png";
-  return { title: `${title} | Creatox Designs`, description, metadataBase: new URL(siteUrl), alternates: { canonical: `/${path}/` }, openGraph: { title: `${title} | Creatox Designs`, description, url: `${siteUrl}/${path}/`, type: article ? "article" : "website", images: [{ url: image, alt: title }], siteName: "Creatox Designs" }, twitter: { card: "summary_large_image", title, description, images: [image] } };
+  return { title: `${title} | Creatox Designs`, description, metadataBase: new URL(siteUrl), alternates: { canonical: `/${path}/` }, robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }, openGraph: { title: `${title} | Creatox Designs`, description, url: `${siteUrl}/${path}/`, type: article ? "article" : "website", images: [{ url: image, alt: title }], siteName: "Creatox Designs" }, twitter: { card: "summary_large_image", title: `${title} | Creatox Designs`, description, images: [image] } };
 }
 export function JsonLd({ value }: { value: unknown }) {
   return createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(value).replace(/</g,"\\u003c") } });

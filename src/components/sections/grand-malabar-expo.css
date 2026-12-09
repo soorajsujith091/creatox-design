@@ -27,6 +27,8 @@
 .expo-feature .malabar-link{background:#ed1651;color:#fff}
 .expo-feature .malabar-link:hover{background:#c81044}
 .expo-feature .malabar-link:focus-visible{outline-color:#ff86a7}
+.expo-feature .malabar-main-image{aspect-ratio:4/5;background:#000}
+.expo-feature .malabar-main-image>img{object-fit:contain;object-position:center}
 
 /* Campaign-specific image sizing. */
 @media(min-width:768px){.jalolsavam-feature .malabar-feature-grid{grid-template-columns:1.15fr .9fr}.jalolsavam-feature .malabar-content{grid-column:1;grid-row:1}.jalolsavam-feature .jalolsavam-main-image{grid-column:2;grid-row:1}}

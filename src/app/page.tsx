@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ReferenceHome } from "@/components/sections/ReferenceHome";
 import { HomeVideoHero } from "@/components/sections/HomeVideoHero";
 import { ThreePillars } from "@/components/sections/ThreePillars";
@@ -15,10 +16,52 @@ import { CinematicHero } from "@/components/ui/cinematic-landing-hero";
 import "./home-layout.css";
 import { AgencyFilm } from "@/components/sections/AgencyFilm";
 import { BrandsWorkedWith } from "@/components/sections/AgencyIntro";
+import { JsonLd, siteUrl } from "@/lib/inner-content";
+import { companyInfo, socialLinks } from "@/data/stats";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: `${siteUrl}/`,
+  },
+};
 
 export default function Home() {
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: companyInfo.name,
+    url: `${siteUrl}/`,
+    logo: `${siteUrl}/images/Creatox%20Logo-%20new.png`,
+    image: `${siteUrl}/images/creatox-immersive-brand-studio-hero.png`,
+    description:
+      "Full-service digital marketing, branding, web design, and custom software agency in Kannur, Kerala.",
+    foundingDate: companyInfo.established,
+    email: companyInfo.email,
+    telephone: companyInfo.phone1,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "3rd Floor, Chovva Bank Building",
+      addressLocality: "Kannur",
+      addressRegion: "Kerala",
+      postalCode: "670006",
+      addressCountry: "IN",
+    },
+    areaServed: ["Kannur", "Kerala", "India"],
+    sameAs: socialLinks.map(social => social.url),
+  };
+
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: companyInfo.name,
+    url: `${siteUrl}/`,
+  };
+
   return (
-    <div className="home-layout">
+    <>
+      <JsonLd value={organizationSchema} />
+      <JsonLd value={websiteSchema} />
+      <div className="home-layout">
       <HomeVideoHero />
       <div id="home-about"><ReferenceHome showHero={false} showNavigation={false}><ThreePillars /></ReferenceHome></div>
       <AgencyFilm />
@@ -36,6 +79,7 @@ export default function Home() {
       <CmsArticles />
       <BlogGrid />
       <div id="contact"><Footer /></div>
-    </div>
+      </div>
+    </>
   );
 }

@@ -1,5 +1,5 @@
 /* One fluid content width for every homepage section. */
-.project-image-marquee { background: #0a0a0a; overflow: hidden; padding-top: 40px; }
+.project-image-marquee { background: #080608; overflow: hidden; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.07); }
 .project-image-marquee-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 28px; }
 .project-image-marquee-label { color: #DC0208; font-size: 11px; letter-spacing: .12em; margin-bottom: 18px; }
 .project-image-marquee h2 { max-width: 780px; font-family: var(--font-heading), sans-serif; font-size: clamp(32px, 4.5vw, 68px); font-weight: 400; letter-spacing: -.04em; line-height: 1.1; }
@@ -9,6 +9,13 @@
   --section-gutter: clamp(20px, 4vw, 80px);
   width: 100%;
   min-width: 0;
+}
+
+.home-layout .home-video-hero,
+.home-layout .home-video-media,
+.home-layout .agency-about-scroll,
+.home-layout .agency-about-scroll .agency-intro-about {
+  background-color: #040404;
 }
 
 /* Hold the services' final screen while the brands panel scrolls over it. */

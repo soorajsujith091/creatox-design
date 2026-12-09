@@ -1,0 +1,731 @@
+/* =========================================================================
+   SERVICE EDITORIAL SHOWCASE - EXACT ARCHITECTURAL HUD & ORBITAL SYSTEM
+   ========================================================================= */
+
+.service-editorial-wrapper {
+  background-color: #060506;
+  background-image: 
+    linear-gradient(180deg, rgba(6, 5, 6, 0.78) 0%, rgba(6, 5, 6, 0.45) 30%, rgba(6, 5, 6, 0.45) 75%, rgba(6, 5, 6, 0.88) 100%),
+    radial-gradient(ellipse at 50% 50%, rgba(220, 2, 8, 0.08) 0%, transparent 70%),
+    url('/images/creatox-crimson-wave-fixed-bg.jpg');
+  background-attachment: fixed;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: #ffffff;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Background Architectural Grid Lines */
+.editorial-bg-grid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.editorial-vertical-guide-left,
+.editorial-vertical-guide-center,
+.editorial-vertical-guide-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(220, 2, 8, 0.16);
+}
+
+.editorial-vertical-guide-left {
+  left: max(20px, calc(50% - 580px));
+}
+
+.editorial-vertical-guide-center {
+  left: 50%;
+}
+
+.editorial-vertical-guide-right {
+  right: max(20px, calc(50% - 580px));
+}
+
+.service-section {
+  position: relative;
+  padding: 80px 0;
+  border-top: 1px solid rgba(220, 2, 8, 0.22);
+  z-index: 1;
+}
+
+.service-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+/* Eyebrows & Headings */
+.service-eyebrow-tag {
+  display: inline-block;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #DC0208;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.service-title-lg {
+  font-size: clamp(34px, 4.4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* =========================================================================
+   1. THE BIG PICTURE
+   ========================================================================= */
+.big-picture-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+@media (min-width: 900px) {
+  .big-picture-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+  }
+}
+
+.big-picture-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.big-picture-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #DC0208;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  box-shadow: 0 4px 22px rgba(220, 2, 8, 0.5);
+  transition: all 0.25s ease;
+  margin-top: 8px;
+}
+
+.big-picture-cta-btn:hover {
+  background: #b80207;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(220, 2, 8, 0.75);
+}
+
+/* Architectural HUD Glass Card */
+.hud-glass-card {
+  position: relative;
+  background: rgba(22, 17, 19, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 34px 32px 38px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+}
+
+.hud-sheen-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 160px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hud-meta-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.hud-coord-tag,
+.hud-coord-status {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(220, 2, 8, 0.85);
+}
+
+/* Corner crosshair markers */
+.hud-corner-tl, .hud-corner-tr, .hud-corner-bl, .hud-corner-br {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: rgba(220, 2, 8, 0.7);
+  pointer-events: none;
+}
+.hud-corner-tl { top: 8px; left: 8px; border-top: 1.5px solid; border-left: 1.5px solid; }
+.hud-corner-tr { top: 8px; right: 8px; border-top: 1.5px solid; border-right: 1.5px solid; }
+.hud-corner-bl { bottom: 8px; left: 8px; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+.hud-corner-br { bottom: 8px; right: 8px; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+.hud-glass-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+/* =========================================================================
+   2. WHAT WE DO - STACKED NUMERALS & SATIN RED BANNERS
+   ========================================================================= */
+.what-we-do-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-top: 36px;
+}
+
+@media (min-width: 860px) {
+  .what-we-do-layout {
+    grid-template-columns: 90px 1fr;
+    gap: 32px;
+    align-items: stretch;
+  }
+}
+
+/* Giant Stacked Outlined Numerals */
+.giant-numerals-col {
+  display: flex;
+  flex-direction: column;
+  justifyContent: space-between;
+  gap: 12px;
+  user-select: none;
+}
+
+.giant-numeral-item {
+  display: flex;
+  align-items: center;
+  height: 68px;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(48px, 5vw, 64px);
+  line-height: 1;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(220, 2, 8, 0.4);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.giant-numeral-item.is-active,
+.giant-numeral-item:hover {
+  -webkit-text-stroke: 1.5px #DC0208;
+  text-shadow: 0 0 25px rgba(220, 2, 8, 0.6);
+}
+
+/* Offering Rows Stack */
+.offerings-rows-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.offering-row-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-height: 68px;
+  padding: 18px 24px;
+  border-radius: 8px;
+  background: rgba(20, 16, 18, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .offering-row-card {
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+}
+
+/* Red Satin Banner Bar */
+.offering-row-card.is-red-banner {
+  background: linear-gradient(90deg, #DC0208 0%, #a80309 60%, #660105 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 28px rgba(220, 2, 8, 0.35);
+}
+
+.offering-row-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(220, 2, 8, 0.5);
+}
+
+.offering-title {
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.offering-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.offering-row-card:not(.is-red-banner) .offering-desc {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* =========================================================================
+   3. OUR PROCESS - PLANETARY ORBITAL SYSTEM WITH 3D CRIMSON BALL
+   ========================================================================= */
+.process-orbital-stage {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  margin-top: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Central 3D Crimson Sphere Anchor */
+.orbital-center-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbital-ambient-glow {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(220, 2, 8, 0.45) 0%, rgba(140, 2, 6, 0.15) 50%, transparent 75%);
+  filter: blur(35px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* SVG Orbit Track */
+.orbital-svg-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Process Nodes Container */
+.orbital-nodes-grid {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  min-height: 440px;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+@media (min-width: 860px) {
+  .orbital-nodes-grid {
+    display: block;
+  }
+}
+
+/* Process Node Layout */
+.process-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 300px;
+  background: rgba(14, 11, 12, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.process-node:hover {
+  border-color: rgba(220, 2, 8, 0.6);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.9), 0 0 25px rgba(220, 2, 8, 0.3);
+}
+
+@media (min-width: 860px) {
+  /* Node 01: Concept - Bottom Left */
+  .process-node.node-01 {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+  }
+  /* Node 02: Planning - Top Right / Center */
+  .process-node.node-02 {
+    position: absolute;
+    top: 20px;
+    right: 220px;
+  }
+  /* Node 03: Design & Development - Bottom Right */
+  .process-node.node-03 {
+    position: absolute;
+    bottom: 24px;
+    right: 20px;
+  }
+}
+
+/* Radar Dial */
+.node-radar-dial {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px dashed rgba(220, 2, 8, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease;
+}
+
+.node-radar-ring {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(220, 2, 8, 0.35);
+}
+
+.process-node:hover .node-radar-dial {
+  transform: rotate(90deg);
+  border-color: #DC0208;
+}
+
+.node-center-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #DC0208;
+  box-shadow: 0 0 10px #DC0208;
+}
+
+.node-meta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.node-step-tag {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  color: #DC0208;
+}
+
+.node-heading {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.node-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* =========================================================================
+   4. FAQS - ARCHITECTURAL ACCORDION
+   ========================================================================= */
+.faq-accordion-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 32px;
+}
+
+.faq-accordion-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.25s ease;
+}
+
+.faq-accordion-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.faq-accordion-item:hover {
+  border-color: rgba(220, 2, 8, 0.4);
+}
+
+.faq-accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.faq-accordion-trigger:hover {
+  color: #ff4d4d;
+}
+
+.faq-icon-indicator {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #DC0208;
+}
+
+.faq-accordion-body {
+  padding-bottom: 22px;
+  padding-right: 48px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* =========================================================================
+   5. MORE EXPERTISE - 2x2 ARCHITECTURAL CROSSHAIR GRID
+   ========================================================================= */
+
+.section-more-expertise {
+  position: relative;
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+
+.more-expertise-crosshair-wrap {
+  position: relative;
+  margin-top: 48px;
+  background: transparent;
+}
+
+/* Glowing Red Center Intersection Point */
+.expertise-crosshair-center-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.expertise-laser-core {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff2028;
+  box-shadow: 
+    0 0 8px 2px #ff2028,
+    0 0 18px 6px rgba(220, 2, 8, 0.95),
+    0 0 35px 12px rgba(220, 2, 8, 0.55);
+}
+
+@media (min-width: 768px) {
+  .expertise-crosshair-center-glow {
+    display: flex;
+  }
+}
+
+/* The 2x2 Grid Layout with Crosshair Divider Lines */
+.more-expertise-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .more-expertise-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Cell Box Styling */
+.expertise-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 3.8vw, 52px) clamp(24px, 3.5vw, 48px);
+  min-height: 220px;
+  background: transparent;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  /* Continuous Red Crosshair Dividers */
+  /* Top-left cell */
+  .expertise-cell.cell-index-0 {
+    border-right: 1px solid rgba(220, 2, 8, 0.75);
+    border-bottom: 1px solid rgba(220, 2, 8, 0.75);
+  }
+  /* Top-right cell */
+  .expertise-cell.cell-index-1 {
+    border-bottom: 1px solid rgba(220, 2, 8, 0.75);
+  }
+  /* Bottom-left cell */
+  .expertise-cell.cell-index-2 {
+    border-right: 1px solid rgba(220, 2, 8, 0.75);
+  }
+  /* Bottom-right cell */
+  .expertise-cell.cell-index-3 {
+    /* No border */
+  }
+}
+
+@media (max-width: 767px) {
+  .expertise-cell {
+    border-bottom: 1px solid rgba(220, 2, 8, 0.4);
+  }
+  .expertise-cell:last-child {
+    border-bottom: none;
+  }
+}
+
+.expertise-cell:hover {
+  background: rgba(220, 2, 8, 0.025);
+}
+
+.expertise-cell-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+}
+
+.expertise-cell-content {
+  flex: 1;
+}
+
+.expertise-cell-title {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  transition: color 0.25s ease;
+}
+
+.expertise-cell:hover .expertise-cell-title {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+.expertise-cell-desc {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 32px;
+  max-width: 380px;
+}
+
+/* Paired Decorative Angled Arrows on the Left Column */
+.expertise-paired-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  margin-top: 4px;
+  transition: color 0.3s ease;
+}
+
+.expertise-cell:hover .expertise-paired-arrows {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.paired-arrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.expertise-cell:hover .paired-arrow.arrow-up {
+  transform: translate(3px, -3px);
+  color: #DC0208;
+}
+
+.expertise-cell:hover .paired-arrow.arrow-down {
+  transform: translate(3px, 3px);
+  color: #DC0208;
+}
+
+/* Link at Bottom of Cell */
+.expertise-cell-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: auto;
+}
+
+.expertise-link-arrow {
+  transition: transform 0.25s ease;
+}
+
+.expertise-cell-link:hover,
+.expertise-cell:hover .expertise-cell-link {
+  color: #DC0208;
+}
+
+.expertise-cell:hover .expertise-link-arrow {
+  transform: translate(2px, -2px);
+}

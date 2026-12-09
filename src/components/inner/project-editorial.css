@@ -1,0 +1,460 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ==========================================================================
+   Raivat Luxury Editorial Dark & Crimson Case Study Showcase
+   Strictly scoped to .project-editorial-page
+   ========================================================================== */
+
+.project-editorial-page {
+  position: relative;
+  background: #070506;
+  color: #f5f2f2;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  padding-bottom: 80px;
+}
+
+/* Subtle atmospheric crimson glow */
+.project-editorial-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  background: radial-gradient(ellipse at top, rgba(220, 2, 8, 0.12) 0%, rgba(69, 10, 10, 0.04) 50%, transparent 75%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-display {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* --------------------------------------------------------------------------
+   Animation & Reveal Mechanics (IntersectionObserver driven)
+   -------------------------------------------------------------------------- */
+.project-editorial-page .fade-up {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.project-editorial-page .fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-editorial-page .line-expand {
+  display: block;
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, #DC0208 0%, rgba(220, 2, 8, 0.35) 45%, transparent 100%);
+  transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-editorial-page .line-expand.active {
+  width: 100%;
+}
+
+/* Raivat Curtain Reveal & Scale-Out */
+.project-editorial-page .curtain-wrapper {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 20px;
+  border: 1px solid rgba(220, 2, 8, 0.18);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9);
+  background: #0b0607;
+  transition: border-color 0.45s ease, box-shadow 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-editorial-page .curtain-wrapper:hover {
+  border-color: rgba(220, 2, 8, 0.5);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.95), 0 0 30px -5px rgba(220, 2, 8, 0.3);
+  transform: translateY(-4px);
+}
+
+.project-editorial-page .curtain-reveal {
+  position: absolute;
+  inset: -1px;
+  background: #070506;
+  transform-origin: bottom;
+  transform: scaleY(1);
+  transition: transform 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.project-editorial-page .curtain-wrapper.active .curtain-reveal {
+  transform: scaleY(0);
+}
+
+.project-editorial-page .scale-out {
+  transform: scale(1.2);
+  transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+  will-change: transform;
+}
+
+.project-editorial-page .curtain-wrapper.active .scale-out {
+  transform: scale(1);
+}
+
+.project-editorial-page .curtain-wrapper:hover .scale-out {
+  transform: scale(1.05);
+  filter: contrast(1.03) brightness(1.02);
+}
+
+/* Prismatic glass light streak across gallery cards on hover */
+.project-editorial-page .curtain-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(255, 255, 255, 0.04) 75%,
+      transparent 100%);
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 11;
+  transition: none;
+}
+
+.project-editorial-page .curtain-wrapper:hover::after {
+  left: 200%;
+  transition: left 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Tags & Architectural 1px Grid-Line Stats Block
+   -------------------------------------------------------------------------- */
+.project-editorial-meta-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.project-editorial-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.project-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  background: rgba(220, 2, 8, 0.08);
+  border: 1px solid rgba(220, 2, 8, 0.28);
+  color: #ff5258;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-tag-pill:hover {
+  background: rgba(220, 2, 8, 0.22);
+  border-color: #DC0208;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(220, 2, 8, 0.45);
+}
+
+/* 1px Architectural Grid-Line Effect */
+.project-editorial-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(69, 10, 10, 0.45);
+  /* The 1px grid line color */
+  border-top: 1px solid rgba(153, 27, 27, 0.35);
+  border-bottom: 1px solid rgba(153, 27, 27, 0.35);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 56px;
+}
+
+.project-editorial-stat-cell {
+  background: #0b0607;
+  padding: 28px 32px;
+  transition: background 0.35s ease;
+}
+
+.project-editorial-stat-cell:hover {
+  background: #13070a;
+}
+
+.project-editorial-stat-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #DC0208;
+  margin-bottom: 8px;
+}
+
+.project-editorial-stat-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Narrative Cadence (Brief, Objective, Website Design, Results)
+   -------------------------------------------------------------------------- */
+.project-editorial-narrative {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.project-editorial-narrative .ip-copy {
+  max-width: 100%;
+}
+
+/* Editorial Opening Lead Paragraph */
+.project-editorial-narrative .ip-copy>p:first-of-type {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 23px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(220, 2, 8, 0.25);
+  margin-bottom: 40px;
+}
+
+/* Section Headings with Cormorant Garamond Luxury Serif */
+.project-editorial-narrative .ip-copy h2,
+.project-editorial-narrative .ip-copy h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(30px, 3.8vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin: 56px 0 16px;
+  line-height: 1.2;
+  position: relative;
+  display: inline-block;
+  transition: color 0.35s ease;
+}
+
+.project-editorial-narrative .ip-copy h2:hover,
+.project-editorial-narrative .ip-copy h3:hover {
+  color: #ff5258;
+}
+
+/* Section separator underline */
+.project-editorial-narrative .ip-copy h2+.line-expand,
+.project-editorial-narrative .ip-copy h3+.line-expand {
+  margin-bottom: 24px;
+}
+
+/* Body Paragraphs */
+.project-editorial-narrative .ip-copy p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16.5px;
+  line-height: 1.85;
+  margin-bottom: 24px;
+  letter-spacing: -0.005em;
+}
+
+.project-editorial-narrative .ip-copy ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 32px;
+}
+
+.project-editorial-narrative .ip-copy li {
+  position: relative;
+  padding-left: 28px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.project-editorial-narrative .ip-copy li::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #DC0208;
+  box-shadow: 0 0 8px rgba(220, 2, 8, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   Project Gallery - Luxury Editorial Layout
+   -------------------------------------------------------------------------- */
+.project-editorial-gallery-section {
+  max-width: 1080px;
+  margin: 70px auto 0;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.project-editorial-gallery-header {
+  margin-bottom: 36px;
+}
+
+.project-editorial-gallery-eyebrow {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #DC0208;
+  margin-bottom: 12px;
+}
+
+.project-editorial-gallery-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(34px, 4.5vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.project-editorial-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.project-editorial-gallery-grid .gallery-item {
+  position: relative;
+  aspect-ratio: 1.35;
+}
+
+/* Panoramic third item */
+.project-editorial-gallery-grid .gallery-item:nth-child(3n) {
+  grid-column: 1 / -1;
+  aspect-ratio: 2.1;
+}
+
+.project-editorial-gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   CTA / Explore More Work Button
+   -------------------------------------------------------------------------- */
+.project-editorial-cta-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 64px;
+  padding-bottom: 40px;
+}
+
+.project-editorial-cta-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #DC0208;
+  border: 1px solid #DC0208;
+  border-radius: 9999px;
+  min-height: 54px;
+  padding: 14px 34px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: 0 4px 20px rgba(220, 2, 8, 0.35), 0 10px 30px rgba(0, 0, 0, 0.8);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+/* Liquid Prismatic Shine Sweep Across Button */
+.project-editorial-cta-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.04) 20%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.04) 80%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  pointer-events: none;
+  z-index: 1;
+  transition: none;
+}
+
+.project-editorial-cta-btn:hover::before {
+  left: 230%;
+  transition: left 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-editorial-cta-btn:hover {
+  background: #A50106;
+  border-color: #A50106;
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 0 35px rgba(220, 2, 8, 0.8), 0 16px 40px rgba(0, 0, 0, 0.9);
+}
+
+.project-editorial-cta-btn svg {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-editorial-cta-btn:hover svg {
+  transform: translate(3px, -3px) scale(1.15);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .project-editorial-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-editorial-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-editorial-gallery-grid .gallery-item:nth-child(3n) {
+    aspect-ratio: 1.35;
+  }
+}

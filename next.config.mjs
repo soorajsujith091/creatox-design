@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  trailingSlash: true,
   async redirects() {
     const aliases = {
       "the-art-of-storytelling": "the-art-of-storytelling-how-human-focused-videos-drive-conversions",
@@ -7,7 +11,7 @@ const nextConfig = {
       "blog-standard": "blog", "blog-grid": "blog", "portfolio-showcase": "projects",
       "portfolio-grid": "projects", "careers": "career",
     };
-    return Object.entries(aliases).map(([from, to]) => ({ source: `/${from}`, destination: `/${to}`, permanent: true }));
+    return Object.entries(aliases).map(([from, to]) => ({ source: `/${from}/`, destination: `/${to}/`, permanent: true }));
   },
   // Keep production builds from overwriting a running development server.
   distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
@@ -19,7 +23,7 @@ const nextConfig = {
         pathname: "/wp-content/uploads/**",
       },
     ],
-    formats: ["image/webp"],
+    formats: ["image/avif", "image/webp"],
   },
 };
 

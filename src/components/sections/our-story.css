@@ -1,27 +1,510 @@
-.our-story{background:#0a0a0a;color:#fff;padding-block:clamp(48px,6vw,96px)}
-.our-story-header{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:36px}
-.our-story-header h2{font-family:var(--font-heading),sans-serif;font-size:clamp(32px,3.5vw,56px);font-weight:400;line-height:1.1;letter-spacing:-.04em}.our-story-header h2 span{color:#aaa}
-.our-story-header>p{max-width:440px;color:#bbb;font-size:16px;line-height:1.7}
-.our-story-cards{display:grid;grid-template-columns:1fr .75fr 1.25fr;gap:14px;align-items:stretch}
-.our-story-experience,.our-story-statement,.our-story-team{min-width:0;min-height:clamp(360px,30vw,500px);border-radius:12px;overflow:hidden}
-.our-story-experience{position:relative;background:#171717;border:1px solid #ffffff20}.our-story-experience>img{object-fit:cover}
-.our-story-stats{position:absolute;bottom:8px;left:8px;right:8px;display:grid;gap:5px}
-.our-story-stats>div{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:16px;background:#f5f5f0ed;color:#111;border-radius:6px;backdrop-filter:blur(12px);padding:18px 16px}
-.our-story-stats dt{font-family:var(--font-mono),monospace;font-size:10px;line-height:1.5;text-transform:uppercase;max-width:110px;letter-spacing:.03em}
-.our-story-stats dd{font-family:var(--font-heading),sans-serif;font-size:clamp(36px,3.3vw,56px);line-height:1;letter-spacing:-.05em}
-.our-story-statement{position:relative;background:#DC0208;color:#fff;padding:clamp(22px,2vw,36px);display:flex;flex-direction:column;isolation:isolate}
-.our-story-statement::before{content:"";position:absolute;right:-32%;top:8%;width:110%;aspect-ratio:1;background:#8d001b;opacity:.18;clip-path:polygon(0 42%,58% 42%,32% 16%,44% 4%,90% 50%,44% 96%,32% 84%,58% 58%,0 58%);z-index:-1;pointer-events:none;animation:our-story-arrow-drift 9s ease-in-out infinite}
-.our-story-statement::after{content:"";position:absolute;right:-50%;bottom:-12%;width:105%;aspect-ratio:1;background:#ffb3c2;opacity:.08;clip-path:polygon(0 42%,58% 42%,32% 16%,44% 4%,90% 50%,44% 96%,32% 84%,58% 58%,0 58%);z-index:-1;pointer-events:none;animation:our-story-arrow-drift 12s ease-in-out infinite reverse}
-@keyframes our-story-arrow-drift{0%,100%{transform:translate(-8px,8px) rotate(-8deg)}50%{transform:translate(14px,-12px) rotate(5deg)}}
-@media(prefers-reduced-motion:reduce){.our-story-statement::before,.our-story-statement::after{animation:none}}
-.our-story-wordmark{display:flex;align-items:center;gap:8px;font-family:var(--font-heading),sans-serif;font-size:23px;font-weight:500}.our-story-wordmark-dot{font-size:11px;vertical-align:super;margin-left:2px}
-.our-story-belief{font-family:var(--font-heading),sans-serif;font-size:clamp(25px,2.3vw,38px);line-height:1.18;letter-spacing:-.035em;margin-top:auto;padding-top:52px}.our-story-belief>span{color:#fff;font-weight:600}
-.our-story-signature{font-family:var(--font-mono),monospace;font-size:10px;margin-top:22px;color:#ffdde4}
-.our-story-about{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid #ffffff40;margin-top:26px;padding-top:14px;font-size:12px}
-.our-story-about:hover{color:#ffe0e7}.our-story-about:focus-visible{outline:2px solid #fff;outline-offset:4px}
-.our-story-wordmark .our-story-logo{display:block;width:150px;max-width:100%;height:auto;object-fit:contain;filter:brightness(0) invert(1)}
-.our-story-team{display:flex;flex-direction:column;padding:5px;background:#191919;border:1px solid #ffffff20}
-.our-story-team-photo{position:relative;flex:1;min-height:290px;border-radius:8px;overflow:hidden}.our-story-team-photo img{object-fit:cover;object-position:50% 50%}
-.our-story-team figcaption{display:flex;align-items:center;gap:8px;padding:14px 10px;font-size:12px;color:#ddd}.our-story-team figcaption>svg:first-child{color:#DC0208}.our-story-team figcaption>svg:last-child{margin-left:auto;color:#DC0208}
-@media(max-width:1000px) and (min-width:768px){.our-story-cards{grid-template-columns:1fr 1fr}.our-story-team{grid-column:1/-1;min-height:420px}.our-story-team-photo{min-height:350px}.our-story-header>p{max-width:320px;font-size:14px}}
-@media(max-width:767px){.our-story-header{display:block;margin-bottom:28px}.our-story-header>p{margin-top:24px;font-size:14px}.our-story-cards{grid-template-columns:1fr;gap:16px}.our-story-experience{min-height:380px}.our-story-statement{min-height:340px;padding:28px}.our-story-belief{font-size:32px;max-width:340px;padding-top:40px}.our-story-team{min-height:340px}.our-story-team-photo{min-height:280px}.our-story-team figcaption{font-size:11px}.our-story-stats dd{font-size:48px}}
+/* =========================================================================
+   OUR STORY - MODERN ARCHITECTURAL LUXURY HUD & SATIN CRIMSON STYLING
+   ========================================================================= */
+
+.our-story {
+  position: relative;
+  background: #080608;
+  color: #ffffff;
+  padding-block: clamp(56px, 7vw, 110px);
+  overflow: hidden;
+  /* Ambient atmospheric radial crimson glow */
+  background-image: radial-gradient(ellipse at 50% -10%, rgba(220, 2, 8, 0.14) 0%, transparent 65%);
+}
+
+.our-story-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 42px;
+}
+
+.our-story-header h2 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(34px, 4vw, 60px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.our-story-header h2 span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.our-story-header > p {
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Cards Grid Layout */
+.our-story-cards {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr 1.25fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+/* Universal Card Base */
+.our-story-experience,
+.our-story-statement,
+.our-story-team {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(400px, 32vw, 520px);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+/* =========================================================================
+   CARD 1: EXPERIENCE & STATS HUD
+   ========================================================================= */
+.our-story-experience {
+  background: #120e10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.our-story-experience:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 2, 8, 0.45);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.85), 0 0 25px rgba(220, 2, 8, 0.2);
+}
+
+.our-story-experience > img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.our-story-experience:hover > img {
+  transform: scale(1.04);
+}
+
+/* Dark gradient overlay on sculpture photo */
+.our-story-experience::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top Pill Badge on Card 1 */
+.our-story-exp-badge {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.our-story-exp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #DC0208;
+  box-shadow: 0 0 8px #DC0208;
+}
+
+/* Architectural Frosted Glass HUD Stats Panel */
+.our-story-stats {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  background: rgba(14, 11, 13, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7), 0 0 1px 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+.our-story-stats-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.our-story-stats-item:first-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+}
+
+.our-story-stats dt {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 140px;
+  margin: 0;
+}
+
+.our-story-stats dd {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(34px, 3.2vw, 48px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.our-story-stats dd .stat-accent {
+  color: #DC0208;
+  margin-left: 2px;
+}
+
+/* =========================================================================
+   CARD 2: CRIMSON SATIN STATEMENT CARD
+   ========================================================================= */
+.our-story-statement {
+  background: radial-gradient(circle at 85% 15%, #ff2028 0%, #DC0208 42%, #920106 82%, #580004 100%);
+  color: #ffffff;
+  padding: clamp(24px, 2.4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 50px -10px rgba(220, 2, 8, 0.45), 0 0 1px 1px rgba(255, 255, 255, 0.15) inset;
+}
+
+.our-story-statement:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 60px -8px rgba(220, 2, 8, 0.65), 0 0 1px 1px rgba(255, 255, 255, 0.3) inset;
+}
+
+/* Diagonal glass sheen line across the top edge */
+.our-story-statement::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 180px;
+  height: 90px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle background dynamic watermark arrows */
+.our-story-watermark-arrow {
+  position: absolute;
+  right: -30%;
+  top: 15%;
+  width: 105%;
+  aspect-ratio: 1;
+  background: #6a0004;
+  opacity: 0.25;
+  clip-path: polygon(0 42%, 58% 42%, 32% 16%, 44% 4%, 90% 50%, 44% 96%, 32% 84%, 58% 58%, 0 58%);
+  z-index: -1;
+  pointer-events: none;
+  animation: our-story-arrow-drift 10s ease-in-out infinite;
+}
+
+@keyframes our-story-arrow-drift {
+  0%, 100% {
+    transform: translate(-6px, 6px) rotate(-6deg);
+  }
+  50% {
+    transform: translate(12px, -10px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .our-story-watermark-arrow {
+    animation: none;
+  }
+}
+
+.our-story-wordmark {
+  display: flex;
+  align-items: center;
+}
+
+.our-story-wordmark .our-story-logo {
+  display: block;
+  width: 145px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+}
+
+.our-story-belief {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(25px, 2.4vw, 38px);
+  line-height: 1.16;
+  letter-spacing: -0.035em;
+  margin: 36px 0 0;
+  color: #ffffff;
+}
+
+.our-story-belief .voice-highlight {
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(255, 255, 255, 0.7);
+}
+
+.our-story-signature {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ffe6eb;
+  margin: 18px 0 0;
+}
+
+.our-story-sig-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* Interactive Pill Link */
+.our-story-about {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 24px;
+}
+
+.our-story-about:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.our-story-about svg {
+  transition: transform 0.25s ease;
+}
+
+.our-story-about:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================================================
+   CARD 3: TEAM STUDIO CARD
+   ========================================================================= */
+.our-story-team {
+  background: #141012;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.our-story-team:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 2, 8, 0.45);
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.85), 0 0 25px rgba(220, 2, 8, 0.2);
+}
+
+.our-story-team-photo-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.our-story-team-photo-wrap img {
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.our-story-team:hover .our-story-team-photo-wrap img {
+  transform: scale(1.04);
+}
+
+/* Dark gradient vignette over team photo */
+.our-story-team::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Top Live Studio Badge on Card 3 */
+.our-story-team-live-badge {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.our-story-live-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DC0208;
+  box-shadow: 0 0 10px #DC0208;
+  animation: our-story-pulse 2s infinite;
+}
+
+@keyframes our-story-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 2, 8, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(220, 2, 8, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 2, 8, 0);
+  }
+}
+
+/* Bottom Caption Bar on Team Card */
+.our-story-team figcaption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0d0d0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  padding: 16px 20px;
+  margin: 0 -14px -14px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #f3f4f6;
+}
+
+.our-story-team-pin {
+  color: #DC0208;
+  flex-shrink: 0;
+}
+
+.our-story-team figcaption span {
+  flex: 1;
+}
+
+.our-story-team-arrow-btn {
+  display: grid;
+  place-items: center;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: #DC0208;
+  transition: transform 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.our-story-team:hover .our-story-team-arrow-btn {
+  transform: translate(2px, -2px);
+  color: #ff1e26;
+}
+
+/* =========================================================================
+   RESPONSIVE LAYOUTS
+   ========================================================================= */
+@media (max-width: 1050px) and (min-width: 768px) {
+  .our-story-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .our-story-team {
+    grid-column: 1 / -1;
+    min-height: 420px;
+  }
+  .our-story-header > p {
+    max-width: 340px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .our-story-header {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .our-story-header > p {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  .our-story-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .our-story-experience,
+  .our-story-statement,
+  .our-story-team {
+    min-height: 380px;
+  }
+  .our-story-statement {
+    padding: 28px 24px;
+  }
+  .our-story-belief {
+    font-size: 30px;
+    margin-top: 28px;
+  }
+  .our-story-stats dd {
+    font-size: 40px;
+  }
+}

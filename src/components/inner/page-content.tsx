@@ -5,91 +5,683 @@ import { PageText, PageImage, PageLink } from "@/components/cms/PageContent";
 import { StoryCircles } from "./story-circles";
 import { ReferenceHome } from "@/components/sections/ReferenceHome";
 import { AboutStudioRobot } from "./about-studio-robot";
+import { AboutStoryBento } from "./AboutStoryBento";
 import Team01 from "@/components/ui/team-01";
 import AgencyHistory from "@/components/ui/agency-history";
-import { WorksWheelSection } from "@/components/sections/WorksWheelSection";
 
 
-import { ArrowUpRight } from "lucide-react";
+import fs from "fs";
+import path from "path";
+import Image from "next/image";
+import Link from "next/link";
+import teamSeedData from "@/data/website/team.json";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHero, SectionIntro } from "./shell";
-import { ContentGrid, EnquiryForm, MagneticLink, Reveal } from "./interactions";
-import { articles, companyPages, innerServices, JsonLd, projects, siteUrl, sourcePages } from "@/lib/inner-content";
+import { InnerHeroNavigation } from "./hero-navigation";
+import { EnquiryForm, MagneticLink } from "./interactions";
+import { articles, companyPages, getProjects, innerServices, JsonLd, siteUrl, sourcePages } from "@/lib/inner-content";
 import { AgencyPrinciples } from "./agency-principles";
 import { companyInfo } from "@/data/stats";
+import { ProjectEditorialShowcase } from "./ProjectEditorialShowcase";
+import { StickyCardStack, StackCardItem } from "./StickyCardStack";
+import { LifeEditorial } from "./life-editorial";
+import { CaseStudies3DRotatingCarousel } from "./CaseStudies3DRotatingCarousel";
+import { ContactHero } from "./ContactHero";
+import { CareersBentoShowcase } from "./CareersBentoShowcase";
+import { ServiceOfferingsGrid } from "./ServiceOfferingsGrid";
+import { ServiceEditorialShowcase } from "./ServiceEditorialShowcase";
+import { Services3DLayeredScroll } from "./Services3DLayeredScroll";
+import { BlogEditorialGrid } from "./BlogEditorialGrid";
+import "./blog-editorial-grid.css";
+import "./team-hero.css";
+import { WorksMosaicGrid } from "./WorksMosaicGrid";
+import { WorksWorkflowShowcase } from "./WorksWorkflowShowcase";
+import { SiriOrb } from "@/components/SiriOrb";
 
-const teamImage = "/images/WhatsApp%20Image%202026-10-12%20at%2012.56.42%20PM.jpeg";
+const expoCards: StackCardItem[] = [
+  {
+    image: "/images/expo-celebration-aaha-armaadam.webp",
+    eyebrow: "01 / CAMPAIGN",
+    title: "Aaha Armaadam Celebrations",
+    description: "Vibrant regional cultural campaign that brought excitement and energy to audiences across Malabar.",
+    tags: ["Event Branding", "Creative Posters", "Regional Impact"],
+  },
+  {
+    image: "/images/expo-creatox-21m-reach.jpg",
+    eyebrow: "02 / DIGITAL ADS",
+    title: "21 Million+ Campaign Reach",
+    description: "Performance-driven social media ads and content that generated over 21M impressions and 1 Lakh+ walk-ins.",
+    tags: ["Viral Reach", "Social Marketing", "100k+ Visitors"],
+  },
+  {
+    image: "/images/expo-theyyam-night-roof.webp",
+    eyebrow: "03 / CULTURE",
+    title: "Theyyam Heritage & Night Lights",
+    description: "Fusing traditional Malabar artforms and festive night vibes with modern design execution.",
+    tags: ["Cultural Fusion", "Heritage Campaign", "Visual Art"],
+  },
+  {
+    image: "/images/expo-concert-friends-celebration.webp",
+    eyebrow: "04 / EXPERIENCES",
+    title: "Live Concert & Evening Revelry",
+    description: "Immersive on-ground music concerts and celebrations connecting thousands of visitors and families.",
+    tags: ["Mega Concert", "Crowd Engagement", "Live Event"],
+  },
+  {
+    image: "/images/expo-business-growth-booth.webp",
+    eyebrow: "05 / COMMERCE",
+    title: "Business Stalls & Trade Pavilions",
+    description: "Strategic exhibition layout, branded stalls, and trade booths driving high B2B networking and retail sales.",
+    tags: ["B2B Expo", "Trade Pavilions", "Brand Exposure"],
+  },
+  {
+    image: "/images/expo-its-time-2025.webp",
+    eyebrow: "06 / COUNTDOWN",
+    title: "It's Time — Grand Malabar Expo 2025",
+    description: "High-anticipation teaser poster building excitement ahead of the three-day mega showcase at Police Ground, Kannur.",
+    tags: ["Teaser Campaign", "Event Launch", "Visual Design"],
+  },
+  {
+    image: "/images/expo-kannur-travel-suitcase.webp",
+    eyebrow: "07 / DESTINATION",
+    title: "All Roads Lead to Kannur",
+    description: "Playful travel-themed creative highlighting shopping, live concerts, food, and family entertainment.",
+    tags: ["Destination", "Social Media", "Creative Poster"],
+  },
+  {
+    image: "/images/expo-tea-stall-news.webp",
+    eyebrow: "08 / STORYTELLING",
+    title: "Local Buzz & Breaking News",
+    description: "Illustrated storytelling creative capturing everyday conversations and community excitement around the expo.",
+    tags: ["Illustration", "Community", "Regional Connect"],
+  },
+  {
+    image: "/images/expo-stress-to-enjoyment.webp",
+    eyebrow: "09 / LIFESTYLE",
+    title: "From Stress to Enjoyment",
+    description: "Contrast-driven campaign visual inviting working professionals and families to unwind at the expo.",
+    tags: ["Lifestyle", "Brand Storytelling", "Campaign"],
+  },
+];
+
+const teamImage = "/images/creatox-team-full-studio.webp";
 type Block = { type: string; text: string };
 function Blocks({ blocks }: { blocks: Block[] }) {
-  return <div className="ip-copy">{blocks.map((block,index) => block.type === "heading" ? <h2 key={index}><PageText field="748fdfbe0_1" section="page content" label="Heading">{block.text}</PageText></h2> : block.type === "list" ? <ul key={index}><li><PageText field="748fdfbe0_2" section="page content" label="Text">{block.text}</PageText></li></ul> : <p key={index}><PageText field="748fdfbe0_3" section="page content" label="Text">{block.text}</PageText></p>)}</div>;
+  return <div className="ip-copy">{blocks.map((block, index) => block.type === "heading" ? <h2 key={index}><PageText field="748fdfbe0_1" section="page content" label="Heading">{block.text}</PageText></h2> : block.type === "list" ? <ul key={index}><li><PageText field="748fdfbe0_2" section="page content" label="Text">{block.text}</PageText></li></ul> : <p key={index}><PageText field="748fdfbe0_3" section="page content" label="Text">{block.text}</PageText></p>)}</div>;
 }
-function Gallery({ images, label }: { images: string[]; label: string }) {
-  return <div className="ip-gallery">{Array.from(new Set(images)).filter(image=>!image.endsWith(".svg")).map((image,index) => <Reveal key={image}><figure><PageImage field="748fdfbe0_4" section="page content" src={image} alt={`${label} — image ${index + 1}`} fill sizes="(max-width: 767px) 100vw, 50vw" unoptimized={image.startsWith("https://")} /></figure></Reveal>)}</div>;
-}
+
 export function ServicesPage() {
-  return <><PageHero eyebrow="Our expertise" title={companyPages.services.title} description={companyPages.services.description} compact /><section className="ip-section"><div className="ip-service-list">{innerServices.map((service,index) => <Reveal key={service.slug}><article className="ip-service-card"><PageLink field="748fdfbe0_5" section="page content" href={`/service/${service.slug}/`} className="ip-service-card-image" style={{ display: "block" }}><PageImage field="748fdfbe0_6" section="page content" src={service.image} alt={service.title} fill sizes="(max-width: 767px) 100vw, 50vw" /></PageLink><div className="ip-service-card-copy"><span className="ip-eyebrow"><PageText field="748fdfbe0_7" section="page content" label="Text">{String(index+1).padStart(2,"0")}</PageText> <PageText field="748fdfbe0_8" section="page content" label="Text">{"/ EXPERTISE"}</PageText></span><h2><PageText field="748fdfbe0_9" section="page content" label="Heading">{service.title}</PageText></h2><p><PageText field="748fdfbe0_10" section="page content" label="Text">{service.description}</PageText></p><PageLink field="748fdfbe0_11" section="page content" href={`/service/${service.slug}/`} className="ip-button"><PageText field="748fdfbe0_12" section="page content" label="Text">{"Explore service"}</PageText><ArrowUpRight size={17} /></PageLink></div></article></Reveal>)}</div></section></>;
+  return (
+    <>
+      <PageHero
+        eyebrow="Our expertise"
+        title={companyPages.services.title}
+        description={companyPages.services.description}
+        image="/images/creatox-services-hero.jpg"
+        compact
+        className="ip-hero-services"
+      />
+
+      {/* Interactive 3D Layered Scroll Showcase - 2 Rows Animated Fan-Out */}
+      <Services3DLayeredScroll services={innerServices} />
+    </>
+  );
 }
 export function ServicePage({ slug }: { slug: string }) {
-  const service = innerServices.find(service=>service.slug===slug)!;
-  return <><PageHero eyebrow={service.title} title={service.title} description={service.description} image={service.image} imageAlt={service.title} />
-    <JsonLd value={{ "@context": "https://schema.org", "@type": "Service", name: service.title, description: service.description, url:`${siteUrl}/service/${slug}/`, provider: { "@type": "Organization", name: "Creatox Designs", url:siteUrl }, areaServed: { "@type":"Place",name:"Kannur, Kerala" } }} />
-    <section className="ip-section"><SectionIntro label="The big picture" title={service.kicker}><div>{service.paragraphs.map(p=><p key={p}><PageText field="748fdfbe0_13" section="page content" label="Text">{p}</PageText></p>)}</div></SectionIntro><MagneticLink href="/contact-us/">Let’s discuss your project</MagneticLink></section>
-    <section className="ip-section"><SectionIntro label="What we do" title="The right skills. A clear direction." /><div className="ip-feature-grid">{service.offerings.map((item,index)=><Reveal key={item.title}><article className="ip-feature"><span><PageText field="748fdfbe0_14" section="page content" label="Text">{"0"}</PageText><PageText field="748fdfbe0_15" section="page content" label="Text">{index+1}</PageText></span><h3><PageText field="748fdfbe0_16" section="page content" label="Heading">{item.title}</PageText></h3><p><PageText field="748fdfbe0_17" section="page content" label="Text">{item.description}</PageText></p></article></Reveal>)}</div></section>
-    <section className="ip-section"><SectionIntro label="Our process" title="From first conversation to final detail." /><div className="ip-process">{service.process.map(item=><article key={item.title}><h3><PageText field="748fdfbe0_18" section="page content" label="Heading">{item.title}</PageText></h3><p><PageText field="748fdfbe0_19" section="page content" label="Text">{item.description}</PageText></p></article>)}</div></section>
-    <section className="ip-section"><SectionIntro label="FAQs" title="Before we get started." /><div className="ip-faq">{service.faqs.map(faq=><details key={faq.question}><summary><PageText field="748fdfbe0_20" section="page content" label="Text">{faq.question}</PageText></summary><p><PageText field="748fdfbe0_21" section="page content" label="Text">{faq.answer}</PageText></p></details>)}</div></section>
-    <section className="ip-section"><SectionIntro label="More expertise" title="Better, together." /><div className="ip-feature-grid">{innerServices.filter(s=>s.slug!==slug).slice(0,4).map(s=><article className="ip-feature" key={s.slug}><h3><PageText field="748fdfbe0_22" section="page content" label="Heading">{s.title}</PageText></h3><p><PageText field="748fdfbe0_23" section="page content" label="Text">{s.description}</PageText></p><PageLink field="748fdfbe0_24" section="page content" href={`/service/${s.slug}/`}><PageText field="748fdfbe0_25" section="page content" label="Text">{"Explore service"}</PageText><ArrowUpRight size={16}/></PageLink></article>)}</div></section>
-  </>;
+  const service = innerServices.find(service => service.slug === slug)!;
+  const otherServices = innerServices.filter(s => s.slug !== slug);
+
+  // Exact editorial showcase applied strictly to creative-branding as requested
+  if (slug === "creative-branding") {
+    return (
+      <>
+        <PageHero
+          eyebrow={service.title}
+          title={service.title}
+          description={service.description}
+          image={service.image}
+          imageAlt={service.title}
+        />
+        <JsonLd
+          value={{
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+            url: `${siteUrl}/service/${slug}/`,
+            provider: { "@type": "Organization", name: "Creatox Designs", url: siteUrl },
+            areaServed: { "@type": "Place", name: "Kannur, Kerala" },
+          }}
+        />
+        <ServiceEditorialShowcase service={service} otherServices={otherServices} />
+      </>
+    );
+  }
+
+  // All other service pages retain their standard layout
+  return (
+    <>
+      <PageHero
+        eyebrow={service.title}
+        title={service.title}
+        description={service.description}
+        image={service.image}
+        imageAlt={service.title}
+        className={slug === "advertising" ? "ip-hero-advertising" : ""}
+      />
+      <JsonLd
+        value={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+          url: `${siteUrl}/service/${slug}/`,
+          provider: { "@type": "Organization", name: "Creatox Designs", url: siteUrl },
+          areaServed: { "@type": "Place", name: "Kannur, Kerala" },
+        }}
+      />
+      <div className="service-detail-body-wrapper">
+        <section className="ip-section">
+          <SectionIntro label="The big picture" title={service.kicker}>
+            <div>
+              {service.paragraphs.map(p => (
+                <p key={p}>
+                  <PageText field="748fdfbe0_13" section="page content" label="Text">
+                    {p}
+                  </PageText>
+                </p>
+              ))}
+            </div>
+          </SectionIntro>
+          <MagneticLink href="/contact-us/">Let’s discuss your project</MagneticLink>
+        </section>
+        <section className="ip-section about-story-section">
+          <SectionIntro label="What we do" title="The right skills. A clear direction." />
+          <ServiceOfferingsGrid offerings={service.offerings} serviceSlug={slug} />
+        </section>
+        <section className="ip-section">
+          <SectionIntro label="Our process" title="From first conversation to final detail.">
+            <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", width: "100%", paddingRight: "20px", transform: "translateY(-20px)" }}>
+              <SiriOrb size={96} state="idle" />
+            </div>
+          </SectionIntro>
+          <div className="ip-process">
+            {service.process.map(item => (
+              <article key={item.title}>
+                <h3>
+                  <PageText field="748fdfbe0_18" section="page content" label="Heading">
+                    {item.title}
+                  </PageText>
+                </h3>
+                <p>
+                  <PageText field="748fdfbe0_19" section="page content" label="Text">
+                    {item.description}
+                  </PageText>
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className={`ip-section ${slug === "web-and-mobile-apps" ? "web-apps-faq-section" : ""}`}>
+          {slug === "web-and-mobile-apps" && (
+            <div className="web-apps-faq-bg" aria-hidden="true">
+              <img src="/images/web-mobile-faq-visual.jpg" alt="" />
+            </div>
+          )}
+          <SectionIntro label="FAQs" title="Before we get started." />
+          <div className="ip-faq">
+            {service.faqs.map(faq => (
+              <details key={faq.question}>
+                <summary>
+                  <PageText field="748fdfbe0_20" section="page content" label="Text">
+                    {faq.question}
+                  </PageText>
+                </summary>
+                <p>
+                  <PageText field="748fdfbe0_21" section="page content" label="Text">
+                    {faq.answer}
+                  </PageText>
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <section className="ip-section about-story-section">
+          <SectionIntro label="More expertise" title="Better, together." />
+          <div className="ip-feature-grid about-story-grid">
+            {otherServices.slice(0, 4).map(s => (
+              <article className="ip-feature about-story-card" key={s.slug}>
+                <h3>
+                  <PageText field="748fdfbe0_22" section="page content" label="Heading">
+                    {s.title}
+                  </PageText>
+                </h3>
+                <p>
+                  <PageText field="748fdfbe0_23" section="page content" label="Text">
+                    {s.description}
+                  </PageText>
+                </p>
+                <PageLink field="748fdfbe0_24" section="page content" href={`/service/${s.slug}/`}>
+                  <PageText field="748fdfbe0_25" section="page content" label="Text">
+                    {"Explore service"}
+                  </PageText>
+                  <ArrowUpRight size={16} />
+                </PageLink>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </>
+  );
 }
 export function AboutPage() {
-  return <><ReferenceHome heroOnly showNavigation={false} />
-    <StoryCircles />
-    <AboutStudioRobot />
-    <AgencyHistory />
-    <AgencyPrinciples />
-    <section className="ip-section"><SectionIntro label="Get to know us" title="There’s more to the story." /><div className="ip-feature-grid">{[{title:"Our team",href:"/our-team/",description:"Meet the creative people behind our work."},{title:"Life at Creatox",href:"/lifecreatox/",description:"Learning, building and enjoying the journey together."},{title:"Our clients",href:"/our-clients/",description:"Relationships built around a shared purpose."},{title:"Careers",href:"/career/",description:"Bring your ideas and grow with us."}].map(item=><article className="ip-feature" key={item.title}><h3><PageText field="748fdfbe0_26" section="page content" label="Heading">{item.title}</PageText></h3><p><PageText field="748fdfbe0_27" section="page content" label="Text">{item.description}</PageText></p><PageLink field="748fdfbe0_28" section="page content" href={item.href}><PageText field="748fdfbe0_29" section="page content" label="Text">{"Take a look"}</PageText><ArrowUpRight size={16}/></PageLink></article>)}</div></section></>;
+  return (
+    <>
+      <ReferenceHome
+        heroOnly
+        showNavigation
+        heroImage="/images/creatox-about-us-hero.jpg"
+        heroClassName="ref-hero-about-page"
+        showHeroBottom={false}
+      />
+      <StoryCircles />
+      <AboutStudioRobot />
+      <AgencyHistory />
+      <AgencyPrinciples />
+      <AboutStoryBento />
+    </>
+  );
 }
 export function ClientsPage() {
-  const source = sourcePages.find(page=>page.slug==="our-clients")!;
-  return <><PageHero eyebrow="Our clients" title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} compact /><section className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image,index)=><div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index+1}`} width={180} height={90} unoptimized /></div>)}</div></section><section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section></>;
+  const source = sourcePages.find(page => page.slug === "our-clients")!;
+  return <><PageHero eyebrow="Our clients" title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} compact /><section className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}</div></section><section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section></>;
 }
 export function TeamPage() {
-  const source = sourcePages.find(page=>page.slug==="our-team")!;
-  const names = source.blocks.filter(block=>block.type==="heading").slice(1,12).map(block=>block.text);
-  const members = names.map((name, index) => ({ name, image: source.images[index], role: index === 0 ? "Founder & CEO" : undefined }));
-  return <><PageHero eyebrow="Our team" title={companyPages["our-team"].title} description={companyPages["our-team"].description} image={teamImage} imageAlt="Creatox team together in Kannur" /><Team01 members={members} /></>;
+  let rows: Array<{ id: number; name: string; role?: string; department?: string; image?: string; linkedin?: string; website?: string; order?: number; active?: boolean }> = teamSeedData;
+  try {
+    const filePath = path.join(process.cwd(), "src/data/website/team.json");
+    rows = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  } catch {
+    rows = teamSeedData;
+  }
+  const members = rows
+    .filter((m) => m.active !== false)
+    .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.id ?? 0) - (b.id ?? 0))
+    .map((m) => ({
+      id: m.id,
+      name: m.name,
+      role: m.role || undefined,
+      department: m.department || undefined,
+      image: m.image || undefined,
+      socials:
+        m.website || m.linkedin
+          ? { website: m.website || undefined, linkedin: m.linkedin || undefined }
+          : undefined,
+    }));
+  return (
+    <>
+      <section className="team-hero" aria-labelledby="team-hero-title">
+        <InnerHeroNavigation overlay />
+        <div className="team-hero-art" aria-hidden="true">
+          <Image src="/images/creatox-team-y2k-hero.jpg" alt="" fill sizes="100vw" priority />
+        </div>
+        <div className="team-hero-copy">
+          <h1 id="team-hero-title"><span>Our</span>{" "}<span className="team-hero-metallic">Strength</span></h1>
+          <p>The force behind every project.</p>
+          <a href="#creatox-team-heading" className="team-hero-link">
+            Meet the team <span><ArrowDown size={16} aria-hidden="true" /></span>
+          </a>
+        </div>
+      </section>
+      <Team01 members={members} />
+    </>
+  );
 }
 export function LifePage() {
-  const source = sourcePages.find(page=>page.slug==="lifecreatox")!;
-  return <><PageHero eyebrow="Life at Creatox" title={companyPages.lifecreatox.title} description={companyPages.lifecreatox.description} compact /><section className="ip-section"><Gallery images={source.images} label="Life at Creatox" /></section><section className="ip-section"><SectionIntro label="Together, we grow" title="Room for ideas. Space to be you."><p><PageText field="748fdfbe0_31" section="page content" label="Text">{"Our team brings together design, development and marketing. Life at Creatox is about learning, building great work and enjoying the journey together."}</PageText></p></SectionIntro><MagneticLink href="/career/">Explore careers</MagneticLink></section></>;
+  const source = sourcePages.find(page => page.slug === "lifecreatox")!;
+  return <LifeEditorial title={companyPages.lifecreatox.title} description={companyPages.lifecreatox.description} images={source.images} />;
 }
 export function CareerPage() {
-  const jobs=[{title:"Senior Video Editor",experience:"2+ years"},{title:"Video Editing Executive",experience:"6+ months"},{title:"Social Media Manager",experience:"2+ years"},{title:"Video Editor",experience:"6 months–1 year"},{title:"Social Media Executive",experience:"1+ years"}];
-  return <><PageHero eyebrow="Careers" title={companyPages.career.title} description={companyPages.career.description} image={teamImage} imageAlt="The Creatox team" /><section className="ip-section"><SectionIntro label="Why Creatox" title="Create boldly. Grow together." /><div className="ip-feature-grid">{[{title:"Creative freedom",description:"Original thinking and space to do your best work."},{title:"Flexible work culture",description:"A balanced environment that supports productivity and flexibility."},{title:"Growth & learning",description:"Learn continuously alongside a team of creative specialists."},{title:"A passionate team",description:"Build impactful digital experiences with designers, developers and marketers."}].map(item=><article className="ip-feature" key={item.title}><h3><PageText field="748fdfbe0_32" section="page content" label="Heading">{item.title}</PageText></h3><p><PageText field="748fdfbe0_33" section="page content" label="Text">{item.description}</PageText></p></article>)}</div></section><section className="ip-section"><SectionIntro label="Opportunities" title="Find your place."><p><PageText field="748fdfbe0_34" section="page content" label="Text">{"Explore the roles below. Get in touch with our team to confirm current availability and share your portfolio."}</PageText></p></SectionIntro><div className="ip-jobs">{jobs.map(job=><PageAnchor field="anchor_7f7329be6_1" section="page-content" key={job.title} href={`mailto:${companyInfo.email}?subject=${encodeURIComponent(`Career enquiry: ${job.title}`)}`}><div><h3><PageText field="748fdfbe0_35" section="page content" label="Heading">{job.title}</PageText></h3><p><PageText field="748fdfbe0_36" section="page content" label="Text">{job.experience}</PageText> <PageText field="748fdfbe0_37" section="page content" label="Text">{"experience"}</PageText></p></div><ArrowUpRight size={24}/></PageAnchor>)}</div></section><section className="ip-section" id="apply"><SectionIntro label="Join the team" title="We’d love to meet you." /><EnquiryForm career /></section></>;
+  return (
+    <>
+      <PageHero
+        eyebrow="Careers"
+        title={companyPages.career.title}
+        description={companyPages.career.description}
+        image={teamImage}
+        imageAlt="The Creatox team"
+        compact
+      />
+      <CareersBentoShowcase />
+    </>
+  );
 }
 export function ContactPage() {
-  return <><PageHero eyebrow="Get in touch" title={companyPages["contact-us"].title} description={companyPages["contact-us"].description} compact /><section className="ip-section ip-split"><div><span className="ip-eyebrow"><PageText field="748fdfbe0_38" section="page content" label="Text">{"SAY HELLO"}</PageText></span><h2><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h2><dl className="ip-directory"><div><dt><PageText field="748fdfbe0_40" section="page content" label="Text">{"Email"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_42" section="page content" label="Text">{"Call us"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor><PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_45" section="page content" label="Text">{"Visit our studio"}</PageText></dt><dd><address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address><PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer"><PageText field="748fdfbe0_47" section="page content" label="Text">{"Get directions ↗"}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_48" section="page content" label="Text">{"Office hours"}</PageText></dt><dd><PageText field="748fdfbe0_49" section="page content" label="Text">{"Monday–Saturday"}</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">{"9:30 am–6:00 pm IST"}</PageText></dd></div><div><dt><PageText field="748fdfbe0_51" section="page content" label="Text">{"Let’s connect"}</PageText></dt><dd><PageText field="748fdfbe0_52" section="page content" label="Text">{"Mithun Kana Veettil"}</PageText><br /><span style={{color:"#888",fontSize:14}}><PageText field="748fdfbe0_53" section="page content" label="Text">{"Founder & CEO"}</PageText></span></dd></div></dl></div><div><h2 style={{fontSize:32,marginBottom:28}}><PageText field="748fdfbe0_54" section="page content" label="Heading">{"Tell us what you have in mind."}</PageText></h2><EnquiryForm /></div></section></>;
+  return <><ContactHero eyebrow="Get in touch" title={companyPages["contact-us"].title} description={companyPages["contact-us"].description}><InnerHeroNavigation overlay /></ContactHero><section className="ip-section ip-split"><div><span className="ip-eyebrow"><PageText field="748fdfbe0_38" section="page content" label="Text">{"SAY HELLO"}</PageText></span><h2><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h2><dl className="ip-directory"><div><dt><PageText field="748fdfbe0_40" section="page content" label="Text">{"Email"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_42" section="page content" label="Text">{"Call us"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor><PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_45" section="page content" label="Text">{"Visit our studio"}</PageText></dt><dd><address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address><PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer"><PageText field="748fdfbe0_47" section="page content" label="Text">{"Get directions ↗"}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_48" section="page content" label="Text">{"Office hours"}</PageText></dt><dd><PageText field="748fdfbe0_49" section="page content" label="Text">{"Monday–Saturday"}</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">{"9:30 am–6:00 pm IST"}</PageText></dd></div><div><dt><PageText field="748fdfbe0_51" section="page content" label="Text">{"Let’s connect"}</PageText></dt><dd><PageText field="748fdfbe0_52" section="page content" label="Text">{"Mithun Kana Veettil"}</PageText><br /><span style={{ color: "#888", fontSize: 14 }}><PageText field="748fdfbe0_53" section="page content" label="Text">{"Founder & CEO"}</PageText></span></dd></div></dl></div><div><h2 style={{ fontSize: 32, marginBottom: 28 }}><PageText field="748fdfbe0_54" section="page content" label="Heading">{"Tell us what you have in mind."}</PageText></h2><EnquiryForm /></div></section></>;
 }
+const worksMosaicSlugs = [
+  "humble-jo",
+  "amana-toyota-digital-marketing-case-study",
+  "fathima-hospital",
+  "sdh-interiors",
+  "dubai-corporate-games",
+  "kamath-ceramics",
+  "best-western-plus",
+  "edusia",
+];
+
+const excludedWorksSlugs = new Set([
+  "canice-branding-digital-marketing-case-study",
+  "kannur-botanical-identity",
+  "pink-papilio",
+  "best-western-premier",
+  "hudayriyat-corporate-games",
+  "bodhis-salon-social-media-marketing",
+  "hotel-grand-benale-website-launch-campaign",
+  "green-trail-holidays-social-media-marketing",
+  "kvn-farm-rich-website-development",
+  "misty-lounge-resort-branding-website",
+  "pack-n-fresh-website-development",
+  "secura-greensmart-digital-marketing",
+  "sheetal-refrigeration-social-media-marketing",
+  "sunitha-furniture-social-media-marketing",
+]);
+
+const excludedCaseStudySlugs = new Set([
+  "renovearth",
+  "sdh-interiors",
+  "kannur-botanical-identity",
+]);
+
+const worksMosaicCovers: Record<string, string> = {
+  edusia: "/images/edusia-works-cover.jpg",
+  "amana-toyota-digital-marketing-case-study": "/images/amana-toyota-republic-day.webp",
+  "humble-jo": "/images/humble-jo-tubs.jpg",
+  "best-western-plus": "/images/best-western-plus-cover.jpg",
+};
+
+const worksWorkflowCovers: Record<string, string> = {
+  "humble-jo": "/images/humble-jo-tubs-cutout.png",
+  "fizzy-ice-creams": "/images/fizzy-ice-cream-cutout.png",
+  "desham-brings": "/images/desham-brings-cover.webp",
+  "amana-toyota-digital-marketing-case-study": "/images/amana-toyota-cover.jpg",
+  "best-western-plus": "/images/best-western-plus-showcase.webp",
+};
+
 export function WorkPage({ cases = false }: { cases?: boolean }) {
-  const info = companyPages[cases?"case-studies":"projects"];
-  const source = sourcePages.find(page=>page.slug==="projects")!;
-  return <><PageHero eyebrow={cases?"Case studies":"Selected work"} title={info.title} description={info.description} compact />{!cases && <WorksWheelSection />}<section className="ip-section"><ContentGrid kind="projects" items={projects.map(project=>({...project,href:`/portfolio/${project.slug}/`}))} /></section>{!cases && <section className="ip-section"><SectionIntro label="More from the studio" title="A wider view of our work." /><Gallery images={source.images} label="Creatox portfolio" /></section>}</>;
+  const allProjects = getProjects();
+  const info = companyPages[cases ? "case-studies" : "projects"];
+  const allWorkflowItems = allProjects
+    .filter(project => !excludedWorksSlugs.has(project.slug))
+    .map(project => ({
+      ...project,
+      image: worksWorkflowCovers[project.slug] ?? worksMosaicCovers[project.slug] ?? project.image,
+      gallery:
+        project.slug === "humble-jo"
+          ? project.gallery?.filter(img => img !== "/images/humble-jo-tubs.jpg")
+          : project.slug === "fizzy-ice-creams"
+            ? project.gallery?.filter(img => img !== "/images/fizzy-ice-cream-black-currant.jpg")
+            : project.slug === "nile-food-products"
+              ? ["/images/nile-food-products-cover.jpg", "/images/nile-chappathi.jpg", "/images/nile-puttupodi.jpg"]
+              : project.slug === "best-western-plus"
+                ? [
+                  ...(project.gallery || []),
+                  "/images/best-western-plus-birthday-flyer.jpg",
+                  "/images/best-western-plus-keto-bowl.jpg",
+                  "/images/best-western-plus-web-graphic-card.jpg",
+                ]
+                : project.gallery,
+      href: `/works/${project.slug}/`,
+    }));
+  const mosaicItems = worksMosaicSlugs
+    .map(slug => allProjects.find(p => p.slug === slug))
+    .filter((p): p is (typeof allProjects)[number] => Boolean(p))
+    .map(project => ({
+      ...project,
+      image: worksMosaicCovers[project.slug] ?? project.image,
+      href: `/works/${project.slug}/`,
+    }));
+  return (
+    <>
+      <PageHero
+        eyebrow={cases ? "Case studies" : "Selected work"}
+        title={info.title}
+        description={info.description}
+        image={cases ? "/images/creatox-case-studies-hero.jpg" : undefined}
+        compact={cases}
+        className={cases ? "ip-hero-case-studies" : "ip-hero-works"}
+      />
+      {cases ? (
+        <CaseStudies3DRotatingCarousel
+          items={allProjects
+            .filter(project => !excludedCaseStudySlugs.has(project.slug))
+            .map(project => ({ ...project, href: `/portfolio/${project.slug}/` }))}
+        />
+      ) : (
+        <WorksWorkflowShowcase projects={allWorkflowItems} />
+      )}
+    </>
+  );
 }
 export function ProjectPage({ slug }: { slug: string }) {
-  const project=projects.find(project=>project.slug===slug)!;
-  const meaningful = project.blocks.filter(block=>block.text!==project.title && block.text!==project.description);
-  return <><PageHero eyebrow="Case study" title={project.title} description={project.description} image={project.image} imageAlt={`${project.title} project by Creatox`} /><section className="ip-section"><div className="ip-facts">{project.tags.map(tag=><span className="ip-eyebrow" key={tag}><PageText field="748fdfbe0_55" section="page content" label="Text">{tag}</PageText></span>)}</div>{project.facts.length>0 && <dl className="ip-facts">{project.facts.map(fact=><div key={fact.label}><dt><PageText field="748fdfbe0_56" section="page content" label="Text">{fact.label}</PageText></dt><dd><PageText field="748fdfbe0_57" section="page content" label="Text">{fact.value}</PageText></dd></div>)}</dl>}{meaningful.length>0 ? <Blocks blocks={meaningful} /> : <div className="ip-copy"><p><PageText field="748fdfbe0_58" section="page content" label="Text">{"Discover more about our work for "}</PageText><PageText field="748fdfbe0_59" section="page content" label="Text">{project.title}</PageText><PageText field="748fdfbe0_60" section="page content" label="Text">{". Contact the studio for the full project presentation."}</PageText></p></div>}</section>{project.gallery.length>0 && <section className="ip-section"><SectionIntro label="Project gallery" title="The details make the difference." /><Gallery images={project.gallery} label={project.title}/></section>}<section className="ip-section"><PageLink field="748fdfbe0_61" section="page content" href="/case-studies/" className="ip-button"><PageText field="748fdfbe0_62" section="page content" label="Text">{"Explore more work"}</PageText><ArrowUpRight size={18}/></PageLink></section></>;
+  const project = getProjects().find(project => project.slug === slug)!;
+  const heroImage =
+    project.slug === "hotel-grand-benale-website-launch-campaign"
+      ? "/images/grand-benale-hero.jpg"
+      : project.slug === "canice-branding-digital-marketing-case-study"
+        ? "/images/Gemini_Generated_Image_m6s473m6s473m6s4.png"
+        : project.image;
+  return (
+    <>
+      <PageHero eyebrow="Case study" title={project.title} description={project.description} image={heroImage} imageAlt={`${project.title} project by Creatox`} />
+      <ProjectEditorialShowcase project={project} />
+    </>
+  );
 }
-export function BlogPage() {
-  return <><PageHero eyebrow="Blog & insights" title={companyPages.blog.title} description={companyPages.blog.description} compact /><section className="ip-section"><ContentGrid kind="articles" items={articles.map(article=>({...article,href:`/${article.slug}/`}))} /></section></>;
+export function BlogPage({ latestArticles }: { latestArticles: React.ReactNode }) {
+  return (
+    <BlogEditorialGrid
+      latestArticles={latestArticles}
+      articles={articles.map(article => ({ ...article, href: `/${article.slug}/` }))}
+    />
+  );
 }
 export function ArticlePage({ slug }: { slug: string }) {
-  const article=articles.find(article=>article.slug===slug)!;
-  return <><PageHero eyebrow="Insights" title={article.title} description={article.description} image={article.image} imageAlt={article.title} /><JsonLd value={{"@context":"https://schema.org","@type":"BlogPosting",headline:article.title,description:article.description,image:article.image,datePublished:article.date,dateModified:article.modified,author:{"@type":"Organization",name:"Creatox Designs",url:siteUrl},publisher:{"@type":"Organization",name:"Creatox Designs"},mainEntityOfPage:`${siteUrl}/${slug}/`}}/><section className="ip-section ip-article-layout"><aside className="ip-article-meta"><div>CREATOX INSIGHTS<br/><time dateTime={article.date}>{new Date(article.date).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</time></div><PageLink field="748fdfbe0_63" section="page content" href="/blog/"><PageText field="748fdfbe0_64" section="page content" label="Text">{"← All articles"}</PageText></PageLink></aside><Blocks blocks={article.blocks}/></section></>;
+  const article = articles.find(article => article.slug === slug)!;
+  return (
+    <>
+      <JsonLd
+        value={{
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: article.title,
+          description: article.description,
+          image: article.image,
+          datePublished: article.date,
+          dateModified: article.modified,
+          author: { "@type": "Organization", name: "Creatox Designs", url: siteUrl },
+          publisher: { "@type": "Organization", name: "Creatox Designs" },
+          mainEntityOfPage: `${siteUrl}/${slug}/`,
+        }}
+      />
+      <div className="blog-article-read-backdrop">
+        <InnerHeroNavigation />
+        <div className="blog-article-read-container">
+          {/* Light Editorial Article Header */}
+          <header className="blog-article-header-light">
+            <div className="blog-article-top-nav">
+              <nav className="blog-breadcrumb-light" aria-label="Breadcrumb">
+                <Link href="/">Home</Link>
+                <ArrowRight size={12} aria-hidden="true" />
+                <Link href="/blog/">Blog & Insights</Link>
+                <ArrowRight size={12} aria-hidden="true" />
+                <span aria-current="page">Article</span>
+              </nav>
+            </div>
+            <div className="blog-article-meta-lead">
+              <span className="blog-article-meta-badge">CREATOX INSIGHTS</span>
+              <span className="blog-meta-dot" aria-hidden="true">•</span>
+              <time className="blog-article-meta-date" dateTime={article.date}>
+                {new Date(article.date).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </div>
+            <h1 className="blog-article-main-title-light">{article.title}</h1>
+            <p className="blog-article-main-lead-light">{article.description}</p>
+            {article.image && (
+              <div className="blog-article-cover-frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="blog-article-cover-image"
+                />
+              </div>
+            )}
+          </header>
+
+          <section className="ip-section ip-article-layout blog-article-read-layout">
+            <aside className="ip-article-meta blog-article-read-meta">
+              <span className="blog-article-meta-badge">CREATOX INSIGHTS</span>
+              <time className="blog-article-meta-date" dateTime={article.date}>
+                {new Date(article.date).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+              <div className="blog-article-meta-divider" />
+              <PageLink
+                field="748fdfbe0_63"
+                section="page content"
+                href="/blog/"
+                className="blog-article-back-pill"
+              >
+                <PageText field="748fdfbe0_64" section="page content" label="Text">
+                  {"← All articles"}
+                </PageText>
+              </PageLink>
+            </aside>
+            <div className="blog-article-read-main">
+              <div className="blog-article-read-body">
+                <Blocks blocks={article.blocks} />
+              </div>
+              <div className="blog-article-read-bottom-bar">
+                <a href="/blog/" className="blog-article-back-pill">
+                  ← Back to all articles
+                </a>
+                <div className="blog-article-share-cta">
+                  <span>Looking to scale your brand?</span>
+                  <a href="/contact-us/" className="blog-article-cta-btn">
+                    Talk to our team →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </>
+  );
 }
 export function ExpoPage() {
-  const source=sourcePages.find(page=>page.slug==="grand-malabar-expo")!;
-  return <><PageHero eyebrow="Grand Malabar Expo 2025" title={companyPages["grand-malabar-expo"].title} description="A powerful convergence of brands, businesses and opportunities. Explore the creative work behind a remarkable event." image={source.images[0]} imageAlt="Grand Malabar Expo 2025"/><section className="ip-section"><SectionIntro label="What we achieved" title="From strategic planning to powerful execution."><p><PageText field="748fdfbe0_65" section="page content" label="Text">{"A vibrant platform connecting businesses, brands and communities. Creatox helped the expo reach audiences through social media, branding, website development and digital advertising."}</PageText></p></SectionIntro><div className="ip-metrics"><div><strong><PageText field="748fdfbe0_66" section="page content" label="Text">{"1L+"}</PageText></strong><span><PageText field="748fdfbe0_67" section="page content" label="Text">{"Happy visitors"}</PageText></span></div><div><strong><PageText field="748fdfbe0_68" section="page content" label="Text">{"21M+"}</PageText></strong><span><PageText field="748fdfbe0_69" section="page content" label="Text">{"Social content views"}</PageText></span></div><div><strong><PageText field="748fdfbe0_70" section="page content" label="Text">{"2025"}</PageText></strong><span><PageText field="748fdfbe0_71" section="page content" label="Text">{"Grand Malabar Expo"}</PageText></span></div></div></section><section className="ip-section"><SectionIntro label="What we did" title="One event. Many creative touchpoints."/><div className="ip-feature-grid">{["Social media campaigns","Branding","Website development","Ads campaigns","Creative execution","Visual storytelling"].map(title=><article className="ip-feature" key={title}><h3><PageText field="748fdfbe0_72" section="page content" label="Heading">{title}</PageText></h3><p><PageText field="748fdfbe0_73" section="page content" label="Text">{"Strategy-led creative work built around the expo, its businesses and its audience."}</PageText></p></article>)}</div></section><section className="ip-section"><SectionIntro label="Visual storytelling" title="A closer look at the campaign."><p><PageText field="748fdfbe0_74" section="page content" label="Text">{"From eye-catching posters to engaging reels and performance-driven ad creatives, each piece brought together strategy and precise execution."}</PageText></p></SectionIntro><Gallery images={source.images.slice(3)} label="Grand Malabar Expo creative work"/></section></>;
+  const source = sourcePages.find(page => page.slug === "grand-malabar-expo")!;
+  return (
+    <div className="expo-page-wrapper">
+      <PageHero eyebrow="Grand Malabar Expo 2025" title={companyPages["grand-malabar-expo"].title} description="A powerful convergence of brands, businesses and opportunities. Explore the creative work behind a remarkable event." image={source.images[0]} imageAlt="Grand Malabar Expo 2025" />
+      <section className="ip-section"><SectionIntro label="What we achieved" title="From strategic planning to powerful execution."><p><PageText field="748fdfbe0_65" section="page content" label="Text">{"A vibrant platform connecting businesses, brands and communities. Creatox helped the expo reach audiences through social media, branding, website development and digital advertising."}</PageText></p></SectionIntro><div className="ip-metrics"><div><strong><PageText field="748fdfbe0_66" section="page content" label="Text">{"1L+"}</PageText></strong><span><PageText field="748fdfbe0_67" section="page content" label="Text">{"Happy visitors"}</PageText></span></div><div><strong><PageText field="748fdfbe0_68" section="page content" label="Text">{"21M+"}</PageText></strong><span><PageText field="748fdfbe0_69" section="page content" label="Text">{"Social content views"}</PageText></span></div><div><strong><PageText field="748fdfbe0_70" section="page content" label="Text">{"2025"}</PageText></strong><span><PageText field="748fdfbe0_71" section="page content" label="Text">{"Grand Malabar Expo"}</PageText></span></div></div></section>
+      <section className="ip-section expo-campaign-section"><SectionIntro label="Visual storytelling" title="A closer look at the campaign."><p><PageText field="748fdfbe0_74" section="page content" label="Text">{"From eye-catching posters to engaging reels and performance-driven ad creatives, each piece brought together strategy and precise execution."}</PageText></p></SectionIntro><StickyCardStack items={expoCards} sectionEyebrow="VISUAL ARCHIVE" sectionTitle="A closer look at the campaign" /></section>
+    </div>
+  );
+}
+const jalolsavamGridItems = [
+  { src: "/images/malabar-jalolsavam-grid-1.jpg", alt: "Malabar Jalolsavam 2026 — We Made Waves" },
+  { src: "/images/malabar-jalolsavam-grid-2.jpg", alt: "Malabar Jalolsavam 2026 — Navodaya Mangalassery" },
+  { src: "/images/malabar-jalolsavam-grid-3.jpg", alt: "Malabar Jalolsavam 2026 — 5M+ Views" },
+  { src: "/images/malabar-jalolsavam-grid-4.jpg", alt: "Malabar Jalolsavam 2026 — A Million Reasons to Celebrate" },
+  { src: "/images/malabar-jalolsavam-grid-5.jpg", alt: "Malabar Jalolsavam 2026 — Social Media Campaign Posts" },
+  { src: "/images/malabar-jalolsavam-grid-6.jpg", alt: "Malabar Jalolsavam 2026 — Successfully Promoted by Creatox" },
+];
+
+export function MalabarJalolsavamPage() {
+  return (
+    <div className="expo-page-wrapper">
+      <PageHero
+        eyebrow="Malabar Jalolsavam 2026"
+        title={companyPages["malabar-jalolsavam"].title}
+        description="For Malabar Jalolsavam 2026, Creatox brought the excitement of the boat race to social media—helping Navodaya Mangalassery reach audiences far beyond the venue."
+        image="/images/Creatox%20x%20jalolsavam%20copy.jpg.jpeg"
+        imageAlt="Malabar Jalolsavam 2026"
+      />
+      <section className="ip-section">
+        <SectionIntro label="What we achieved" title="From the riverfront to millions of screens.">
+          <p>
+            <PageText field="jalolsavam_1" section="page content" label="Text">
+              {"Creative content, reels and targeted digital promotion amplified the energy of Malabar Jalolsavam 2026 across Kerala and beyond."}
+            </PageText>
+          </p>
+        </SectionIntro>
+        <div className="ip-metrics">
+          <div>
+            <strong><PageText field="jalolsavam_2" section="page content" label="Text">{"5M+"}</PageText></strong>
+            <span><PageText field="jalolsavam_3" section="page content" label="Text">{"Social content views"}</PageText></span>
+          </div>
+          <div>
+            <strong><PageText field="jalolsavam_4" section="page content" label="Text">{"2026"}</PageText></strong>
+            <span><PageText field="jalolsavam_5" section="page content" label="Text">{"Malabar Jalolsavam"}</PageText></span>
+          </div>
+          <div>
+            <strong><PageText field="jalolsavam_6" section="page content" label="Text">{"Navodaya"}</PageText></strong>
+            <span><PageText field="jalolsavam_7" section="page content" label="Text">{"Mangalassery"}</PageText></span>
+          </div>
+        </div>
+        <a
+          href="#creatox-team-heading"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-white/75 hover:text-white transition-colors"
+        >
+          <span>↓ Meet the team</span>
+        </a>
+      </section>
+      <section className="ip-section">
+        <SectionIntro label="Campaign grid" title="A visual story across every frame.">
+          <p>
+            <PageText field="jalolsavam_8" section="page content" label="Text">
+              {"Designed as a cohesive 3×2 grid showcase capturing the race, the digital reach, and the community response."}
+            </PageText>
+          </p>
+        </SectionIntro>
+        <div className="mx-auto grid max-w-[1100px] grid-cols-3 gap-[3px] rounded-2xl border border-white/15 bg-black shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
+          {jalolsavamGridItems.map((item) => (
+            <div key={item.src} className="relative aspect-[3/4] w-full overflow-hidden bg-[#0b0b0d] transition-all duration-300 ease-out hover:scale-[1.06] hover:z-20 hover:shadow-[0_24px_60px_rgba(0,0,0,0.85)] hover:ring-1 hover:ring-white/30 cursor-pointer">
+              <PageImage
+                field="jalolsavam_grid_img"
+                section="page content"
+                src={item.src}
+                alt={item.alt}
+                fill
+                sizes="(max-width: 768px) 33vw, 366px"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+        <a
+          href="#creatox-team-heading"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-white/75 hover:text-white transition-colors"
+        >
+          <span>↓ Meet the team</span>
+        </a>
+      </section>
+    </div>
+  );
 }
 export function FaqPage() {
-  const faqs=innerServices.flatMap(service=>service.faqs.map(faq=>({...faq,service:service.title})));
-  return <><PageHero eyebrow="FAQs" title={companyPages.faq.title} description={companyPages.faq.description} compact/><section className="ip-section"><div className="ip-faq">{faqs.map((faq,index)=><details key={index}><summary><PageText field="748fdfbe0_75" section="page content" label="Text">{faq.question}</PageText></summary><p><span className="ip-eyebrow"><PageText field="748fdfbe0_77" section="page content" label="Text">{faq.service}</PageText></span><PageText field="748fdfbe0_76" section="page content" label="Text">{faq.answer}</PageText></p></details>)}</div></section></>;
+  const faqs = innerServices.flatMap(service => service.faqs.map(faq => ({ ...faq, service: service.title })));
+  return <><PageHero eyebrow="FAQs" title={companyPages.faq.title} description={companyPages.faq.description} compact /><section className="ip-section"><div className="ip-faq">{faqs.map((faq, index) => <details key={index}><summary><PageText field="748fdfbe0_75" section="page content" label="Text">{faq.question}</PageText></summary><p><span className="ip-eyebrow"><PageText field="748fdfbe0_77" section="page content" label="Text">{faq.service}</PageText></span><PageText field="748fdfbe0_76" section="page content" label="Text">{faq.answer}</PageText></p></details>)}</div></section></>;
 }

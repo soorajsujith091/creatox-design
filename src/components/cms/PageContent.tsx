@@ -26,7 +26,7 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
     let active = true;
     const path = pathname === "/" ? "/" : `/${pathname.split("/").filter(Boolean).join("/")}/`;
     const preview = new URLSearchParams(window.location.search).get("cms-preview") === "1";
-    const load = () => fetch(`/api/page-content?path=${encodeURIComponent(path)}${preview ? "&preview=1" : ""}`).then(response => response.ok ? response.json() : { content: {} }).then(data => { if (active) { setValues(data.content || {}); emit(); } }).catch(() => { if (active) setValues({}); });
+    const load = () => fetch(`/api/page-content/?path=${encodeURIComponent(path)}${preview ? "&preview=1" : ""}`).then(response => response.ok ? response.json() : { content: {} }).then(data => { if (active) { setValues(data.content || {}); emit(); } }).catch(() => { if (active) setValues({}); });
     setValues({}); void load();
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== window.parent || !preview) return;

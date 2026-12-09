@@ -1,28 +1,165 @@
 "use client";
 
 /* cms-page-fields */
-import { PageText } from "@/components/cms/PageContent";
-import { useState, type ReactNode, type FormEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { PageText, PageImage } from "@/components/cms/PageContent";
+import { useState, useEffect, useRef, type ReactNode, type FormEvent } from "react";
+import { motion, useReducedMotion, useInView } from "framer-motion";
 import { ArrowUpRight, Search } from "lucide-react";
 import { NotchedProjectCard } from "@/components/ui/notched-project-card";
 import { innerServices } from "@/data/inner-services";
+import "./projects-showcase.css";
+
+export function StatCounter({
+  target,
+  startFrom = 0,
+  duration = 1.6,
+  children,
+}: {
+  target: string;
+  startFrom?: number;
+  duration?: number;
+  children?: ReactNode;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const reduced = useReducedMotion();
+
+  const match = target.match(/^(\d+)(.*)$/);
+  const numericEnd = match ? parseInt(match[1], 10) : 0;
+  const suffix = match ? match[2] : "";
+
+  const [current, setCurrent] = useState(reduced ? numericEnd : startFrom);
+  const [finished, setFinished] = useState(Boolean(reduced));
+
+  useEffect(() => {
+    if (!inView || reduced) {
+      if (reduced) {
+        setCurrent(numericEnd);
+        setFinished(true);
+      }
+      return;
+    }
+
+    let startTimestamp: number | null = null;
+    let animationFrame: number;
+
+    const step = (timestamp: number) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const elapsed = (timestamp - startTimestamp) / 1000;
+      const progress = Math.min(elapsed / duration, 1);
+
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      const val = Math.floor(startFrom + (numericEnd - startFrom) * eased);
+      setCurrent(val);
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(step);
+      } else {
+        setCurrent(numericEnd);
+        setFinished(true);
+      }
+    };
+
+    animationFrame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(animationFrame);
+  }, [inView, numericEnd, startFrom, duration, reduced]);
+
+  return (
+    <span ref={ref} style={{ fontVariantNumeric: "tabular-nums" }}>
+      {finished && children ? children : `${current}${suffix}`}
+    </span>
+  );
+}
+
+function CurtainGalleryItem({ image, label, index }: { image: string; label: string; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setActive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={`curtain-wrapper ${active ? "active" : ""}`}>
+      <div className="curtain-reveal" />
+      <div className="scale-out" style={{ position: "relative", width: "100%", height: "100%" }}>
+        <PageImage
+          field="748fdfbe0_4"
+          section="page content"
+          src={image}
+          alt={`${label} — image ${index + 1}`}
+          fill
+          sizes="(max-width: 900px) 100vw, 50vw"
+          unoptimized={image.startsWith("https://")}
+        />
+      </div>
+    </div>
+  );
+}
+
+export function CurtainGallery({ images, label, className = "" }: { images: string[]; label: string; className?: string }) {
+  return (
+    <div className={`ip-gallery ${className}`.trim()}>
+      {Array.from(new Set(images))
+        .filter((image) => !image.endsWith(".svg"))
+        .map((image, index) => (
+          <CurtainGalleryItem key={image} image={image} label={label} index={index} />
+        ))}
+    </div>
+  );
+}
 
 export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reduced = useReducedMotion();
   return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .8, delay: reduced ? 0 : delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
 
-// Adapted from Bundui's Magnetic Button interaction on 21st.dev.
-// https://21st.dev/community/components/bundui/magnetic-button/default
-export function MagneticLink({ href, children }: { href: string; children: ReactNode }) {
+// Adapted from Bundui's Magnetic Button interaction on 21st.dev with dynamic multi-layer spring physics
+export function MagneticLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [iconPosition, setIconPosition] = useState({ x: 0, y: 0 });
   const reduced = useReducedMotion();
-  return <motion.a className="ip-button" href={href} animate={position} transition={{ type: "spring", stiffness: 180, damping: 15 }} onPointerMove={event => {
-    if (reduced || event.pointerType === "touch") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    setPosition({ x: (event.clientX - bounds.left - bounds.width / 2) * .12, y: (event.clientY - bounds.top - bounds.height / 2) * .12 });
-  }} onPointerLeave={() => setPosition({ x: 0, y: 0 })}>{children}<ArrowUpRight size={18} aria-hidden="true" /></motion.a>;
+  return (
+    <motion.a
+      className={`ip-button ${className}`}
+      href={href}
+      animate={position}
+      transition={{ type: "spring", stiffness: 220, damping: 18, mass: 0.2 }}
+      onPointerMove={event => {
+        if (reduced || event.pointerType === "touch") return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const relX = event.clientX - bounds.left - bounds.width / 2;
+        const relY = event.clientY - bounds.top - bounds.height / 2;
+        setPosition({ x: relX * 0.28, y: relY * 0.28 });
+        setIconPosition({ x: relX * 0.14, y: relY * 0.14 });
+      }}
+      onPointerLeave={() => {
+        setPosition({ x: 0, y: 0 });
+        setIconPosition({ x: 0, y: 0 });
+      }}
+    >
+      <span style={{ position: "relative", zIndex: 2 }}>{children}</span>
+      <motion.span
+        animate={iconPosition}
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        style={{ display: "inline-flex", alignItems: "center", position: "relative", zIndex: 2 }}
+      >
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </motion.span>
+    </motion.a>
+  );
 }
 
 export type ListingItem = { slug: string; title: string; description: string; image: string; tags?: string[]; href: string; date?: string };
@@ -50,7 +187,7 @@ export function EnquiryForm({ career = false }: { career?: boolean }) {
     const data = new FormData(form);
     setBusy(true);setStatus("");
     try {
-      const response = await fetch("/api/leads", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:String(data.get("name")||""),email:String(data.get("email")||""),phone:String(data.get("phone")||""),service:`${career?"Career: ":""}${data.get("service")||"General enquiry"}`,message:String(data.get("message")||""),website:String(data.get("website")||"")})});
+      const response = await fetch("/api/leads/", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:String(data.get("name")||""),email:String(data.get("email")||""),phone:String(data.get("phone")||""),service:`${career?"Career: ":""}${data.get("service")||"General enquiry"}`,message:String(data.get("message")||""),website:String(data.get("website")||"")})});
       const result=await response.json();if(!response.ok)throw new Error(result.error || result.message || "Please check the form and try again.");
       form.reset();setStatus("Thank you. Your enquiry has reached our team. We will be in touch soon.");
     } catch(error){setStatus((error as Error).message||"Unable to send. Please email hello@creatoxdesigns.com.");}finally{setBusy(false);}

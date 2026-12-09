@@ -1,0 +1,169 @@
+@property --orb-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.siri-orb-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  user-select: none;
+}
+
+/* Ambient deep crimson glow beneath orb */
+.siri-orb-ambient {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 2, 6, 0.45) 0%, rgba(60, 1, 3, 0.18) 50%, transparent 72%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Main orb sphere - Deep Dark Crimson & Obsidian Theme */
+.siri-orb-sphere {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 
+    inset 0 0 25px rgba(140, 2, 6, 0.9),
+    inset 0 0 50px rgba(50, 0, 2, 0.8),
+    0 12px 40px rgba(0, 0, 0, 0.95),
+    0 0 28px rgba(140, 2, 6, 0.35);
+  border: 1px solid rgba(140, 2, 6, 0.45);
+  background: #040001;
+  z-index: 1;
+}
+
+/* Layer 1: Base rotating conic gradient (Deep Obsidian & Crimson Velvet) */
+.siri-orb-layer-1 {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--orb-angle, 0deg),
+    #000000 0deg,
+    #200002 55deg,
+    #5a0004 110deg,
+    #9e0106 170deg,
+    #480103 230deg,
+    #120001 290deg,
+    #000000 360deg
+  );
+  animation: orbRotate 16s linear infinite;
+}
+
+/* Layer 2: Deep ruby & wine swirl (Overlay blend mode for deep contrast) */
+.siri-orb-layer-2 {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from calc(var(--orb-angle, 0deg) * 1.4 + 45deg),
+    rgba(0, 0, 0, 0) 0deg,
+    rgba(130, 2, 6, 0.8) 75deg,
+    rgba(45, 1, 2, 0.6) 150deg,
+    rgba(165, 2, 6, 0.85) 215deg,
+    rgba(15, 0, 1, 0.7) 290deg,
+    rgba(0, 0, 0, 0) 360deg
+  );
+  mix-blend-mode: overlay;
+  animation: orbRotate 11s linear infinite;
+}
+
+/* Layer 3: Counter-rotating deep crimson highlights (softened to prevent white washout) */
+.siri-orb-layer-3 {
+  position: absolute;
+  inset: -20%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from calc(var(--orb-angle, 0deg) * -1 + 110deg),
+    rgba(135, 2, 6, 0.7) 0deg,
+    rgba(65, 1, 3, 0.5) 60deg,
+    transparent 130deg,
+    rgba(175, 2, 6, 0.75) 220deg,
+    rgba(25, 0, 2, 0.7) 300deg,
+    rgba(135, 2, 6, 0.7) 360deg
+  );
+  mix-blend-mode: screen;
+  animation: orbCounterRotate 13s linear infinite;
+}
+
+/* Layer 4: Deep black / charcoal core shadow & rich vignette */
+.siri-orb-layer-4 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent 20%,
+    rgba(18, 0, 2, 0.7) 58%,
+    rgba(0, 0, 0, 0.98) 100%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Layer 5: Deep crimson specular reflection (no pale or pink shine) */
+.siri-orb-layer-5 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 26%,
+    rgba(220, 2, 8, 0.42) 0%,
+    rgba(140, 2, 6, 0.22) 22%,
+    rgba(40, 0, 2, 0.08) 45%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+/* Layer 6: Deep red outer optical rim */
+.siri-orb-layer-6 {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 
+    inset 0 1px 2px rgba(180, 2, 6, 0.5),
+    inset 0 -2px 8px rgba(60, 1, 3, 0.8);
+  pointer-events: none;
+}
+
+/* Keyframes */
+@keyframes orbRotate {
+  0% {
+    --orb-angle: 0deg;
+    transform: rotate(0deg);
+  }
+  100% {
+    --orb-angle: 360deg;
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbCounterRotate {
+  0% {
+    --orb-angle: 360deg;
+    transform: rotate(360deg);
+  }
+  100% {
+    --orb-angle: 0deg;
+    transform: rotate(0deg);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .siri-orb-layer-1,
+  .siri-orb-layer-2,
+  .siri-orb-layer-3 {
+    animation: none !important;
+  }
+}

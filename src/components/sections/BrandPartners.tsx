@@ -8,10 +8,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Asterisk } from "lucide-react";
 
 const partners = [
-  { name: "Best Western Plus", href: "https://creatoxdesigns.com/portfolio/best-western-plus/" },
-  { name: "Desham Brings", href: "https://creatoxdesigns.com/portfolio/desham-brings/" },
-  { name: "Humble Jo", href: "https://creatoxdesigns.com/portfolio/humble-jo/" },
-  { name: "Amana Toyota", href: "https://creatoxdesigns.com/portfolio/amana-toyota-digital-marketing-case-study/" },
+  { name: "Best Western Plus", href: "/portfolio/best-western-plus/" },
+  { name: "Desham Brings", href: "/portfolio/desham-brings/" },
+  { name: "Humble Jo", href: "/portfolio/humble-jo/" },
+  { name: "Amana Toyota", href: "/portfolio/amana-toyota-digital-marketing-case-study/" },
 ];
 
 export function BrandPartners() {

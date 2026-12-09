@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 /* cms-page-fields */
 import { PageText, PageImage, PageLink } from "@/components/cms/PageContent";
@@ -8,21 +8,9 @@ import { useState } from "react";
 
 import { ArrowUpRight, Plus } from "lucide-react";
 import { SectionLabel } from "../SectionLabel";
-import { Component as GradientBlurBackground } from "@/components/ui/gradient-blur-bg";
 import "./three-pillars.css";
 
 const disciplines = [
-  {
-    title: "Market & Grow", heading: ["Market", "& Grow"],
-    description: "Reach the right people with the right message. We connect strategy, content and digital campaigns to help your brand build its presence and grow.",
-    link: "/service/social-media-management/", button: "Explore digital marketing",
-    details: [
-      { title: "Social media management", text: "Build a consistent presence through content planning, creative posts and social campaigns that reflect your brand and encourage your audience to engage." },
-      { title: "Ads & campaigns", text: "Reach relevant audiences through Facebook, Instagram and Google advertising. We connect campaign strategy with creative messages and clear business objectives." },
-      { title: "Search engine optimisation", text: "Help people discover your business with relevant content, clear page structure and SEO work focused on the services and information your audience searches for." },
-      { title: "Content-led growth", text: "From campaign visuals to video and written content, we bring creative production and marketing together to give your brand a stronger, more consistent voice." },
-    ],
-  },
   {
     title: "Design & Experience", heading: ["Design", "& Experience"],
     description: "Build a brand people recognise, remember and connect with. We turn your story into a visual identity that works across every touchpoint.",
@@ -46,13 +34,23 @@ const disciplines = [
       { title: "Search-friendly foundations", text: "Structured pages, descriptive headings and considered site architecture give your content a clear foundation for search visibility and future growth." },
     ],
   },
+  {
+    title: "Market & Grow", heading: ["Market", "& Grow"],
+    description: "Reach the right people with the right message. We connect strategy, content and digital campaigns to help your brand build its presence and grow.",
+    link: "/service/social-media-management/", button: "Explore digital marketing",
+    details: [
+      { title: "Social media management", text: "Build a consistent presence through content planning, creative posts and social campaigns that reflect your brand and encourage your audience to engage." },
+      { title: "Ads & campaigns", text: "Reach relevant audiences through Facebook, Instagram and Google advertising. We connect campaign strategy with creative messages and clear business objectives." },
+      { title: "Search engine optimisation", text: "Help people discover your business with relevant content, clear page structure and SEO work focused on the services and information your audience searches for." },
+      { title: "Content-led growth", text: "From campaign visuals to video and written content, we bring creative production and marketing together to give your brand a stronger, more consistent voice." },
+    ],
+  },
 ];
 
 export function ThreePillars() {
   const reduced = useReducedMotion();
   const [openDetail, setOpenDetail] = useState<string | null>("0-0");
   return <section className="expertise-columns" aria-label="What We Do">
-    <GradientBlurBackground fixed className="expertise-columns-background" />
     <header className="expertise-columns-label"><SectionLabel text="WHAT WE DO"/></header>
     <div className="expertise-columns-grid">{disciplines.map((discipline, index) => <motion.article key={discipline.title} className={`expertise-column expertise-column-${index}`} initial={reduced ? false : { opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: reduced ? 0 : .6 }}>
       <div className="expertise-column-heading">

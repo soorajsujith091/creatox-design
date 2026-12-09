@@ -1,6 +1,11 @@
 ﻿import "server-only";
 import { cookies } from "next/headers";
-export const configured = () => Boolean(process.env.LARAVEL_API_URL);
+export const configured = () => {
+  const url = process.env.LARAVEL_API_URL;
+  if (!url) return false;
+  if (process.env.VERCEL && /localhost|127\.0\.0\.1/.test(url)) return false;
+  return true;
+};
 export async function laravel(path: string, init: RequestInit = {}, authenticated = false) {
   if (!configured()) throw new Error("The content server is not configured.");
   const headers = new Headers(init.headers);
@@ -10,7 +15,7 @@ export async function laravel(path: string, init: RequestInit = {}, authenticate
     if (!token) return new Response(JSON.stringify({ error: "Please sign in." }), { status: 401 });
     headers.set("Authorization", `Bearer ${token}`);
   }
-  return fetch(`${process.env.LARAVEL_API_URL!.replace(/\/$/, "")}${path}`, { ...init, headers, cache: "no-store", signal: AbortSignal.timeout(15000) });
+  console.log("[DEBUG FETCH] ->", `${process.env.LARAVEL_API_URL!.replace(/\/$/, "")}${path}`); return fetch(`${process.env.LARAVEL_API_URL!.replace(/\/$/, "")}${path}`, { ...init, headers, cache: "no-store", signal: AbortSignal.timeout(15000) });
 }
 export async function isAdmin() {
   if (!configured() || !cookies().get("creatox-cms")?.value) return false;

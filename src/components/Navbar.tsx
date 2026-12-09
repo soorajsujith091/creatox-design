@@ -148,7 +148,7 @@ export function Navbar() {
             className="flex items-center gap-0 shrink-0"
             aria-label="Creatox Designs Home"
           >
-            <BrandLogo className="w-[140px] md:w-[160px]" priority />
+            <BrandLogo className="w-[168px] md:w-[195px]" priority />
           </PageLink>
 
           {/* Desktop Center Links */}
@@ -190,15 +190,15 @@ export function Navbar() {
           >
             <span
               ref={hamburgerTopRef}
-              className="block w-6 h-[2px] bg-[#0A0A0A] origin-center"
+              className="block w-6 h-[2px] bg-white origin-center"
             />
             <span
               ref={hamburgerMidRef}
-              className="block w-6 h-[2px] bg-[#0A0A0A] origin-center"
+              className="block w-6 h-[2px] bg-white origin-center"
             />
             <span
               ref={hamburgerBotRef}
-              className="block w-6 h-[2px] bg-[#0A0A0A] origin-center"
+              className="block w-6 h-[2px] bg-white origin-center"
             />
           </button>
         </div>

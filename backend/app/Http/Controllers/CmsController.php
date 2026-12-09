@@ -35,7 +35,7 @@ class CmsController extends Controller {
         return response()->json(['ok'=>true],201);
     }
     public function index(string $resource) {
-        abort_unless(in_array($resource,['posts','leads','media','images']),404);
+        abort_unless(in_array($resource,['posts','leads','media','images','projects','testimonials','logos','team','studio']),404);
         return DB::table('cms_'.$resource)->orderByDesc('created_at')->limit(500)->get();
     }
     public function save(Request $request, string $resource) {

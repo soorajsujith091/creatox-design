@@ -1,7 +1,8 @@
 "use client";
 
 /* cms-page-fields */
-import { PageImage, PageText, PageLink } from "@/components/cms/PageContent";
+import { PageText, PageLink, PageImage } from "@/components/cms/PageContent";
+import { CmsImage } from "@/components/CmsImage";
 import { useState } from "react";
 
 
@@ -10,15 +11,15 @@ import { ArrowUpRight } from "lucide-react";
 import { SectionLabel } from "../SectionLabel";
 import "./grand-malabar-expo.css";
 
-const expoImage = "https://creatoxdesigns.com/wp-content/uploads/2026/02/WhatsApp-Image-2026-02-24-at-5.15.02-PM.jpeg";
+const expoImage = "/images/expo-celebration-aaha-armaadam.webp";
 
 export function GrandMalabarExpo() {
   const [imageFailed, setImageFailed] = useState(false);
-  const image = imageFailed ? "/images/project-sports-concept.png" : expoImage;
+  const image = imageFailed ? "/images/expo-creatox-21m-reach.jpg" : expoImage;
   const imageAlt = imageFailed ? "Illustrative event campaign concept" : "Grand Malabar Expo 2025 event";
   return <section className="malabar-feature expo-feature site-gutter" aria-labelledby="malabar-heading">
     <ParallaxScrollFeature media={<div className="malabar-main-image malabar-reveal">
-        <PageImage field="a95b3ed6f_1" section="Grand Malabar Expo" src={image} alt={imageAlt} fill unoptimized={!imageFailed} sizes="(max-width: 767px) 100vw, 42vw" onError={() => setImageFailed(true)} />
+        <video src="/videos/grand-malabar-expo.mp4" autoPlay muted loop playsInline controls className="w-full h-full object-cover" />
         <span className="malabar-image-caption"><PageText field="a95b3ed6f_2" section="Grand Malabar Expo" label="Text">{"GRAND MALABAR EXPO / 2025"}</PageText></span>
       </div>}>
 

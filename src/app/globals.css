@@ -33,10 +33,10 @@ html {
 }
 
 body {
-  background-color: #000000;
+  background-color: #080608;
   color: #FFFFFF;
   overflow-x: hidden;
-  cursor: none;
+  cursor: auto;
 }
 
 @media (pointer: coarse) {
