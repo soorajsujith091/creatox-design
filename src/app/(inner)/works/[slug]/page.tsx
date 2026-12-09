@@ -47,6 +47,8 @@ function readImageDimensions(relUrl: string): { w: number; h: number } {
   return { w: 840, h: 560 };
 }
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }

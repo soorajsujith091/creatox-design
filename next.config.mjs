@@ -4,6 +4,14 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   trailingSlash: true,
+  experimental: {
+    outputFileTracingExcludes: {
+      // Work galleries read dimensions at build time. Vercel serves public assets separately.
+      "/works/*": ["./public/**/*"],
+      // The production CMS only allows reading the team JSON.
+      "/api/cms/*": ["./public/**/*"],
+    },
+  },
   async redirects() {
     const aliases = {
       "the-art-of-storytelling": "the-art-of-storytelling-how-human-focused-videos-drive-conversions",
