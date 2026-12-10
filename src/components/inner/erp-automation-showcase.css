@@ -121,111 +121,6 @@
 }
 
 /* =========================================================================
-   02 / CAPABILITIES (2x2 GLOWING RED-BORDER CARDS WITH LARGE NUMERALS)
-   ========================================================================= */
-
-.erp-capabilities-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.erp-capabilities-grid > div {
-  display: flex;
-  height: 100%;
-}
-
-.erp-capability-card {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 26px 28px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(28, 12, 14, 0.68) 0%, rgba(14, 10, 12, 0.78) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(220, 38, 38, 0.48);
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.55),
-    0 0 24px rgba(220, 38, 38, 0.14),
-    inset 0 1px 0 rgba(255, 110, 110, 0.16);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
-}
-
-.erp-capability-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, #ef4444, #ff6b6b);
-  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.erp-capability-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(239, 68, 68, 0.85);
-  background: radial-gradient(circle at 85% 50%, rgba(220, 38, 38, 0.24), rgba(18, 10, 12, 0.88) 72%);
-  box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.78),
-    0 0 36px rgba(220, 38, 38, 0.28),
-    inset 0 1px 0 rgba(255, 140, 140, 0.25);
-}
-
-.erp-capability-card:hover::before {
-  width: 100%;
-}
-
-.erp-capability-copy {
-  flex: 1;
-  min-width: 0;
-}
-
-.erp-capability-copy h3 {
-  font-family: var(--font-heading), sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 8px;
-}
-
-.erp-capability-copy p {
-  font-size: 13px;
-  line-height: 1.65;
-  color: #a1a1aa;
-  margin: 0;
-  transition: color 0.3s ease;
-}
-
-.erp-capability-card:hover .erp-capability-copy p {
-  color: #d4d4d8;
-}
-
-.erp-capability-num {
-  font-family: var(--font-heading), sans-serif;
-  font-size: clamp(44px, 4.5vw, 56px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.04);
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
-  user-select: none;
-  flex-shrink: 0;
-  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease, text-shadow 0.35s ease;
-}
-
-.erp-capability-card:hover .erp-capability-num {
-  color: rgba(220, 38, 38, 0.18);
-  -webkit-text-stroke-color: rgba(239, 68, 68, 0.65);
-  text-shadow: 0 0 24px rgba(220, 38, 38, 0.45);
-}
-
-/* =========================================================================
    03 / PROCESS (PROGRESS STEPS + FLOATING ORB)
    ========================================================================= */
 
@@ -636,7 +531,6 @@
 
 @media (max-width: 900px) {
   .erp-overview-grid,
-  .erp-capabilities-grid,
   .erp-process-grid,
   .erp-explore-grid {
     grid-template-columns: 1fr;

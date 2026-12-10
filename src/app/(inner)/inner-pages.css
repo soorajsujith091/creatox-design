@@ -192,9 +192,114 @@ body:has(.inner-site)>nav {
   min-height: 500px
 }
 
-.ip-hero.ip-hero-works {
-  min-height: calc(100svh - 88px);
-  padding-block: clamp(72px, 9vw, 120px);
+.ip-hero.ip-hero-build-transform {
+  min-height: clamp(520px, 76svh, 770px);
+  align-items: center;
+  padding-block: clamp(112px, 15svh, 158px) clamp(82px, 16svh, 160px);
+  text-align: center;
+}
+
+.ip-hero.ip-hero-build-transform::before {
+  background: linear-gradient(180deg, #0806087d, transparent 28%, transparent 72%, #080608);
+}
+
+.ip-hero-build-transform .ip-breadcrumb {
+  align-self: center;
+  margin-bottom: 24px;
+}
+
+.ip-hero-build-transform .ip-eyebrow {
+  margin-bottom: 12px;
+  color: #ff8f9e;
+}
+
+.ip-hero.ip-hero-build-transform h1 {
+  max-width: 19ch;
+  margin-inline: auto;
+  color: #fff;
+  font-size: clamp(46px, 6.5vw, 108px);
+}
+
+.ip-hero-build-transform .ip-lead {
+  max-width: 56ch;
+  margin: 20px auto 0;
+  color: #eee6ea;
+  font-size: clamp(15px, 1.4vw, 19px);
+}
+
+@media (max-width: 767px) {
+  .ip-hero.ip-hero-build-transform {
+    min-height: clamp(470px, 73svh, 620px);
+    padding-block: 108px 76px;
+  }
+
+  .ip-hero.ip-hero-build-transform h1 {
+    font-size: clamp(32px, 8.5vw, 56px);
+    overflow-wrap: anywhere;
+  }
+
+  .ip-hero-build-transform .ip-lead {
+    margin-top: 14px;
+  }
+}
+
+.ip-hero.ip-hero-careers {
+  min-height: clamp(520px, 72svh, 740px);
+  padding-block: 116px 66px;
+  padding-inline: clamp(24px, 6vw, 112px);
+}
+
+.ip-hero-careers .ip-hero-background img {
+  object-position: 72% center;
+}
+
+.ip-hero.ip-hero-careers::before {
+  background:
+    linear-gradient(90deg, #080608ed, #080608a8 39%, transparent 74%),
+    linear-gradient(180deg, #0806089c, transparent 22%, transparent 72%, #080608);
+}
+
+.ip-hero-careers .ip-breadcrumb {
+  margin-bottom: 30px;
+}
+
+.ip-hero-careers .ip-eyebrow {
+  color: #ff777c;
+  margin-bottom: 16px;
+}
+
+.ip-hero.ip-hero-careers h1 {
+  max-width: 13ch;
+  font-size: clamp(38px, 4.7vw, 82px);
+  line-height: .95;
+  font-weight: 600;
+  text-wrap: wrap;
+}
+
+.ip-hero-careers .ip-lead {
+  max-width: 40ch;
+  margin-top: 20px;
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+
+@media (max-width: 767px) {
+  .ip-hero.ip-hero-careers {
+    min-height: clamp(510px, 78svh, 650px);
+    justify-content: flex-end;
+    padding-block: 110px 38px;
+  }
+
+  .ip-hero-careers .ip-hero-background img {
+    object-position: 76% center;
+  }
+
+  .ip-hero.ip-hero-careers::before {
+    background: linear-gradient(180deg, #080608c7, transparent 25%, #08060825 42%, #080608e8 75%, #080608);
+  }
+
+  .ip-hero.ip-hero-careers h1 {
+    font-size: clamp(32px, 8.5vw, 52px);
+  }
 }
 
 /* Contact Page Hero - Eye Background Image Visibility */
@@ -207,18 +312,6 @@ body:has(.inner-site)>nav {
   background:
     linear-gradient(90deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.58) 42%, rgba(10, 10, 10, 0.2) 100%),
     linear-gradient(0deg, #0a0a0a 0%, transparent 48%);
-}
-
-/* Case Studies Page Hero - Cosmic Horizon Background Visibility */
-.ip-hero-case-studies .ip-hero-background img {
-  object-position: center 30%;
-  opacity: 0.9;
-}
-
-.ip-hero-case-studies::before {
-  background:
-    linear-gradient(90deg, rgba(10, 10, 10, 0.85) 0%, rgba(10, 10, 10, 0.55) 45%, rgba(10, 10, 10, 0.2) 100%),
-    linear-gradient(0deg, #0a0a0a 0%, transparent 45%);
 }
 
 /* Services Page Hero - Metallic Bronze Symbol Visibility */
@@ -320,46 +413,29 @@ body:has(.inner-site)>nav {
 }
 
 /* =========================================================================
-   SERVICE INTERNAL PAGES - FIXED CRIMSON WAVE BACKGROUND
+   SERVICE INTERNAL PAGES
    ========================================================================= */
 
 .service-detail-body-wrapper {
   position: relative;
   width: 100%;
   background-color: #080608;
-  background-image:
-    linear-gradient(180deg, rgba(8, 6, 8, 0.82) 0%, rgba(8, 6, 8, 0.45) 25%, rgba(8, 6, 8, 0.45) 75%, rgba(8, 6, 8, 0.9) 100%),
-    radial-gradient(ellipse at 50% 50%, rgba(220, 2, 8, 0.08) 0%, transparent 70%),
-    url('/images/creatox-crimson-wave-fixed-bg.jpg');
-  background-attachment: fixed;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
   z-index: 1;
 }
 
-/* Ensure child sections have transparent backgrounds so the fixed crimson wave shines through */
+
 .service-detail-body-wrapper>.ip-section {
   background: transparent !important;
   position: relative;
   z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 /* =========================================================================
-   ABOUT PAGES - FIXED CRIMSON WAVE BACKGROUND
+   ABOUT PAGES
    ========================================================================= */
 
 .inner-site:has(.ip-hero-about, .ref-hero-about-page, .about-story-section) {
   background-color: #080608;
-  background-image:
-    linear-gradient(180deg, rgba(8, 6, 8, 0.82) 0%, rgba(8, 6, 8, 0.45) 25%, rgba(8, 6, 8, 0.45) 75%, rgba(8, 6, 8, 0.9) 100%),
-    radial-gradient(ellipse at 50% 50%, rgba(220, 2, 8, 0.08) 0%, transparent 70%),
-    url('/images/creatox-crimson-wave-fixed-bg.jpg');
-  background-attachment: fixed;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
 .inner-site:has(.ip-hero-about, .ref-hero-about-page, .about-story-section) .ip-section,
@@ -380,21 +456,13 @@ body:has(.inner-site)>nav {
 }
 
 /* =========================================================================
-   EXPO PAGE - FIXED CRIMSON WAVE BACKGROUND (STRICTLY ISOLATED)
+   EXPO PAGE
    ========================================================================= */
 
 .expo-page-wrapper {
   position: relative;
   width: 100%;
-  background-color: #080608;
-  background-image:
-    linear-gradient(180deg, rgba(8, 6, 8, 0.82) 0%, rgba(8, 6, 8, 0.45) 25%, rgba(8, 6, 8, 0.45) 75%, rgba(8, 6, 8, 0.9) 100%),
-    radial-gradient(ellipse at 50% 50%, rgba(220, 2, 8, 0.08) 0%, transparent 70%),
-    url('/images/creatox-crimson-wave-fixed-bg.jpg');
-  background-attachment: fixed;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  background-color: #000;
   z-index: 1;
 }
 
@@ -402,7 +470,6 @@ body:has(.inner-site)>nav {
   background: transparent !important;
   position: relative;
   z-index: 2;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .expo-page-wrapper .about-story-card {
@@ -445,10 +512,6 @@ body:has(.inner-site)>nav {
   .ip-hero::before {
     background: linear-gradient(90deg, #080608e8, #080608bf), linear-gradient(0deg, #080608, transparent 55%)
   }
-}
-
-.ip-section {
-  border-top: 1px solid #ffffff15
 }
 
 .ip-section-intro {
@@ -1479,8 +1542,7 @@ body:has(.inner-site)>nav {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
   gap: 40px;
-  padding: 64px clamp(20px, 4vw, 80px) 32px;
-  border-top: 1px solid #333
+  padding: 64px clamp(20px, 4vw, 80px) 32px
 }
 
 .ip-footer h2 {
@@ -2141,8 +2203,7 @@ body:has(.inner-site)>nav {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
   gap: 40px;
-  padding: 64px clamp(20px, 4vw, 80px) 32px;
-  border-top: 1px solid #333
+  padding: 64px clamp(20px, 4vw, 80px) 32px
 }
 
 .ip-footer h2 {
@@ -3011,7 +3072,6 @@ body:has(.inner-site)>nav {
 .about-bento-section {
   position: relative;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .about-bento-dots {

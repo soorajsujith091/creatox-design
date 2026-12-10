@@ -88,7 +88,7 @@ export function ServiceEditorialShowcase({ service, otherServices }: ServiceEdit
       {/* =========================================================================
           SECTION 2: [ WHAT WE DO ] - STACKED NUMERALS & SATIN RED BANNERS
       ========================================================================= */}
-      <section className="service-section section-what-we-do">
+      <section id="web-design-capabilities" className="service-section section-what-we-do">
         <div className="service-container">
           <span className="service-eyebrow-tag">[ WHAT WE DO ]</span>
           <h2 className="service-title-lg">The right skills. A clear direction.</h2>

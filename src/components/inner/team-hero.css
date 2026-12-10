@@ -131,12 +131,12 @@
   .team-hero h1 span,
   .team-hero-copy > p,
   .team-hero-copy > .team-hero-link {
-    animation: team-hero-copy-in 1.65s cubic-bezier(.22, 1, .36, 1) both;
+    animation: team-hero-copy-in .85s cubic-bezier(.22, 1, .36, 1) both;
   }
 
-  .team-hero h1 .team-hero-metallic { animation-delay: 180ms; }
-  .team-hero-copy > p { animation-delay: 360ms; }
-  .team-hero-copy > .team-hero-link { animation-delay: 540ms; }
+  .team-hero h1 .team-hero-metallic { animation-delay: 70ms; }
+  .team-hero-copy > p { animation-delay: 120ms; }
+  .team-hero-copy > .team-hero-link { animation-delay: 170ms; }
 }
 
 @keyframes team-hero-art-in {
@@ -145,7 +145,7 @@
 }
 
 @keyframes team-hero-copy-in {
-  from { opacity: 0; transform: translateY(22px); }
+  from { opacity: .86; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 

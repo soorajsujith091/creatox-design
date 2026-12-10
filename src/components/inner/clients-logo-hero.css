@@ -1,0 +1,221 @@
+.ip-hero.ip-hero-clients-logos {
+  --client-hero-gutter: clamp(20px, 6vw, 120px);
+  align-items: center;
+  min-height: clamp(580px, 88svh, 860px);
+  padding-block: clamp(110px, 14svh, 156px) clamp(42px, 8svh, 84px);
+  padding-inline: var(--client-hero-gutter);
+  background: #080608;
+  text-align: center;
+}
+
+.ip-hero.ip-hero-clients-logos::before {
+  background: linear-gradient(180deg, #08060879, transparent 22%, transparent 87%, #080608);
+}
+
+.clients-logo-horizon {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 90%, #761025, transparent 66%),
+    linear-gradient(180deg, #080608 16%, #240a16 74%, #531022);
+}
+
+.clients-logo-horizon::before {
+  position: absolute;
+  inset: 0 var(--client-hero-gutter);
+  border-inline: 1px solid #ffffff16;
+  content: "";
+}
+
+.clients-logo-horizon::after {
+  position: absolute;
+  right: -16%;
+  bottom: -33%;
+  left: -16%;
+  height: 49%;
+  border: 1px solid #ff74858a;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, #440b18, #080608 68%);
+  box-shadow: 0 -10px 58px #df224b4a;
+  content: "";
+}
+
+.ip-hero-clients-logos > div:not(.ip-hero-background):not(.inner-hero-navigation) {
+  width: 100%;
+  min-width: 0;
+}
+
+.ip-hero-clients-logos .ip-breadcrumb {
+  align-self: center;
+  margin-bottom: 18px;
+}
+
+.ip-hero-clients-logos .ip-eyebrow {
+  margin-bottom: 14px;
+  color: #ff9fb1;
+}
+
+.ip-hero.ip-hero-clients-logos h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(38px, 5.6vw, 84px);
+  color: #fff;
+}
+
+.ip-hero-clients-logos .ip-lead {
+  max-width: 58ch;
+  margin: 16px auto 0;
+  color: #f2e7ed;
+  font-size: clamp(15px, 1.4vw, 19px);
+}
+
+.clients-logo-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px auto 0;
+}
+
+.clients-logo-hero-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding-inline: 17px;
+  border: 1px solid #ffd0dc50;
+  border-radius: 8px;
+  background: #160b13;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clients-logo-hero-actions a:first-child {
+  background: #b7092a;
+}
+
+.clients-logo-hero-actions a:hover {
+  border-color: #ff9cb2;
+}
+
+.clients-logo-hero-actions a:focus-visible,
+.client-logo-cloud button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.client-logo-cloud {
+  width: min(100%, 930px);
+  margin: clamp(24px, 5svh, 46px) auto 0;
+}
+
+.client-logo-cloud-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 11px var(--font-mono), monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #ffc0cd;
+}
+
+.client-logo-cloud-header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: inherit;
+}
+
+.client-logo-cloud-header button:hover {
+  background: #ffffff15;
+}
+
+.client-logo-cloud-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.client-logo-cloud-track {
+  display: flex;
+  width: max-content;
+  animation: clients-logo-slide 38s linear infinite;
+}
+
+.client-logo-cloud-viewport[data-paused="true"] .client-logo-cloud-track,
+.client-logo-cloud-viewport:hover .client-logo-cloud-track {
+  animation-play-state: paused;
+}
+
+.client-logo-cloud-row {
+  --logo-gap: clamp(20px, 3vw, 42px);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--logo-gap);
+  padding: 5px var(--logo-gap) 5px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.client-logo-cloud-row li {
+  display: grid;
+  place-items: center;
+  width: clamp(136px, 16vw, 180px);
+  height: clamp(70px, 8vw, 90px);
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: #fff7f8;
+}
+
+.client-logo-cloud-row img {
+  width: 100%;
+  height: clamp(52px, 6vw, 68px);
+  object-fit: contain;
+}
+
+@keyframes clients-logo-slide {
+  to { transform: translateX(-50%); }
+}
+
+#client-brands {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 640px) {
+  .ip-hero.ip-hero-clients-logos {
+    min-height: 0;
+    padding-block: 110px 42px;
+  }
+
+  .ip-hero.ip-hero-clients-logos h1 {
+    font-size: clamp(32px, 9vw, 54px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-logo-cloud-header button,
+  .client-logo-cloud-row[aria-hidden="true"] {
+    display: none;
+  }
+
+  .client-logo-cloud-viewport {
+    mask-image: none;
+  }
+
+  .client-logo-cloud-track {
+    width: 100%;
+    animation: none;
+  }
+
+  .client-logo-cloud-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 0 0;
+  }
+}

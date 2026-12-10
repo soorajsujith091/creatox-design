@@ -4,14 +4,10 @@
 
 .blog-insights {
   position: relative;
-  background: #080608;
+  background: #000;
   color: #ffffff;
   padding-block: clamp(60px, 8vw, 120px);
   overflow: hidden;
-  /* Ambient atmospheric radial crimson glows */
-  background-image: 
-    radial-gradient(ellipse at 85% 15%, rgba(220, 2, 8, 0.12) 0%, transparent 60%),
-    radial-gradient(circle at 10% 85%, rgba(220, 2, 8, 0.08) 0%, transparent 55%);
 }
 
 .blog-insights-layout {

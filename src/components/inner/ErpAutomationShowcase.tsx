@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import type { InnerService } from "@/data/inner-services";
 import { SiriOrb } from "@/components/SiriOrb";
+import { BlockFeature } from "@/components/ui/block-feature";
+import { TechnologyStack } from "@/components/ui/technology-stack";
 import { Reveal } from "./interactions";
 import "./erp-automation-showcase.css";
 
@@ -64,37 +66,21 @@ export function ErpAutomationShowcase({ service, otherServices }: ErpAutomationS
         </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 02: CAPABILITIES (2x2 CRIMSON-GLOW CARDS + NUMERALS)
-      ===================================================================== */}
       <section className="ip-section erp-section" aria-labelledby={`${service.slug}-capabilities-heading`}>
         <div className="erp-container">
           <Reveal className="erp-section-header">
             <span className="erp-eyebrow">
-              <span>02 / CAPABILITIES</span>
+              <span>BUILD &amp; TRANSFORM</span>
             </span>
             <h2 id={`${service.slug}-capabilities-heading`} className="erp-section-title">
-              The right skills.
-              <br />
-              A clear direction.
+              What we can build
             </h2>
           </Reveal>
 
-          <div className="erp-capabilities-grid">
-            {service.offerings.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.06}>
-                <article className="erp-capability-card">
-                  <div className="erp-capability-copy">
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                  <span className="erp-capability-num" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <BlockFeature service={service} />
+          <Reveal>
+            <TechnologyStack />
+          </Reveal>
         </div>
       </section>
 

@@ -227,7 +227,6 @@ body:has(.life-iris[data-iris-active]) { overflow-x: clip; }
 
 .life-instagram {
   padding: clamp(34px, 5vw, 72px) var(--life-gutter);
-  border-top: 1px solid #c9b9ad;
   background: #f8f4ee;
   scroll-margin-top: 82px;
 }
@@ -314,7 +313,6 @@ body:has(.life-iris[data-iris-active]) { overflow-x: clip; }
   gap: clamp(26px, 6vw, 96px);
   align-items: end;
   padding: clamp(50px, 9vw, 128px) var(--life-gutter);
-  border-top: 1px solid #c9b9ad;
   background: #e5dbd1;
 }
 

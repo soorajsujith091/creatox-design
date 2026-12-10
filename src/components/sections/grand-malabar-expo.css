@@ -16,7 +16,7 @@
 @media(prefers-reduced-motion:reduce){.malabar-reveal{opacity:1!important;transform:none!important}.malabar-link{transition:none}}
 
 /* Expo palette drawn from the pink, green and blue event logo. */
-.expo-feature{background:radial-gradient(ellipse at 95% 20%,#082e40 0%,transparent 55%),radial-gradient(ellipse at 50% 100%,#14291e 0%,transparent 55%),#080d12;color:#fff}
+.expo-feature{background:#000;color:#fff}
 .expo-feature .section-label{color:#ff668f}
 .expo-feature .malabar-detail-image{background:transparent}
 .expo-feature .malabar-content h2 span{color:#78ca8f;background:linear-gradient(100deg,#ff668f 0%,#78ca8f 40%,#a3ce39 65%,#4cb6ed 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -32,7 +32,7 @@
 
 /* Campaign-specific image sizing. */
 @media(min-width:768px){.jalolsavam-feature .malabar-feature-grid{grid-template-columns:1.15fr .9fr}.jalolsavam-feature .malabar-content{grid-column:1;grid-row:1}.jalolsavam-feature .jalolsavam-main-image{grid-column:2;grid-row:1}}
-.jalolsavam-feature{padding-block:clamp(32px,4vw,64px);background:radial-gradient(ellipse at 85% 35%,#063f55 0%,#021c29 45%,#010e16 100%);color:#f3fbff}
+.jalolsavam-feature{padding-block:clamp(32px,4vw,64px);background:#000;color:#f3fbff}
 .jalolsavam-feature .section-label{color:#67ddf5}
 .jalolsavam-feature .malabar-content h2 span{color:#38c9ef}
 .jalolsavam-feature .malabar-description{color:#c0dce7}

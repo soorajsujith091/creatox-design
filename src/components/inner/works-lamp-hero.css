@@ -1,0 +1,131 @@
+.ip-hero.ip-hero-works {
+  --works-hero-top-padding: clamp(153px, calc(17svh + 36px), 214px);
+  min-height: clamp(490px, 80svh, 780px);
+  align-items: center;
+  padding-block: var(--works-hero-top-padding) clamp(54px, 10svh, 105px);
+  background: #08070a;
+  text-align: center;
+}
+
+.ip-hero.ip-hero-works::before {
+  background: linear-gradient(180deg, #08070a4d, transparent 22%, transparent 72%, #08070a);
+}
+
+.works-lamp {
+  position: absolute;
+  inset: 0;
+}
+
+.works-lamp-beam,
+.works-lamp-line {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+.works-lamp-beam {
+  width: min(94%, 1050px);
+  height: clamp(220px, 46svh, 420px);
+  background:
+    radial-gradient(ellipse at 50% 0%, #e2225080, transparent 68%),
+    conic-gradient(from 90deg at 50% 0%, #c51b4070, transparent 76deg, transparent 104deg, #c51b4070 180deg, transparent 180deg);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 16%, transparent 72%);
+}
+
+.works-lamp-line {
+  width: min(72%, 640px);
+  height: 2px;
+  border-radius: 50%;
+  background: #ff7b9d;
+  box-shadow: 0 0 14px #ff325f, 0 4px 34px 6px #bc153c78;
+}
+
+.ip-hero-works .ip-breadcrumb {
+  align-self: center;
+  margin-bottom: 18px;
+}
+
+.ip-hero-works .ip-eyebrow {
+  margin-bottom: 14px;
+  color: #ffb5c5;
+}
+
+.ip-hero.ip-hero-works h1 {
+  max-width: 15ch;
+  margin-inline: auto;
+  color: #fff;
+  font-size: clamp(42px, 7.4vw, 110px);
+}
+
+.ip-hero-works .ip-lead {
+  max-width: 55ch;
+  margin: 18px auto 0;
+  color: #ede4ea;
+  font-size: clamp(15px, 1.45vw, 19px);
+}
+
+.works-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.works-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-inline: 16px;
+  border: 1px solid #ffa6bd66;
+  border-radius: 9px;
+  background: #1b0d17;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.works-hero-actions a:first-child {
+  background: #b8082c;
+}
+
+.works-hero-actions a:hover {
+  border-color: #ffb5c5;
+}
+
+.works-hero-actions a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has([data-site-preloader])) .works-lamp[data-in-view="true"] .works-lamp-line {
+    animation: works-lamp-open 1.55s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  body:not(:has([data-site-preloader])) .works-lamp[data-in-view="true"] .works-lamp-beam {
+    transform-origin: center top;
+    animation: works-lamp-open 1.7s .12s cubic-bezier(.22, 1, .36, 1) both;
+  }
+
+  @keyframes works-lamp-open {
+    0% { opacity: .12; transform: scale(.16, .6); }
+    55% { opacity: .7; }
+    to { opacity: 1; transform: scaleX(1); }
+  }
+}
+
+@media (max-width: 640px) {
+  .ip-hero.ip-hero-works {
+    --works-hero-top-padding: 140px;
+    min-height: clamp(440px, 70svh, 630px);
+    padding-bottom: 48px;
+  }
+
+  .ip-hero.ip-hero-works h1 {
+    font-size: clamp(37px, 10vw, 60px);
+  }
+}

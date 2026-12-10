@@ -459,7 +459,7 @@ export function LifeMemoriesGallery() {
       </section>
 
       {/* 6. SELECTED WORK SHOWCASE */}
-      <section id="selected-work" className="bg-[#171513] text-[#EAE5DF] py-20 sm:py-28 border-b border-white/10">
+      <section id="selected-work" className="bg-[#171513] text-[#EAE5DF] py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12">
             <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#EAE5DF]/70">[ SELECTED WORK ]</div>
@@ -514,7 +514,7 @@ export function LifeMemoriesGallery() {
       </section>
 
       {/* 8. INTERACTIVE EXPANDABLE CLIENT TESTIMONIALS */}
-      <section className="bg-[#171513] text-[#EAE5DF] py-20 border-t border-white/10">
+      <section className="bg-[#171513] text-[#EAE5DF] py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="text-center mb-12">
             <a href="/contact-us/" className="inline-block border-b border-white/40 pb-1 font-mono text-xs uppercase tracking-[0.18em] text-white">
@@ -558,7 +558,7 @@ export function LifeMemoriesGallery() {
       </section>
 
       {/* 9. CLIENT LOGO STRIP & "HOW WE WORK" HEADER */}
-      <section className="bg-[#171513] text-[#EAE5DF] py-20 border-t border-white/10">
+      <section className="bg-[#171513] text-[#EAE5DF] py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <p className="text-center font-mono text-xs uppercase tracking-[0.18em] text-[#EAE5DF]/75 mb-10">
             Trusted by Homeowners &amp; Brands Across 12+ Cities

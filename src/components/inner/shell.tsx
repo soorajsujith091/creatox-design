@@ -38,7 +38,7 @@ const heroSlotKeys: Record<string, string> = {
   "CRM Solutions": "hero_crm",
 };
 
-export function PageHero({ eyebrow, title, description, image, compact = false, className = "" }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; compact?: boolean; className?: string }) {
+export function PageHero({ eyebrow, title, description, image, backdrop, action, compact = false, className = "" }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; compact?: boolean; className?: string }) {
   const customHeroImages: Record<string, string> = {
     "CRM Solutions": "/images/creatox-crm-solutions-hero.jpg",
     "ERP & Business Automation": "/images/creatox-erp-voxel-hero.jpg",
@@ -51,19 +51,19 @@ export function PageHero({ eyebrow, title, description, image, compact = false, 
     "API Integration": "ip-hero-erp",
   };
   const background = customHeroImages[eyebrow] || image || heroBackgrounds[eyebrow] || "/images/creatox-creative-studio-hero.png";
-  const pageClass = customHeroClasses[eyebrow] || "";
+  const pageClass = backdrop ? "" : customHeroClasses[eyebrow] || "";
   const heroSlot = heroSlotKeys[eyebrow];
   return <section className={`ip-hero ${compact ? "ip-hero-compact" : ""} ${pageClass} ${className}`.trim()}>
     <InnerHeroNavigation overlay />
     <div className="ip-hero-background" aria-hidden="true">
-      {heroSlot ? (
+      {backdrop ?? (heroSlot ? (
         <CmsImage slot={heroSlot} src={background} alt="" fill priority sizes="100vw" unoptimized={background.endsWith(".svg") || background.startsWith("https://")} />
       ) : (
         <PageImage field="35bbb6e58_15" section="shell" src={background} alt="" fill priority sizes="100vw" unoptimized={background.endsWith(".svg") || background.startsWith("https://")} />
-      )}
+      ))}
     </div>
     <nav className="ip-breadcrumb" aria-label="Breadcrumb"><PageLink field="35bbb6e58_16" section="shell" href="/"><PageText field="35bbb6e58_17" section="shell" label="Text">{"Home"}</PageText></PageLink><ArrowRight size={12} aria-hidden="true" /><span aria-current="page"><PageText field="35bbb6e58_18" section="shell" label="Text">{eyebrow}</PageText></span></nav>
-    <Reveal><span className="ip-eyebrow"><PageText field="35bbb6e58_19" section="shell" label="Text">{"[ "}</PageText><PageText field="35bbb6e58_20" section="shell" label="Text">{eyebrow}</PageText> <PageText field="35bbb6e58_21" section="shell" label="Text">{"]"}</PageText></span><h1><PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText></h1><p className="ip-lead"><PageText field="35bbb6e58_23" section="shell" label="Text">{description}</PageText></p></Reveal>
+    <Reveal><span className="ip-eyebrow"><PageText field="35bbb6e58_19" section="shell" label="Text">{"[ "}</PageText><PageText field="35bbb6e58_20" section="shell" label="Text">{eyebrow}</PageText> <PageText field="35bbb6e58_21" section="shell" label="Text">{"]"}</PageText></span><h1><PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText></h1><p className="ip-lead"><PageText field="35bbb6e58_23" section="shell" label="Text">{description}</PageText></p>{action}</Reveal>
   </section>;
 }
 

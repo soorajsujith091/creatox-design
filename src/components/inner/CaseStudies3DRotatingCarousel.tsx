@@ -103,6 +103,7 @@ export function CaseStudies3DRotatingCarousel({
   return (
     <div
       ref={trackRef}
+      id="case-study-gallery"
       className="case-studies-3d-track"
       style={{
         position: "relative",

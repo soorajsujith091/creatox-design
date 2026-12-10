@@ -1,0 +1,110 @@
+.ip-hero.ip-hero-aether-flow {
+  align-items: center;
+  min-height: clamp(510px, 78svh, 780px);
+  padding-block: clamp(112px, 15svh, 155px) clamp(54px, 10svh, 104px);
+  background: #080608;
+  text-align: center;
+}
+
+.aether-flow-background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 22%, #36101b, transparent 62%),
+    radial-gradient(ellipse at 80% 78%, #320b16, transparent 64%),
+    #080608;
+}
+
+.aether-flow-background canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ip-hero.ip-hero-aether-flow::before {
+  background: radial-gradient(ellipse at 50% 46%, #080608b8, transparent 82%),
+    linear-gradient(180deg, #0806088c, transparent 27%, transparent 77%, #080608);
+}
+
+.ip-hero-aether-flow .ip-breadcrumb {
+  align-self: center;
+  margin-bottom: 24px;
+}
+
+.ip-hero-aether-flow .ip-eyebrow {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 7px 13px;
+  border: 1px solid #ff788e55;
+  border-radius: 999px;
+  background: #a0102b25;
+  color: #ffb7c4;
+}
+
+.ip-hero.ip-hero-aether-flow h1 {
+  max-width: 18ch;
+  margin-inline: auto;
+  font-size: clamp(42px, 7vw, 108px);
+  color: #fff;
+  background-image: linear-gradient(180deg, #fff 30%, #ffbcc9 96%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ip-hero-aether-flow .ip-lead {
+  max-width: 54ch;
+  margin: 18px auto 0;
+  color: #eee4e9;
+  font-size: clamp(15px, 1.4vw, 19px);
+}
+
+.aether-flow-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: 26px;
+  padding-inline: 20px;
+  border: 1px solid #ff829855;
+  border-radius: 999px;
+  background: #b50928;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.aether-flow-cta:hover {
+  background: #ca1536;
+}
+
+.aether-flow-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+#brand-capabilities-heading,
+#web-design-capabilities,
+#prod-capabilities-heading {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 767px) {
+  .ip-hero.ip-hero-aether-flow {
+    min-height: clamp(460px, 73svh, 625px);
+    padding-block: 106px 48px;
+  }
+
+  .ip-hero.ip-hero-aether-flow h1 {
+    font-size: clamp(34px, 9vw, 58px);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (forced-colors: active) {
+  .ip-hero.ip-hero-aether-flow h1 {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

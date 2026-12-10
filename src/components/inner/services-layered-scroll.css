@@ -6,14 +6,6 @@
   position: relative;
   height: 320vh;
   background-color: #080608;
-  background-image: 
-    linear-gradient(180deg, rgba(8, 6, 8, 0.82) 0%, rgba(8, 6, 8, 0.45) 25%, rgba(8, 6, 8, 0.45) 75%, rgba(8, 6, 8, 0.9) 100%),
-    radial-gradient(ellipse at 50% 50%, rgba(220, 2, 8, 0.08) 0%, transparent 70%),
-    url('/images/creatox-crimson-wave-fixed-bg.jpg');
-  background-attachment: fixed;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
   color: #ffffff;
 }
 

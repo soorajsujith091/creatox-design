@@ -17,10 +17,9 @@ body:has(.blog-light-backdrop) .ip-nav {
 .blog-light-backdrop {
   position: relative;
   width: 100%;
-  background: #f4f3f0;
+  background: #000;
   color: #141315;
   border-top: none !important;
-  border-bottom: 1px solid rgba(220, 2, 8, 0.22);
 }
 
 .blog-editorial-header {
@@ -32,9 +31,8 @@ body:has(.blog-light-backdrop) .ip-nav {
   align-items: center;
   padding-top: clamp(100px, 12vw, 150px);
   padding-bottom: clamp(48px, 6vw, 76px);
-  border-bottom: 1px solid #e2ded7;
   overflow: hidden;
-  background-color: #faf9f7;
+  background-color: #000;
   box-sizing: border-box;
 }
 
@@ -437,8 +435,8 @@ body:has(.blog-light-backdrop) .ip-nav {
 .blog-light-surface {
   position: relative;
   width: 100%;
-  background: #f4f3f0;
-  color: #141315;
+  background: #000;
+  color: #f4f3f0;
   padding-block: clamp(48px, 5.5vw, 76px) clamp(64px, 7vw, 96px);
 }
 
@@ -494,7 +492,6 @@ body:has(.blog-light-backdrop) .ip-nav {
   gap: 16px;
   padding-bottom: 20px;
   margin-bottom: 28px;
-  border-bottom: 1px solid #e2ded7;
 }
 
 .blog-main-title {
@@ -502,18 +499,18 @@ body:has(.blog-light-backdrop) .ip-nav {
   font-size: clamp(24px, 2.2vw, 32px);
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: #141315;
+  color: #f4f3f0;
   margin: 0 0 4px;
 }
 
 .blog-main-subtitle {
   font-size: 14px;
-  color: #5e5b62;
+  color: #c4bec6;
   margin: 0;
 }
 
 .blog-main-subtitle strong {
-  color: #141315;
+  color: #f4f3f0;
 }
 
 .blog-main-actions {
@@ -1014,10 +1011,8 @@ body:has(.blog-light-backdrop) .ip-nav {
 .blog-article-read-backdrop {
   position: relative;
   width: 100%;
-  background: #f4f3f0;
-  color: #141315;
-  border-top: 1px solid rgba(220, 2, 8, 0.22);
-  border-bottom: 1px solid rgba(220, 2, 8, 0.22);
+  background: #000;
+  color: #f4f3f0;
 }
 
 .blog-article-read-container {
@@ -1050,6 +1045,7 @@ body:has(.blog-light-backdrop) .ip-nav {
   border: 1px solid #e2ded7;
   border-radius: 16px;
   box-shadow: 0 2px 10px rgba(20, 19, 21, 0.04);
+  color: #141315;
 }
 
 .blog-article-meta-badge {
@@ -1115,13 +1111,13 @@ body:has(.blog-light-backdrop) .ip-nav {
 
 .blog-article-read-backdrop .ip-copy {
   max-width: 100% !important;
-  color: #1a181d !important;
+  color: #e5e0e6 !important;
 }
 
 .blog-article-read-backdrop .ip-copy h2,
 .blog-article-read-backdrop .ip-copy h3,
 .blog-article-read-title {
-  color: #141315 !important;
+  color: #f4f3f0 !important;
   font-family: var(--font-heading), sans-serif !important;
   font-size: clamp(26px, 2.5vw, 36px) !important;
   font-weight: 700 !important;
@@ -1137,7 +1133,7 @@ body:has(.blog-light-backdrop) .ip-nav {
 
 .blog-article-read-backdrop .ip-copy p,
 .blog-article-read-body p {
-  color: #1a181d !important;
+  color: #e5e0e6 !important;
   font-size: 18px !important;
   line-height: 1.9 !important;
   margin: 0 0 24px !important;
@@ -1157,7 +1153,7 @@ body:has(.blog-light-backdrop) .ip-nav {
 
 .blog-article-read-backdrop .ip-copy li,
 .blog-article-read-body li {
-  color: #1a181d !important;
+  color: #e5e0e6 !important;
   font-size: 17.5px !important;
   line-height: 1.85 !important;
   margin-bottom: 12px !important;
@@ -1165,7 +1161,7 @@ body:has(.blog-light-backdrop) .ip-nav {
 
 .blog-article-read-backdrop .ip-copy a,
 .blog-article-read-body a {
-  color: #dc0208 !important;
+  color: #ff7079 !important;
   font-weight: 600 !important;
   text-decoration: underline !important;
   text-underline-offset: 3px !important;
@@ -1173,7 +1169,7 @@ body:has(.blog-light-backdrop) .ip-nav {
 
 .blog-article-read-backdrop .ip-copy strong,
 .blog-article-read-backdrop .ip-copy b {
-  color: #141315 !important;
+  color: #f4f3f0 !important;
   font-weight: 700 !important;
 }
 
@@ -1207,7 +1203,7 @@ body:has(.blog-light-backdrop) .ip-nav {
   align-items: center;
   gap: 14px;
   font-size: 14px;
-  color: #5e5b62;
+  color: #c4bec6;
 }
 
 .blog-article-cta-btn {

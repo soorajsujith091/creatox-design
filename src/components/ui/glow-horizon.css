@@ -1,0 +1,55 @@
+.glow-horizon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b070a;
+  pointer-events: none;
+}
+
+.glow-horizon-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#ff9aab20 1px, transparent 1px),
+    linear-gradient(90deg, #ff9aab20 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at 78% 74%, #000 0%, transparent 68%);
+}
+
+.glow-horizon-arcs {
+  position: absolute;
+  inset-inline: -12%;
+  bottom: -11%;
+  height: 62%;
+  isolation: isolate;
+}
+
+.glow-horizon-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+@media (max-width: 767px) {
+  .glow-horizon-arcs {
+    inset-inline: -38%;
+    bottom: -8%;
+    height: 48%;
+  }
+
+  .glow-horizon-grid {
+    background-size: 28px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-horizon-arcs {
+    transform: translateY(50%) !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .glow-horizon-arc {
+    translate: 0 0 !important;
+  }
+}

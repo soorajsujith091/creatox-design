@@ -1,0 +1,232 @@
+.selected-work-drum {
+  --drum-inset: clamp(20px, 5vw, 96px);
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  height: calc(100svh + var(--drum-steps) * 36svh);
+  background: #000;
+  color: #fff;
+}
+
+.selected-work-drum-stage {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  height: 100svh;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+.selected-work-drum-stage:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.selected-work-drum-photos,
+.selected-work-drum-photo,
+.selected-work-drum-photos::after {
+  position: absolute;
+  inset: 0;
+}
+
+.selected-work-drum-photos {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.selected-work-drum-photo img {
+  object-fit: cover;
+}
+
+.selected-work-drum-photos::after {
+  z-index: 4;
+  content: "";
+  background:
+    linear-gradient(0deg, #000e, transparent 45%, transparent 58%, #000d),
+    linear-gradient(90deg, #0009, #0003 70%, #0009);
+}
+
+.selected-work-drum-header {
+  position: absolute;
+  inset: clamp(92px, 11svh, 126px) var(--drum-inset) auto;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 20px;
+}
+
+.selected-work-drum-header h2,
+.selected-work-drum-header a,
+.selected-work-drum-caption p:first-child,
+.selected-work-drum-controls > span {
+  font: 500 11px/1.4 var(--font-mono), monospace;
+  letter-spacing: .08em;
+}
+
+.selected-work-drum-header h2,
+.selected-work-drum-caption p:first-child {
+  color: #ff8890;
+}
+
+.selected-work-drum-header p {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.selected-work-drum-header a,
+.selected-work-drum-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.selected-work-drum-window {
+  position: absolute;
+  inset: 50% var(--drum-inset) auto;
+  height: 1.44em;
+  translate: 0 -50%;
+  border-block: 1px solid #ffffff60;
+  font: 500 clamp(29px, 6.3vw, 108px)/1 var(--font-heading), sans-serif;
+  letter-spacing: -.05em;
+  perspective: 1100px;
+}
+
+.selected-work-drum-titles {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.selected-work-drum-titles span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  opacity: max(0, calc(1 - .37 * var(--drum-distance)));
+  filter: blur(calc(2px * var(--drum-distance)));
+  transform: translateY(-50%) translateZ(-2.85em) rotateX(var(--drum-angle)) translateZ(2.85em);
+  transition: transform .68s cubic-bezier(.22, 1, .36, 1), opacity .55s, filter .55s;
+}
+
+.selected-work-drum-caption {
+  position: absolute;
+  left: var(--drum-inset);
+  bottom: clamp(42px, 8svh, 88px);
+  max-width: min(35ch, calc(100% - 2 * var(--drum-inset)));
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.selected-work-drum-caption p + p {
+  margin-top: 6px;
+}
+
+.selected-work-drum-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+
+.selected-work-drum-caption a {
+  font-weight: 600;
+}
+
+.selected-work-drum-more {
+  min-height: 42px;
+  padding-inline: 14px;
+  border: 1px solid #ffffff6b;
+  border-radius: 999px;
+  background: #0008;
+}
+
+.selected-work-drum-more:hover {
+  border-color: #ff8890;
+}
+
+.selected-work-drum-controls {
+  position: absolute;
+  right: max(var(--drum-inset), 78px);
+  bottom: clamp(42px, 8svh, 88px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.selected-work-drum-controls > button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #ffffff6b;
+  border-radius: 50%;
+  background: #0005;
+}
+
+.selected-work-drum-controls > button:disabled {
+  opacity: .4;
+}
+
+.selected-work-drum-steps {
+  display: flex;
+}
+
+.selected-work-drum-steps button {
+  display: grid;
+  width: 24px;
+  height: 44px;
+  place-items: center;
+}
+
+.selected-work-drum-steps button::after {
+  width: 14px;
+  height: 2px;
+  content: "";
+  background: #ffffff72;
+}
+
+.selected-work-drum-steps button[aria-current="true"]::after {
+  background: #ff737d;
+}
+
+@media (max-width: 700px) {
+  .selected-work-drum-window {
+    inset-block-start: 43%;
+  }
+
+  .selected-work-drum-caption {
+    bottom: max(110px, 20svh);
+  }
+
+  .selected-work-drum-controls {
+    bottom: 60px;
+  }
+
+  .selected-work-drum-header a {
+    max-width: 14ch;
+    text-align: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selected-work-drum {
+    height: auto;
+  }
+
+  .selected-work-drum-stage {
+    position: relative;
+  }
+
+  .selected-work-drum-titles span {
+    display: none;
+    transition: none;
+  }
+
+  .selected-work-drum-titles span[data-active="true"] {
+    display: block;
+  }
+}

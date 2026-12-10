@@ -2071,6 +2071,15 @@ html.lenis body {
   padding-block: 32px
 }
 
+.inner-site .ref-hero.ref-hero-about-page {
+  min-height: 100svh;
+  padding-bottom: clamp(56px, 8vh, 96px);
+}
+
+.inner-site .ref-hero-about-page > [data-parallax-layer="3"] {
+  margin-block-start: auto;
+}
+
 .inner-site .ref-hero .ref-title {
   margin-top: 24px
 }
@@ -2091,6 +2100,10 @@ html.lenis body {
 @media(max-width:640px) {
   .inner-site .ref-hero {
     padding-block: 24px
+  }
+
+  .inner-site .ref-hero.ref-hero-about-page {
+    padding-bottom: 42px;
   }
 
   .inner-site .ref-hero .ref-title {

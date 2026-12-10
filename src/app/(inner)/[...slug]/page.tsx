@@ -4,9 +4,12 @@ import { AboutPage, ArticlePage, BlogPage, CareerPage, ClientsPage, ContactPage,
 import { PageHero } from "@/components/inner/shell";
 import { SocialMediaShowcase } from "@/components/inner/SocialMediaShowcase";
 import { ErpAutomationShowcase } from "@/components/inner/ErpAutomationShowcase";
+import { GlowHorizon } from "@/components/ui/glow-horizon";
 import { GrowthServiceShowcase } from "@/components/inner/GrowthServiceShowcase";
+import { MarketGrowHero } from "@/components/inner/market-grow-hero";
 import { ProductionsShowcase } from "@/components/inner/ProductionsShowcase";
 import { BrandingShowcase } from "@/components/inner/BrandingShowcase";
+import { DesignExperienceHero } from "@/components/inner/design-experience-hero";
 import { aliases, allPaths, companyPages, getProjects, innerServices, JsonLd, pageMetadata, siteUrl } from "@/lib/inner-content";
 
 const erpLayoutServiceSlugs = new Set([
@@ -37,12 +40,10 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     const otherServices = innerServices.filter(s => s.slug !== "social-media-management");
     content = (
       <>
-        <PageHero
-          eyebrow={smService.title}
+        <MarketGrowHero
           title={smService.title}
           description={smService.description}
-          image={smService.image}
-          imageAlt={smService.title}
+          capabilitiesId="sm-capabilities-heading"
         />
         <SocialMediaShowcase service={smService} otherServices={otherServices} />
       </>
@@ -56,8 +57,8 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
           eyebrow={matched.title}
           title={matched.title}
           description={matched.description}
-          image={matched.image}
-          imageAlt={matched.title}
+          backdrop={<GlowHorizon />}
+          className="ip-hero-build-transform"
         />
         <ErpAutomationShowcase service={matched} otherServices={otherServices} />
       </>
@@ -67,12 +68,10 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     const otherServices = innerServices.filter(s => s.slug !== matched.slug);
     content = (
       <>
-        <PageHero
-          eyebrow={matched.title}
+        <MarketGrowHero
           title={matched.title}
           description={matched.description}
-          image={matched.image}
-          imageAlt={matched.title}
+          capabilitiesId={`${matched.slug}-capabilities-heading`}
         />
         <GrowthServiceShowcase service={matched} otherServices={otherServices} />
       </>
@@ -82,12 +81,10 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     const otherServices = innerServices.filter(s => s.slug !== "productions");
     content = (
       <>
-        <PageHero
-          eyebrow={prodService.title}
+        <DesignExperienceHero
           title={prodService.title}
           description={prodService.description}
-          image={prodService.image}
-          imageAlt={prodService.title}
+          capabilitiesId="prod-capabilities-heading"
         />
         <ProductionsShowcase service={prodService} otherServices={otherServices} />
       </>
@@ -97,12 +94,10 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     const otherServices = innerServices.filter(s => s.slug !== "branding-and-design");
     content = (
       <>
-        <PageHero
-          eyebrow={brandService.title}
+        <DesignExperienceHero
           title={brandService.title}
           description={brandService.description}
-          image={brandService.image}
-          imageAlt={brandService.title}
+          capabilitiesId="brand-capabilities-heading"
         />
         <BrandingShowcase service={brandService} otherServices={otherServices} />
       </>

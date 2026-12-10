@@ -68,8 +68,8 @@ export default function Home() {
       <div id="services" className="services-brands-stack">
         <ServicesAccordion />
         <BrandsWorkedWith />
-        <SelectedCreatoxWork />
       </div>
+      <SelectedCreatoxWork />
       <ProjectImageMarquee />
       <div id="about"><OurStory /></div>
       <CinematicHero aria-label="PODE CUBE, our content production studio" />

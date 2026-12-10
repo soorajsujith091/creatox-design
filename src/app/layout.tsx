@@ -32,6 +32,7 @@ const clashDisplay = localFont({
 });
 
 export const metadata: Metadata = {
+  icons: { icon: { url: "/images/creatox-emblem-red.png?v=2", type: "image/png" } },
   metadataBase: new URL(siteUrl),
   title: "Creatox Designs — Full-Service Digital Agency in Kannur, Kerala",
   description:

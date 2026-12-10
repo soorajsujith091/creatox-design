@@ -7,6 +7,9 @@ import { ReferenceHome } from "@/components/sections/ReferenceHome";
 import { AboutStudioRobot } from "./about-studio-robot";
 import { AboutStoryBento } from "./AboutStoryBento";
 import Team01 from "@/components/ui/team-01";
+import { DesignExperienceHero } from "@/components/inner/design-experience-hero";
+import { ClientsLogoHero } from "@/components/inner/clients-logo-hero";
+import { WorksLampHero } from "@/components/inner/works-lamp-hero";
 import AgencyHistory from "@/components/ui/agency-history";
 
 
@@ -26,6 +29,7 @@ import { ProjectEditorialShowcase } from "./ProjectEditorialShowcase";
 import { StickyCardStack, StackCardItem } from "./StickyCardStack";
 import { LifeEditorial } from "./life-editorial";
 import { CaseStudies3DRotatingCarousel } from "./CaseStudies3DRotatingCarousel";
+import { CaseStudiesHero } from "./case-studies-hero";
 import { ContactHero } from "./ContactHero";
 import { CareersBentoShowcase } from "./CareersBentoShowcase";
 import { ServiceOfferingsGrid } from "./ServiceOfferingsGrid";
@@ -104,7 +108,6 @@ const expoCards: StackCardItem[] = [
   },
 ];
 
-const teamImage = "/images/creatox-team-full-studio.webp";
 type Block = { type: string; text: string };
 function Blocks({ blocks }: { blocks: Block[] }) {
   return <div className="ip-copy">{blocks.map((block, index) => block.type === "heading" ? <h2 key={index}><PageText field="748fdfbe0_1" section="page content" label="Heading">{block.text}</PageText></h2> : block.type === "list" ? <ul key={index}><li><PageText field="748fdfbe0_2" section="page content" label="Text">{block.text}</PageText></li></ul> : <p key={index}><PageText field="748fdfbe0_3" section="page content" label="Text">{block.text}</PageText></p>)}</div>;
@@ -135,12 +138,10 @@ export function ServicePage({ slug }: { slug: string }) {
   if (slug === "creative-branding") {
     return (
       <>
-        <PageHero
-          eyebrow={service.title}
+        <DesignExperienceHero
           title={service.title}
           description={service.description}
-          image={service.image}
-          imageAlt={service.title}
+          capabilitiesId="web-design-capabilities"
         />
         <JsonLd
           value={{
@@ -281,7 +282,7 @@ export function AboutPage() {
       <ReferenceHome
         heroOnly
         showNavigation
-        heroImage="/images/creatox-about-us-hero.jpg"
+        heroImage="/images/agency-runners.png"
         heroClassName="ref-hero-about-page"
         showHeroBottom={false}
       />
@@ -295,7 +296,7 @@ export function AboutPage() {
 }
 export function ClientsPage() {
   const source = sourcePages.find(page => page.slug === "our-clients")!;
-  return <><PageHero eyebrow="Our clients" title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} compact /><section className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}</div></section><section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section></>;
+  return <><ClientsLogoHero title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} /><section id="client-brands" className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}</div></section><section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section></>;
 }
 export function TeamPage() {
   let rows: Array<{ id: number; name: string; role?: string; department?: string; image?: string; linkedin?: string; website?: string; order?: number; active?: boolean }> = teamSeedData;
@@ -349,8 +350,8 @@ export function CareerPage() {
         eyebrow="Careers"
         title={companyPages.career.title}
         description={companyPages.career.description}
-        image={teamImage}
-        imageAlt="The Creatox team"
+        image="/images/creatox-careers-studio.jpg"
+        className="ip-hero-careers"
         compact
       />
       <CareersBentoShowcase />
@@ -412,6 +413,9 @@ const worksWorkflowCovers: Record<string, string> = {
 export function WorkPage({ cases = false }: { cases?: boolean }) {
   const allProjects = getProjects();
   const info = companyPages[cases ? "case-studies" : "projects"];
+  const caseStudies = cases ? allProjects
+    .filter(project => !excludedCaseStudySlugs.has(project.slug))
+    .map(project => ({ ...project, href: `/portfolio/${project.slug}/` })) : [];
   const allWorkflowItems = allProjects
     .filter(project => !excludedWorksSlugs.has(project.slug))
     .map(project => ({
@@ -444,20 +448,13 @@ export function WorkPage({ cases = false }: { cases?: boolean }) {
     }));
   return (
     <>
-      <PageHero
-        eyebrow={cases ? "Case studies" : "Selected work"}
-        title={info.title}
-        description={info.description}
-        image={cases ? "/images/creatox-case-studies-hero.jpg" : undefined}
-        compact={cases}
-        className={cases ? "ip-hero-case-studies" : "ip-hero-works"}
-      />
       {cases ? (
-        <CaseStudies3DRotatingCarousel
-          items={allProjects
-            .filter(project => !excludedCaseStudySlugs.has(project.slug))
-            .map(project => ({ ...project, href: `/portfolio/${project.slug}/` }))}
-        />
+        <CaseStudiesHero title={info.title} description={info.description} projects={caseStudies} />
+      ) : (
+        <WorksLampHero title={info.title} description={info.description} />
+      )}
+      {cases ? (
+        <CaseStudies3DRotatingCarousel items={caseStudies} />
       ) : (
         <WorksWorkflowShowcase projects={allWorkflowItems} />
       )}

@@ -6,6 +6,7 @@ import { PageAnchor } from "@/components/cms/PageContent";
 import { PageText } from "@/components/cms/PageContent";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Globe } from "lucide-react";
 import "./team-01.css";
 
@@ -28,11 +29,11 @@ export default function Team01({ members }: { members: TeamMember[] }) {
 
   // Keep team roster in sync with updates saved from Admin Panel
   useEffect(() => {
-    let active = true;
-    fetch("/api/cms/team/", { cache: "no-store" })
+    const controller = new AbortController();
+    fetch("/api/cms/team/", { cache: "no-store", signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((rows) => {
-        if (!active || !Array.isArray(rows) || !rows.length) return;
+        if (controller.signal.aborted || !Array.isArray(rows) || !rows.length) return;
         const mapped: TeamMember[] = rows
           .filter((m) => m.active !== false)
           .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.id ?? 0) - (b.id ?? 0))
@@ -50,42 +51,31 @@ export default function Team01({ members }: { members: TeamMember[] }) {
         if (mapped.length) setTeamList(mapped);
       })
       .catch(() => {});
-    return () => {
-      active = false;
-    };
+    return () => controller.abort();
   }, []);
 
   const [activeDept, setActiveDept] = useState<string>("All");
   const departments = ["All", "Leadership", "Digital Marketing", "Design & Video", "Development", "Production"];
 
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const portraits = gridRef.current?.querySelectorAll<HTMLElement>("[data-team-window]");
     if (!portraits?.length) return;
 
-    const reveal = new IntersectionObserver(entries => {
-      entries.forEach(({ target, intersectionRatio }) => {
-        if (intersectionRatio >= 0.15) (target as HTMLElement).dataset.windowState = "open";
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({ target, intersectionRatio, isIntersecting }) => {
+        const portrait = target as HTMLElement;
+        if (intersectionRatio >= 0.15) portrait.dataset.windowState = "open";
+        else if (!isIntersecting) portrait.dataset.windowState = "closed";
       });
-    }, { threshold: 0.15 });
-
-    // Reset only offscreen so portraits stay open as they pass the viewport edge.
-    const reset = new IntersectionObserver(entries => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) (target as HTMLElement).dataset.windowState = "closed";
-      });
-    });
+    }, { threshold: [0, 0.15] });
 
     portraits.forEach(portrait => {
-      portrait.dataset.windowState = "closed";
-      reveal.observe(portrait);
-      reset.observe(portrait);
+      portrait.dataset.windowState ??= "closed";
+      observer.observe(portrait);
     });
 
-    return () => {
-      reveal.disconnect();
-      reset.disconnect();
-    };
+    return () => observer.disconnect();
   }, [activeDept, teamList]);
 
   const matchesDept = (role = "", dept: string) => {
@@ -119,8 +109,14 @@ export default function Team01({ members }: { members: TeamMember[] }) {
       <div className="creatox-team-portrait" data-team-window={member.image ? "" : undefined}>
         {member.image && (
           <div className="creatox-team-window">
-            {/* eslint-disable-next-line @next/next/no-img-element -- CMS photos can come from external hosts. */}
-            <img src={member.image} alt={member.name} loading="lazy" decoding="async" />
+            <Image
+              src={member.image}
+              alt={member.name}
+              fill
+              sizes="(max-width: 850px) 45vw, (max-width: 1850px) 20vw, 22vw"
+              quality={75}
+              unoptimized={!/^\/images\/[^?#]+\.(?:jpe?g|png|webp|avif)$/i.test(member.image)}
+            />
           </div>
         )}
       </div>

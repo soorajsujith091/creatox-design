@@ -1,4 +1,4 @@
-.selected-work-gallery{background:radial-gradient(ellipse at 80% 15%,rgba(220,2,8,.1),transparent 60%),#080608;color:#fff;overflow:clip;border-top:1px solid rgba(255,255,255,.07)}
+.selected-work-gallery{background:radial-gradient(ellipse at 80% 15%,rgba(220,2,8,.1),transparent 60%),#080608;color:#fff;overflow:clip}
 .selected-work-intro{padding-block:clamp(16px,2.5svh,40px) 0;width:100%}
 .selected-work-eyebrow{display:flex;justify-content:space-between;gap:24px;font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.08em;color:#DC0208}
 .selected-work-eyebrow a{display:inline-flex;align-items:center;gap:8px;color:#a1a1aa;transition:color .25s ease}

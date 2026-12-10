@@ -4,12 +4,10 @@
 
 .our-story {
   position: relative;
-  background: #080608;
+  background: #000;
   color: #ffffff;
   padding-block: clamp(56px, 7vw, 110px);
   overflow: hidden;
-  /* Ambient atmospheric radial crimson glow */
-  background-image: radial-gradient(ellipse at 50% -10%, rgba(220, 2, 8, 0.14) 0%, transparent 65%);
 }
 
 .our-story-header {

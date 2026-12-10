@@ -1,7 +1,6 @@
 .cx-works-bento-section {
   width: 100%;
   background: #080608;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: clamp(40px, 5vw, 76px) var(--section-gutter, clamp(20px, 4vw, 64px)) clamp(56px, 7vw, 96px);
 }
 

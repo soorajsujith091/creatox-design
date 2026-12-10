@@ -1,4 +1,4 @@
-.achievement-section{background:radial-gradient(ellipse at 18% 20%,rgba(220,2,8,.1),transparent 58%),#080608;color:#fff;padding-block:clamp(56px,7vw,104px);border-top:1px solid rgba(255,255,255,.07)}
+.achievement-section{background:#000;color:#fff;padding-block:clamp(56px,7vw,104px)}
 .achievement-header{display:flex;justify-content:space-between;align-items:flex-start;gap:48px;margin-bottom:44px}
 .achievement-header h2{font-family:var(--font-heading),sans-serif;font-size:clamp(34px,4vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:500}.achievement-header h2 span{color:#DC0208}
 .achievement-intro{max-width:440px;padding-top:12px}.achievement-intro>p{font-size:15px;line-height:1.7;color:#a1a1aa}

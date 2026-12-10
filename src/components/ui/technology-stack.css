@@ -1,0 +1,47 @@
+.technology-stack {
+  margin-top: 24px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #ffffff1b;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #1c1419, #100e12 65%);
+}
+
+.technology-stack h3 {
+  margin: 0;
+  font: 500 clamp(22px, 2.5vw, 32px)/1.1 var(--font-heading), sans-serif;
+}
+
+.technology-stack p {
+  margin: 8px 0 18px;
+  color: #d1c7cd;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.technology-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.technology-stack li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 13px;
+  border: 1px solid #ffffff20;
+  border-radius: 12px;
+  background: #ffffff08;
+  color: #f5edf0;
+  font-size: 13px;
+}
+
+.technology-stack svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #ffafb8;
+}

@@ -5,7 +5,6 @@ import { PageText, PageImage } from "@/components/cms/PageContent";
 import { useLayoutEffect, useRef } from "react";
 
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { agencyHistory } from "@/data/inner-services";
 import "./agency-history.css";
 
@@ -14,26 +13,51 @@ export default function AgencyHistory() {
   const trackRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 650px)", () => {
-      const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
+      const sticky = track.closest<HTMLElement>(".agency-history-sticky");
+      if (!sticky) return;
+
+      let distance = 0;
+      let frame = 0;
       section.classList.add("agency-history-animated");
-      const setHeight = () => { section.style.height = `${window.innerHeight + distance()}px`; };
-      setHeight();
-      gsap.to(track, {
-        x: () => -distance(), ease: "none",
-        scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: 0.6, invalidateOnRefresh: true, onRefreshInit: setHeight },
-      });
-      gsap.fromTo(section.querySelector(".agency-history-progress"), { scaleX: 0 }, {
-        scaleX: 1, ease: "none", scrollTrigger: { trigger: section, start: "top top", end: "bottom bottom", scrub: true },
-      });
+
+      const update = () => {
+        frame = 0;
+        // The pinned story above can change height after this timeline mounts.
+        const offset = Math.max(0, -section.getBoundingClientRect().top);
+        const progress = distance ? Math.min(1, offset / distance) : 0;
+        section.style.setProperty("--history-x", `${-progress * distance}px`);
+        section.style.setProperty("--history-progress", String(progress));
+      };
+
+      const scheduleUpdate = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+
+      const measure = () => {
+        distance = Math.max(0, track.scrollWidth - section.clientWidth);
+        section.style.height = `${sticky.offsetHeight + distance}px`;
+        scheduleUpdate();
+      };
+
+      measure();
+      const observer = new ResizeObserver(measure);
+      observer.observe(track);
+      observer.observe(sticky);
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+
       return () => {
+        cancelAnimationFrame(frame);
+        observer.disconnect();
+        window.removeEventListener("scroll", scheduleUpdate);
         section.classList.remove("agency-history-animated");
         section.style.removeProperty("height");
+        section.style.removeProperty("--history-x");
+        section.style.removeProperty("--history-progress");
       };
     });
     return () => media.revert();
