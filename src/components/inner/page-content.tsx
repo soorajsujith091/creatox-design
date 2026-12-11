@@ -30,7 +30,8 @@ import { StickyCardStack, StackCardItem } from "./StickyCardStack";
 import { LifeEditorial } from "./life-editorial";
 import { CaseStudies3DRotatingCarousel } from "./CaseStudies3DRotatingCarousel";
 import { CaseStudiesHero } from "./case-studies-hero";
-import { ContactHero } from "./ContactHero";
+import { ContactGlobe } from "@/components/ui/contact-globe";
+import "./contact-hello.css";
 import { CareersBentoShowcase } from "./CareersBentoShowcase";
 import { ServiceOfferingsGrid } from "./ServiceOfferingsGrid";
 import { ServiceEditorialShowcase } from "./ServiceEditorialShowcase";
@@ -359,7 +360,12 @@ export function CareerPage() {
   );
 }
 export function ContactPage() {
-  return <><ContactHero eyebrow="Get in touch" title={companyPages["contact-us"].title} description={companyPages["contact-us"].description}><InnerHeroNavigation overlay /></ContactHero><section className="ip-section ip-split"><div><span className="ip-eyebrow"><PageText field="748fdfbe0_38" section="page content" label="Text">{"SAY HELLO"}</PageText></span><h2><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h2><dl className="ip-directory"><div><dt><PageText field="748fdfbe0_40" section="page content" label="Text">{"Email"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_42" section="page content" label="Text">{"Call us"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor><PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_45" section="page content" label="Text">{"Visit our studio"}</PageText></dt><dd><address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address><PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer"><PageText field="748fdfbe0_47" section="page content" label="Text">{"Get directions ↗"}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_48" section="page content" label="Text">{"Office hours"}</PageText></dt><dd><PageText field="748fdfbe0_49" section="page content" label="Text">{"Monday–Saturday"}</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">{"9:30 am–6:00 pm IST"}</PageText></dd></div><div><dt><PageText field="748fdfbe0_51" section="page content" label="Text">{"Let’s connect"}</PageText></dt><dd><PageText field="748fdfbe0_52" section="page content" label="Text">{"Mithun Kana Veettil"}</PageText><br /><span style={{ color: "#888", fontSize: 14 }}><PageText field="748fdfbe0_53" section="page content" label="Text">{"Founder & CEO"}</PageText></span></dd></div></dl></div><div><h2 style={{ fontSize: 32, marginBottom: 28 }}><PageText field="748fdfbe0_54" section="page content" label="Heading">{"Tell us what you have in mind."}</PageText></h2><EnquiryForm /></div></section></>;
+  return <><InnerHeroNavigation /><section className="ip-section cx-contact-hello" aria-labelledby="contact-hello-heading"><header><span className="ip-eyebrow"><PageText field="748fdfbe0_38" section="page content" label="Text">{"SAY HELLO"}</PageText></span><h1 id="contact-hello-heading"><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h1></header>
+      <div className="cx-contact-hello-grid">
+        <div className="cx-contact-hello-details"><dl className="ip-directory"><div><dt><PageText field="748fdfbe0_40" section="page content" label="Text">{"Email"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_42" section="page content" label="Text">{"Call us"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor><PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_45" section="page content" label="Text">{"Visit our studio"}</PageText></dt><dd><address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address><PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer"><PageText field="748fdfbe0_47" section="page content" label="Text">{"Get directions ↗"}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_48" section="page content" label="Text">{"Office hours"}</PageText></dt><dd><PageText field="748fdfbe0_49" section="page content" label="Text">{"Monday–Saturday"}</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">{"9:30 am–6:00 pm IST"}</PageText></dd></div><div><dt><PageText field="748fdfbe0_51" section="page content" label="Text">{"Let’s connect"}</PageText></dt><dd><PageText field="748fdfbe0_52" section="page content" label="Text">{"Mithun Kana Veettil"}</PageText><br /><span style={{ color: "#888", fontSize: 14 }}><PageText field="748fdfbe0_53" section="page content" label="Text">{"Founder & CEO"}</PageText></span></dd></div></dl><ContactGlobe /></div>
+        <div className="cx-contact-hello-form"><h2><PageText field="748fdfbe0_54" section="page content" label="Heading">{"Tell us what you have in mind."}</PageText></h2><EnquiryForm /></div>
+      </div>
+    </section></>;
 }
 const worksMosaicSlugs = [
   "humble-jo",
@@ -478,10 +484,17 @@ export function ProjectPage({ slug }: { slug: string }) {
 }
 export function BlogPage({ latestArticles }: { latestArticles: React.ReactNode }) {
   return (
-    <BlogEditorialGrid
-      latestArticles={latestArticles}
-      articles={articles.map(article => ({ ...article, href: `/${article.slug}/` }))}
-    />
+    <>
+      <JsonLd value={{
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+          { "@type": "ListItem", position: 2, name: "Blog & Insights", item: `${siteUrl}/blog/` },
+        ],
+      }} />
+      <BlogEditorialGrid latestArticles={latestArticles} articles={articles} />
+    </>
   );
 }
 export function ArticlePage({ slug }: { slug: string }) {

@@ -32,7 +32,7 @@ export const companyPages: Record<string, { title: string; description: string }
   "contact-us": { title: "Have an idea? Let’s make it happen.", description: "Talk to Creatox about branding, websites and digital campaigns. Visit our Kannur studio or get in touch by phone and email." },
   projects: { title: "Work that speaks.", description: "Explore Creatox’s branding, digital, website and marketing projects for businesses across industries." },
   "case-studies": { title: "Real brands. Meaningful connections.", description: "Go behind the work: explore Creatox’s case studies, creative approach and digital solutions." },
-  blog: { title: "Ideas worth sharing.", description: "Branding, design and digital marketing insights from Creatox. Explore our latest articles and practical perspectives." },
+  blog: { title: "Blog & Insights", description: "Explore Creatox articles on branding, design, SEO, social media and digital marketing, with practical insights from our studio in Kannur." },
   "grand-malabar-expo": { title: "Bringing people and brands together.", description: "Explore Creatox’s social media, branding, website and advertising work for Grand Malabar Expo 2025." },
   "malabar-jalolsavam": { title: "Making waves. Reaching millions.", description: "Explore Creatox’s social media and digital campaign work for Malabar Jalolsavam 2026." },
   faq: { title: "Good questions. Clear answers.", description: "Learn about working with Creatox, our services and how to start your next branding, website or digital marketing project." },
@@ -46,9 +46,9 @@ export function pageMetadata(path: string): Metadata {
   const project = getProjects().find(p => `portfolio/${p.slug}` === path);
   const article = articles.find(a => a.slug === path);
   const page = companyPages[path];
-  const title = service ? `${service.title} in Kannur` : project?.title || article?.title || (page ? path === "about-us" ? "About us" : path.replace(/-/g," ").replace(/\b\w/g,s=>s.toUpperCase()) : "Page not found");
+  const title = service ? `${service.title} in Kannur` : project?.title || article?.title || (page ? path === "about-us" ? "About us" : path === "blog" ? page.title : path.replace(/-/g," ").replace(/\b\w/g,s=>s.toUpperCase()) : "Page not found");
   const description = (service?.description || project?.description || article?.description || page?.description || "Explore Creatox Designs.").slice(0,155);
-  const image = service?.image || project?.image || article?.image || "/images/creatox-immersive-brand-studio-hero.png";
+  const image = service?.image || project?.image || article?.image || (path === "blog" ? "/images/creatox-blog-hero-tunnel.webp" : "/images/creatox-immersive-brand-studio-hero.png");
   return { title: `${title} | Creatox Designs`, description, metadataBase: new URL(siteUrl), alternates: { canonical: `/${path}/` }, robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }, openGraph: { title: `${title} | Creatox Designs`, description, url: `${siteUrl}/${path}/`, type: article ? "article" : "website", images: [{ url: image, alt: title }], siteName: "Creatox Designs" }, twitter: { card: "summary_large_image", title: `${title} | Creatox Designs`, description, images: [image] } };
 }
 export function JsonLd({ value }: { value: unknown }) {
