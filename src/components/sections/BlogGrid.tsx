@@ -7,7 +7,6 @@ import { motion, useReducedMotion } from "framer-motion";
 
 import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blog";
-import { CmsArticles } from "@/components/CmsArticles";
 import { SectionLabel } from "../SectionLabel";
 import "./blog-insights.css";
 
@@ -43,8 +42,6 @@ export function BlogGrid() {
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   return (
-    <>
-      <CmsArticles />
       <section className="blog-insights site-gutter" aria-labelledby="blog-insights-heading">
         <div className="blog-insights-layout">
           {/* LEFT COLUMN: INTRO & CONTROLS */}
@@ -239,6 +236,5 @@ export function BlogGrid() {
           </div>
         </div>
       </section>
-    </>
   );
 }

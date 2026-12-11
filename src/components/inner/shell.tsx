@@ -34,8 +34,10 @@ const heroSlotKeys: Record<string, string> = {
   "Case studies": "hero_case_studies",
   "Our clients": "hero_clients",
   "Life at Creatox": "hero_team_careers",
+  "Careers": "hero_team_careers",
   "Get in touch": "hero_contact",
   "CRM Solutions": "hero_crm",
+  "ERP & Business Automation": "hero_erp",
 };
 
 export function PageHero({ eyebrow, title, description, image, backdrop, action, compact = false, className = "" }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; compact?: boolean; className?: string }) {

@@ -1,4 +1,3 @@
-import { CmsArticles } from "@/components/CmsArticles";
 import { notFound, permanentRedirect } from "next/navigation";
 import { AboutPage, ArticlePage, BlogPage, CareerPage, ClientsPage, ContactPage, ExpoPage, FaqPage, LifePage, MalabarJalolsavamPage, ProjectPage, ServicePage, ServicesPage, TeamPage, WorkPage } from "@/components/inner/page-content";
 import { PageHero } from "@/components/inner/shell";
@@ -114,7 +113,7 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     case "contact-us":content=<ContactPage/>;break;
     case "projects":content=<WorkPage/>;break;
     case "case-studies":content=<WorkPage cases/>;break;
-    case "blog":content=<BlogPage latestArticles={<CmsArticles />} />;break;
+    case "blog":content=<BlogPage />;break;
     case "grand-malabar-expo":content=<ExpoPage/>;break;
     case "malabar-jalolsavam":content=<MalabarJalolsavamPage/>;break;
     case "faq":content=<FaqPage/>;break;

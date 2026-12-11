@@ -48,7 +48,7 @@ export function pageMetadata(path: string): Metadata {
   const page = companyPages[path];
   const title = service ? `${service.title} in Kannur` : project?.title || article?.title || (page ? path === "about-us" ? "About us" : path === "blog" ? page.title : path.replace(/-/g," ").replace(/\b\w/g,s=>s.toUpperCase()) : "Page not found");
   const description = (service?.description || project?.description || article?.description || page?.description || "Explore Creatox Designs.").slice(0,155);
-  const image = service?.image || project?.image || article?.image || (path === "blog" ? "/images/creatox-blog-hero-tunnel.webp" : "/images/creatox-immersive-brand-studio-hero.png");
+  const image = service?.image || project?.image || article?.image || (path === "blog" ? "/images/blog-magazine/hero-analytics.jpg" : "/images/creatox-immersive-brand-studio-hero.png");
   return { title: `${title} | Creatox Designs`, description, metadataBase: new URL(siteUrl), alternates: { canonical: `/${path}/` }, robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }, openGraph: { title: `${title} | Creatox Designs`, description, url: `${siteUrl}/${path}/`, type: article ? "article" : "website", images: [{ url: image, alt: title }], siteName: "Creatox Designs" }, twitter: { card: "summary_large_image", title: `${title} | Creatox Designs`, description, images: [image] } };
 }
 export function JsonLd({ value }: { value: unknown }) {

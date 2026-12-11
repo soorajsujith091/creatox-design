@@ -40,7 +40,7 @@ class CmsController extends Controller {
     }
     public function save(Request $request, string $resource) {
         if ($resource==='media') {
-            $request->validate(['file'=>'required|file|image|mimes:jpg,jpeg,png,webp,gif|max:5120']);
+            $request->validate(['file'=>'required|file|image|mimes:jpg,jpeg,png,webp,gif|max:20480']);
             $file=$request->file('file'); $path=$file->store('uploads','public');
             $record=['id'=>(string)Str::uuid(),'name'=>Str::limit(basename($file->getClientOriginalName()),200,''),'path'=>$path,'url'=>url('/storage/'.$path),'created_at'=>now(),'updated_at'=>now()];
             DB::table('cms_media')->insert($record); return response()->json([$record],201);

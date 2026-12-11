@@ -3,7 +3,7 @@
 /* cms-native-links */
 import { PageAnchor } from "@/components/cms/PageContent";
 /* cms-page-fields */
-import { PageText, PageNativeImage, PageImage } from "@/components/cms/PageContent";
+import { PageText, PageNativeImage } from "@/components/cms/PageContent";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
@@ -17,6 +17,7 @@ import { StickyScrollStack } from "@/components/ui/sticky-scroll-stack";
 import { AgencyIntro } from "@/components/sections/AgencyIntro";
 import { Header as SiteNavigation } from "@/components/ui/header-2";
 import { CreativeHeroBackground } from "@/components/ui/creative-hero-background";
+import { CmsImage } from "@/components/CmsImage";
 import "./reference-home.css";
 import "./mobile-menu.css";
 
@@ -81,9 +82,9 @@ export function ReferenceHome({
       {showHero && <section className={`ref-hero ${heroClassName}`.trim()} data-parallax-layers aria-label="Creatox creative digital agency">
         {heroImage ? (
           <div className="ref-hero-photo ref-creative-background ref-hero-about-photo" aria-hidden="true">
-            <PageImage
+            <CmsImage
+              slot="hero_about"
               field="about_hero_image"
-              section="about hero background"
               src={heroImage}
               alt="Creatox About Us Story"
               fill

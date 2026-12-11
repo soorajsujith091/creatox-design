@@ -318,7 +318,7 @@ export function WebsiteImages({
           <div>
             <h2>Media Library ({filteredMedia.length})</h2>
             <p style={{ color: "#666", margin: "4px 0 0", fontSize: 13 }}>
-              Upload PNG, JPEG, WebP or GIF (up to 5 MB), copy URLs, or assign any image straight to a Website Section below.
+              Upload PNG, JPEG, WebP or GIF (up to 20 MB), copy URLs, or assign any image straight to a Website Section below.
             </p>
           </div>
 

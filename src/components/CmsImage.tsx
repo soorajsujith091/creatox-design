@@ -3,13 +3,27 @@ import { type ImageProps } from "next/image";
 import { PageImage } from "./cms/PageContent";
 import { useEffect, useState } from "react";
 let imageRequest: Promise<Record<string, string>> | undefined;
-export function CmsImage({ slot, ...props }: ImageProps & { slot: string }) {
+function requestImages() {
+  imageRequest ??= fetch("/api/images/", { cache: "no-store" })
+    .then(response => response.ok ? response.json() : {})
+    .catch(() => ({}))
+    .finally(() => { imageRequest = undefined; });
+  return imageRequest;
+}
+
+export function CmsImage({ slot, field, ...props }: ImageProps & { slot: string; field?: string }) {
   const [override, setOverride] = useState<string>();
   useEffect(() => {
     let active = true;
-    imageRequest ??= fetch("/api/images/", { cache: "no-store" }).then(response => response.ok ? response.json() : {}).catch(() => ({}));
-    imageRequest.then(images => { if (active && images[slot]) setOverride(images[slot]); });
-    return () => { active = false; };
+    function refresh() {
+      requestImages().then(images => { if (active) setOverride(images[slot]); });
+    }
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refresh);
+    };
   }, [slot]);
-  return <PageImage field={`slot_${slot}`} section="Website images" {...props} alt={props.alt} src={override || props.src} unoptimized={!!override || props.unoptimized} />;
+  return <PageImage field={field || `slot_${slot}`} section="Website images" {...props} alt={props.alt} src={override || props.src} unoptimized={!!override || props.unoptimized} />;
 }

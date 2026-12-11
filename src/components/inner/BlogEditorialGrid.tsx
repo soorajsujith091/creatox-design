@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowDown, ArrowRight, Search, X } from "lucide-react";
+import magazine from "@/data/blog-magazine.json";
 import { CmsImage } from "@/components/CmsImage";
 import { InnerHeroNavigation } from "./hero-navigation";
 import "./blog-index.css";
@@ -18,10 +19,6 @@ export interface BlogGridArticleItem {
 }
 
 
-interface BlogEditorialGridProps {
-  latestArticles: ReactNode;
-  articles: BlogGridArticleItem[];
-}
 
 const FILTER_CATEGORIES = [
   "All Articles",
@@ -71,141 +68,187 @@ function resolveArticleTopic(item: BlogGridArticleItem): string {
   return "Design, 3D & Tech";
 }
 
-function formatDate(dateStr: string): string {
-  return new Date(dateStr).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+type Article = BlogGridArticleItem & { topic: string };
+type PublishedPost = { slug: string; title: string; excerpt: string; image: string; category?: string; date?: string; created_at?: string };
+const artwork: Record<string, { category: string; image: string }> = magazine;
+const magazineOrder = new Map(Object.keys(magazine).map((slug, index) => [slug, index]));
+const dateFormat = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+function ArticleDate({ value }: { value: string }) {
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? <time dateTime={value}>{dateFormat.format(time)}</time> : null;
 }
 
-
-const fallbackImage = "/images/creatox-our-story.png";
-
-function ArticleCover({ src }: { src: string }) {
-  // The heading within the same link supplies the accessible name.
+function Cover({ post }: { post: Article }) {
+  const fallback = "/images/creatox-our-story.png";
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src || fallbackImage}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      onError={({ currentTarget }) => {
-        if (currentTarget.getAttribute("src") !== fallbackImage) currentTarget.src = fallbackImage;
-      }}
-    />
+    <div className="cx-mag-cover">
+      {/* The article heading supplies the link name. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={post.image || fallback} alt="" loading="lazy" decoding="async" onError={({ currentTarget }) => {
+        if (currentTarget.getAttribute("src") !== fallback) currentTarget.src = fallback;
+      }} />
+    </div>
   );
 }
 
-export function BlogEditorialGrid({ articles, latestArticles }: BlogEditorialGridProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string>("All Articles");
-  const [sortOrder, setSortOrder] = useState("newest");
+function Story({ post, variant = "card" }: { post: Article; variant?: "feature" | "stack" | "brief" | "card" | "detail" }) {
+  const isFeature = variant === "feature";
+  const showsExcerpt = isFeature || variant === "brief" || variant === "detail";
+  const Heading = isFeature ? "h2" : "h3";
+  return (
+    <article className={`cx-mag-story cx-mag-${variant}`}>
+      <Link href={post.href || `/${post.slug}/`}>
+        {variant !== "brief" && <Cover post={post} />}
+        {isFeature && <span className="cx-mag-topic">{post.topic}</span>}
+        <Heading>{post.title}</Heading>
+        {showsExcerpt && <p>{post.description}</p>}
+        <div className="cx-mag-byline">
+          {isFeature && <span className="cx-mag-avatar" aria-hidden="true">CX</span>}
+          {(isFeature || variant === "detail") && <span>by <strong>Creatox Team</strong></span>}
+          {variant === "stack" && <strong>{post.topic}</strong>}
+          <ArticleDate value={post.date} />
+        </div>
+      </Link>
+    </article>
+  );
+}
 
-  const posts = useMemo(() => articles.map(article => ({
-    ...article,
-    topic: resolveArticleTopic(article),
-    timestamp: Date.parse(article.date) || 0,
-    href: article.href || `/${article.slug}/`,
-  })).sort((a, b) => b.timestamp - a.timestamp), [articles]);
+export function BlogEditorialGrid({ articles }: { articles: BlogGridArticleItem[] }) {
+  const [category, setCategory] = useState<string>("All Articles");
+  const [search, setSearch] = useState("");
+  const [published, setPublished] = useState<PublishedPost[]>([]);
 
-  const featured = posts[0];
-  const query = searchQuery.trim().toLowerCase();
-  const matching = posts.filter(post =>
-    (activeCategory === "All Articles" || post.topic === activeCategory) &&
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/articles/", { signal: controller.signal })
+      .then(response => response.ok ? response.json() : [])
+      .then(items => { if (Array.isArray(items)) setPublished(items); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  const magazinePosts = useMemo<Article[]>(() => articles.map(post => ({
+    ...post,
+    image: artwork[post.slug]?.image || post.image,
+    topic: artwork[post.slug]?.category || resolveArticleTopic(post),
+  })).sort((a, b) => (magazineOrder.get(a.slug) ?? Infinity) - (magazineOrder.get(b.slug) ?? Infinity)), [articles]);
+
+  const posts = useMemo(() => {
+    const knownSlugs = new Set(magazinePosts.map(post => post.slug));
+    const extra = published.filter(post => post.slug && post.title && !knownSlugs.has(post.slug)).map(post => {
+      const item = { ...post, description: post.excerpt || "", date: post.date || post.created_at || "", href: `/blog/${post.slug}/` };
+      return { ...item, topic: resolveArticleTopic(item) };
+    });
+    return [...magazinePosts, ...extra];
+  }, [magazinePosts, published]);
+
+  const query = search.trim().toLowerCase();
+  const defaultView = category === "All Articles" && !query;
+  const matches = posts.filter(post =>
+    (category === "All Articles" || post.topic === category) &&
     (!query || `${post.title} ${post.description} ${post.topic}`.toLowerCase().includes(query))
   );
-  if (sortOrder === "oldest") matching.reverse();
-
-  function resetFilters() {
-    setSearchQuery("");
-    setActiveCategory("All Articles");
-    setSortOrder("newest");
+  function selectTopic(topic: string) {
+    setCategory(topic);
+    setSearch("");
+    document.getElementById("articles-section")?.scrollIntoView();
   }
 
   return (
-    <div className="cx-blog-index">
-      <header className="cx-blog-hero">
-        <InnerHeroNavigation overlay />
-        <div className="cx-blog-hero-art" aria-hidden="true">
-          <CmsImage slot="hero_blog" src="/images/creatox-blog-hero-tunnel.webp" alt="" fill priority sizes="100vw" />
-        </div>
-        <div className="cx-blog-wrap cx-blog-hero-inner">
-          <nav className="cx-blog-crumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">Blog</span>
-          </nav>
-          <h1>Blog &amp; <em>insights.</em></h1>
-          <p>Ideas from the Creatox studio on branding, design and digital marketing.</p>
-          <a className="cx-blog-button" href="#articles-archive">Browse articles <ArrowDown size={17} aria-hidden="true" /></a>
+    <div className="cx-blog-mag">
+      <header className="cx-mag-hero">
+        <div className="cx-mag-site-nav"><InnerHeroNavigation /></div>
+        <div className="cx-mag-hero-stage">
+          <div className="cx-mag-hero-art" aria-hidden="true">
+            <CmsImage slot="hero_blog" src="/images/blog-magazine/hero-analytics.jpg" alt="" fill priority sizes="55vw" />
+          </div>
+          <div className="cx-mag-wrap cx-mag-hero-copy">
+            <nav aria-label="Breadcrumb"><Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">Blog</span></nav>
+            <h1>Blog &amp; <span>insights.</span></h1>
+            <p>Ideas from the Creatox studio on branding, design and digital marketing.</p>
+            <a href="#articles-section">Browse articles <ArrowDown size={15} aria-hidden="true" /></a>
+          </div>
         </div>
       </header>
 
-      {featured && (
-        <section className="cx-blog-wrap cx-blog-feature" aria-labelledby="blog-feature-heading">
-          <h2 id="blog-feature-heading">Featured article</h2>
-          <article>
-            <Link href={featured.href} className="cx-blog-feature-link">
-              <div className="cx-blog-cover"><ArticleCover key={featured.image} src={featured.image} /></div>
-              <div className="cx-blog-feature-copy">
-                <div className="cx-blog-meta"><span>{featured.topic}</span><time dateTime={featured.date}>{formatDate(featured.date)}</time></div>
-                <h3>{featured.title}</h3>
-                <p>{featured.description}</p>
-                <span className="cx-blog-read" aria-hidden="true">Read article <ArrowUpRight size={17} /></span>
-              </div>
-            </Link>
-          </article>
-        </section>
-      )}
-
-      <section id="articles-archive" className="cx-blog-wrap cx-blog-archive" aria-labelledby="blog-archive-heading">
-        <div className="cx-blog-archive-top">
-          <h2 id="blog-archive-heading">Explore the archive</h2>
-          <div className="cx-blog-controls">
-            <div className="cx-blog-search">
-              <Search size={17} aria-hidden="true" />
-              <input type="search" aria-label="Search articles" placeholder="Search articles" value={searchQuery} onChange={event => setSearchQuery(event.target.value)} />
-              {searchQuery && <button type="button" aria-label="Clear search" onClick={() => setSearchQuery("")}><X size={17} aria-hidden="true" /></button>}
+      <div className="cx-mag-masthead">
+        <div className="cx-mag-wrap">
+          <div className="cx-mag-masthead-top">
+            <Link href="/" className="cx-mag-brand">CREATOX <span>Insights</span></Link>
+            <label className="cx-mag-search">
+              <span className="sr-only">Search articles</span>
+              <Search size={16} aria-hidden="true" />
+              <input type="search" placeholder="Search articles..." value={search} onChange={event => setSearch(event.target.value)} />
+            </label>
+          </div>
+          <div className="cx-mag-masthead-bottom">
+            <div className="cx-mag-categories" role="group" aria-label="Article categories">
+              {FILTER_CATEGORIES.map(topic => (
+                <button type="button" key={topic} aria-pressed={category === topic} onClick={() => {
+                  setCategory(topic);
+                  if (topic === "All Articles") setSearch("");
+                }}>{topic === "All Articles" ? "Home" : topic}</button>
+              ))}
             </div>
-            <select aria-label="Sort articles" value={sortOrder} onChange={event => setSortOrder(event.target.value)}>
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
+            <span className="cx-mag-count" role="status">{matches.length} {matches.length === 1 ? "article" : "articles"}</span>
           </div>
         </div>
-        <div className="cx-blog-topics" role="group" aria-label="Filter by topic">
-          {FILTER_CATEGORIES.filter(category => category === "All Articles" || posts.some(post => post.topic === category)).map(category => (
-            <button key={category} type="button" aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}</button>
-          ))}
-        </div>
-        <p className="cx-blog-count" role="status">{matching.length} {matching.length === 1 ? "article" : "articles"}</p>
+      </div>
 
-        {matching.length ? (
-          <div className="cx-blog-posts">
-            {matching.map(post => (
-              <article key={post.slug}>
-                <Link href={post.href} className="cx-blog-card">
-                  <div className="cx-blog-cover"><ArticleCover key={post.image} src={post.image} /></div>
-                  <div className="cx-blog-card-copy">
-                    <div className="cx-blog-meta"><span>{post.topic}</span><time dateTime={post.date}>{formatDate(post.date)}</time></div>
-                    <h3>{post.title}</h3>
-                    <p>{post.description}</p>
-                    <span className="cx-blog-read" aria-hidden="true">Read article <ArrowUpRight size={15} /></span>
-                  </div>
-                </Link>
-              </article>
-            ))}
-          </div>
+      <div id="articles-section" className="cx-mag-wrap cx-mag-content">
+        {!defaultView ? (
+          <section aria-labelledby="blog-results">
+            <div className="cx-mag-section-head">
+              <h2 id="blog-results">{query ? `Search results for “${search.trim()}”` : category}</h2>
+              <button type="button" onClick={() => selectTopic("All Articles")}><X size={14} aria-hidden="true" /> Clear filters</button>
+            </div>
+            {matches.length ? (
+              <div className="cx-mag-results">{matches.map(post => <Story key={post.slug} post={post} variant="detail" />)}</div>
+            ) : <p className="cx-mag-empty">No articles found.</p>}
+          </section>
         ) : (
-          <div className="cx-blog-empty">
-            <h3>No matching articles</h3>
-            <p>Try a different search or choose another topic.</p>
-            <button type="button" className="cx-blog-button" onClick={resetFilters}>Clear filters</button>
-          </div>
+          <>
+            {posts.length > 0 && <section className="cx-mag-feature-grid" aria-label="Featured stories">
+              <Story post={posts[0]} variant="feature" />
+              <div className="cx-mag-stack-column">{posts.slice(1, 3).map(post => <Story key={post.slug} post={post} variant="stack" />)}</div>
+              <div className="cx-mag-brief-column">{posts.slice(3, 7).map(post => <Story key={post.slug} post={post} variant="brief" />)}</div>
+            </section>}
+            <div className="cx-mag-lower">
+              <div>
+                <section className="cx-mag-collection">
+                  <div className="cx-mag-section-head">
+                    <h2>Marketing &amp; Growth</h2>
+                    <button type="button" onClick={() => selectTopic("Paid Ads & Growth")}>View all <ArrowRight size={13} aria-hidden="true" /></button>
+                  </div>
+                  <div className="cx-mag-story-grid">{posts.slice(7, 15).map(post => <Story key={post.slug} post={post} />)}</div>
+                </section>
+                <section className="cx-mag-collection">
+                  <div className="cx-mag-section-head">
+                    <h2>Strategy, Design &amp; Tech</h2>
+                    <button type="button" onClick={() => selectTopic("Design, 3D & Tech")}>View all <ArrowRight size={13} aria-hidden="true" /></button>
+                  </div>
+                  <div className="cx-mag-story-grid">{posts.slice(15).map(post => <Story key={post.slug} post={post} variant="detail" />)}</div>
+                </section>
+              </div>
+              <aside className="cx-mag-sidebar" aria-label="Discover more articles">
+                <section>
+                  <h2>Latest blogs</h2>
+                  {posts.slice(0, 4).map(post => <Link key={post.slug} href={post.href || `/${post.slug}/`} className="cx-mag-sidebar-story">
+                    <Cover post={post} /><div><div className="cx-mag-sidebar-meta"><span className="cx-mag-topic">{post.topic}</span><ArticleDate value={post.date} /></div><h3>{post.title}</h3></div>
+                  </Link>)}
+                </section>
+                <section>
+                  <h2>Topics</h2>
+                  {FILTER_CATEGORIES.slice(1).map(topic => <button type="button" key={topic} className="cx-mag-sidebar-topic" onClick={() => selectTopic(topic)}>
+                    {topic}<span>{posts.filter(post => post.topic === topic).length}</span>
+                  </button>)}
+                </section>
+              </aside>
+            </div>
+          </>
         )}
-      </section>
-      {latestArticles}
+      </div>
     </div>
   );
 }

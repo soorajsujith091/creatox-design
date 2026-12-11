@@ -4,11 +4,12 @@ import fs from "fs";
 import path from "path";
 
 export async function POST(request: Request) {
-  if (process.env.NODE_ENV === "production") {
+  const hasBackend = configured();
+  if (process.env.NODE_ENV === "production" || hasBackend) {
     if (!sameOrigin(request)) {
       return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
     }
-    if (!configured()) {
+    if (!hasBackend) {
       return NextResponse.json({ error: "Enquiries are temporarily unavailable. Please email hello@creatoxdesigns.com." }, { status: 503 });
     }
     if (Number(request.headers.get("content-length")) > 20000) {

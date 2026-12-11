@@ -29,11 +29,15 @@ export default function Team01({ members }: { members: TeamMember[] }) {
 
   // Keep team roster in sync with updates saved from Admin Panel
   useEffect(() => {
-    const controller = new AbortController();
-    fetch("/api/cms/team/", { cache: "no-store", signal: controller.signal })
+    let controller: AbortController | undefined;
+    function refreshTeam() {
+      controller?.abort();
+      const request = new AbortController();
+      controller = request;
+      fetch("/api/cms/team/", { cache: "no-store", signal: request.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((rows) => {
-        if (controller.signal.aborted || !Array.isArray(rows) || !rows.length) return;
+        if (request.signal.aborted || !Array.isArray(rows) || !rows.length) return;
         const mapped: TeamMember[] = rows
           .filter((m) => m.active !== false)
           .sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.id ?? 0) - (b.id ?? 0))
@@ -51,7 +55,13 @@ export default function Team01({ members }: { members: TeamMember[] }) {
         if (mapped.length) setTeamList(mapped);
       })
       .catch(() => {});
-    return () => controller.abort();
+    }
+    refreshTeam();
+    window.addEventListener("focus", refreshTeam);
+    return () => {
+      controller?.abort();
+      window.removeEventListener("focus", refreshTeam);
+    };
   }, []);
 
   const [activeDept, setActiveDept] = useState<string>("All");
@@ -63,16 +73,19 @@ export default function Team01({ members }: { members: TeamMember[] }) {
     if (!portraits?.length) return;
 
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(({ target, intersectionRatio, isIntersecting }) => {
+      entries.forEach(({ target, isIntersecting }) => {
         const portrait = target as HTMLElement;
-        if (intersectionRatio >= 0.15) portrait.dataset.windowState = "open";
-        else if (!isIntersecting) portrait.dataset.windowState = "closed";
+        if (isIntersecting) {
+          portrait.dataset.windowState = "open";
+          observer.unobserve(portrait);
+        } else {
+          portrait.dataset.windowState = "closed";
+        }
       });
-    }, { threshold: [0, 0.15] });
+    }, { threshold: 0 });
 
     portraits.forEach(portrait => {
-      portrait.dataset.windowState ??= "closed";
-      observer.observe(portrait);
+      if (portrait.dataset.windowState !== "open") observer.observe(portrait);
     });
 
     return () => observer.disconnect();
@@ -115,7 +128,10 @@ export default function Team01({ members }: { members: TeamMember[] }) {
               fill
               sizes="(max-width: 850px) 45vw, (max-width: 1850px) 20vw, 22vw"
               quality={75}
-              unoptimized={!/^\/images\/[^?#]+\.(?:jpe?g|png|webp|avif)$/i.test(member.image)}
+              unoptimized={
+                /^\/images\/team\/[^/?#]+-\d{13}\./i.test(member.image) ||
+                !/^\/images\/[^?#]+\.(?:jpe?g|png|webp|avif)$/i.test(member.image)
+              }
             />
           </div>
         )}

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { imageOverridesFile, readImageOverrides, readLocalImageOverrides } from "@/lib/cms/image-overrides";
 
 export const dynamic = "force-dynamic";
 const resources = ["posts", "projects", "testimonials", "logos", "team", "studio", "leads", "media", "images", "pages", "services", "campaigns"];
@@ -176,6 +177,7 @@ export async function GET(_: Request, { params }: { params: { resource: string }
 
       // Inner Page Hero Banners
       { key: "hero_services", group: "Page Heroes", label: "Services Page Hero (/services/)", url: "/images/creatox-services-hero.jpg" },
+      { key: "hero_blog", group: "Page Heroes", label: "Blog & Insights Hero (/blog/)", url: "/images/blog-magazine/hero-analytics.jpg" },
       { key: "hero_about", group: "Page Heroes", label: "About Us Page Hero (/about-us/)", url: "/images/creatox-about-us-hero.jpg" },
       { key: "hero_portfolio", group: "Page Heroes", label: "Portfolio Hero (/portfolio/)", url: "/images/Robotic%20Hands%20and%20Glowing%20Starburst%20Emblem.png" },
       { key: "hero_case_studies", group: "Page Heroes", label: "Case Studies Hero (/case-studies/)", url: "/images/creatox-case-studies-hero.jpg" },
@@ -185,14 +187,8 @@ export async function GET(_: Request, { params }: { params: { resource: string }
       { key: "hero_crm", group: "Page Heroes", label: "CRM Solutions Hero", url: "/images/creatox-crm-solutions-hero.jpg" },
       { key: "hero_erp", group: "Page Heroes", label: "ERP & Automation Hero", url: "/images/creatox-erp-automation-hero.jpg" },
     ];
-    try {
-      const p = path.join(process.cwd(), "src/data/website/images.json");
-      if (fs.existsSync(p)) {
-        const stored = JSON.parse(fs.readFileSync(p, "utf8"));
-        return NextResponse.json(defaultSlots.map((s) => ({ ...s, url: stored[s.key] || s.url })));
-      }
-    } catch { }
-    return NextResponse.json(defaultSlots);
+    const stored = await readImageOverrides();
+    return NextResponse.json(defaultSlots.map(slot => ({ ...slot, url: stored[slot.key] || slot.url })));
   }
 
   return NextResponse.json([]);
@@ -229,8 +225,8 @@ export async function POST(request: Request, { params }: { params: { resource: s
       if (!file || !(file instanceof File)) {
         return NextResponse.json({ error: "Please select an image file." }, { status: 400 });
       }
-      if (file.size > 5 * 1024 * 1024) {
-        return NextResponse.json({ error: "Image must be 5 MB or smaller." }, { status: 400 });
+      if (file.size > 20 * 1024 * 1024) {
+        return NextResponse.json({ error: "Image must be 20 MB or smaller." }, { status: 400 });
       }
       const extMatch = /\.(png|jpe?g|webp|gif)$/i.exec(file.name);
       if (!extMatch && !file.type.startsWith("image/")) {
@@ -500,19 +496,13 @@ export async function POST(request: Request, { params }: { params: { resource: s
   if (params.resource === "images") {
     try {
       const payload = await request.json();
-      const p = path.join(process.cwd(), "src/data/website/images.json");
-      let stored: Record<string, string> = {};
-      if (fs.existsSync(p)) {
-        try {
-          stored = JSON.parse(fs.readFileSync(p, "utf8"));
-        } catch { }
-      }
+      const stored = readLocalImageOverrides();
       if (payload.action === "reset" && payload.key) {
         delete stored[payload.key];
       } else if (payload.key && payload.url) {
         stored[payload.key] = payload.url;
       }
-      fs.writeFileSync(p, JSON.stringify(stored, null, 2), "utf8");
+      fs.writeFileSync(imageOverridesFile, JSON.stringify(stored, null, 2), "utf8");
       return NextResponse.json({ ok: true, images: stored });
     } catch (e: unknown) {
       return NextResponse.json({ error: errMsg(e, "Failed to save website image slot") }, { status: 500 });

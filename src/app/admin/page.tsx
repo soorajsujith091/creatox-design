@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
+import { ChevronDown, Eye, EyeOff } from "lucide-react";
 import { LayoutDashboard, FileText, ImageIcon, Inbox, Plus, ExternalLink, Upload, ArrowLeft, FolderKanban, MessageSquareQuote, Building2, Settings, Users, ArrowUp, ArrowDown, RotateCcw, Download, LogOut } from "lucide-react";
 import { PageEditor } from "@/components/admin/PageEditor";
 import { WebsiteImages } from "@/components/admin/WebsiteImages";
 import { MediaPickerModal } from "@/components/admin/MediaPickerModal";
+import { BrandLogo } from "@/components/BrandLogo";
 import type { Post, Lead, Media } from "@/lib/cms/types";
 import type { Testimonial } from "@/data/testimonials";
 
@@ -118,6 +120,8 @@ const blankProject: ProjectData = {
 
 export default function Admin() {
   const [session, setSession] = useState<{ configured: boolean; authenticated: boolean } | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [navigationOpen, setNavigationOpen] = useState(false);
   const [tab, setTab] = useState("overview");
   const [posts, setPosts] = useState<Post[]>([]);
   const [projects, setProjects] = useState<ProjectData[]>([]);
@@ -283,6 +287,7 @@ export default function Admin() {
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setShowPassword(false);
     setBusy(true);
     setNotice("");
     const formData = new FormData(event.currentTarget);
@@ -730,20 +735,31 @@ export default function Admin() {
                 name="email"
                 type="email"
                 autoComplete="username"
-                placeholder="admin@creatox.in"
+                placeholder="admin@creatoxdesigns.com"
                 required
               />
             </label>
-            <label>
-              Password
-              <input
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                placeholder="••••••••••••"
-                required
-              />
-            </label>
+            <div className="cms-login-password">
+              <label htmlFor="cms-login-password">Password</label>
+              <div className="cms-login-password-field">
+                <input
+                  id="cms-login-password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="••••••••••••"
+                  required
+                />
+                <button
+                  type="button"
+                  aria-controls="cms-login-password"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  onClick={() => setShowPassword(visible => !visible)}
+                >
+                  {showPassword ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
+                </button>
+              </div>
+            </div>
             <button disabled={busy}>
               {busy ? "Signing in…" : "Sign in to studio →"}
             </button>
@@ -761,11 +777,20 @@ export default function Admin() {
 
   return (
     <div className="cms-shell">
-      <aside className="cms-sidebar">
-        <a href="/admin/" className="cms-brand">
-          creatox<span>STUDIO ADMIN</span>
+      <aside className="cms-sidebar" data-open={navigationOpen}>
+        <a href="/admin/" className="cms-brand" aria-label="Creatox Studio admin home">
+          <BrandLogo className="cms-brand-image" />
         </a>
-        <nav>
+        <button
+          type="button"
+          className="cms-navigation-toggle"
+          aria-expanded={navigationOpen}
+          aria-controls="cms-navigation"
+          onClick={() => setNavigationOpen(open => !open)}
+        >
+          Studio menu <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <nav id="cms-navigation" aria-label="Studio sections">
           {[
             ["overview", "Overview", LayoutDashboard],
             ["projects", "Case studies", FolderKanban],
@@ -785,11 +810,17 @@ export default function Admin() {
             return (
               <button
                 key={String(key)}
+                type="button"
                 className={tab === key ? "active" : ""}
+                aria-current={tab === key ? "page" : undefined}
                 onClick={() => {
                   setTab(String(key));
+                  setNavigationOpen(false);
                   setEditor(null);
                   setProjectEditor(null);
+                  setWorksEditor(null);
+                  setCampaignEditor(null);
+                  setServiceEditor(null);
                   setTestimonialEditor(null);
                   setLogoEditor(null);
                   setTeamEditor(null);
@@ -798,33 +829,26 @@ export default function Admin() {
                   setNotice("");
                 }}
               >
-                <NavIcon size={19} />
+                  <NavIcon size={19} aria-hidden="true" />
                 {String(title)}
               </button>
             );
           })}
         </nav>
+        <div className="cms-sidebar-actions">
         <a href="/" target="_blank" rel="noreferrer">
           <ExternalLink size={16} /> View website
         </a>
         <button
           type="button"
           onClick={logout}
-          style={{
-            marginTop: "6px",
-            background: "transparent",
-            border: "none",
-            color: "#888",
-            cursor: "pointer",
-            width: "100%",
-            textAlign: "left"
-          }}
         >
           <LogOut size={16} /> Sign out
         </button>
+        </div>
       </aside>
 
-      <main className="cms-main">
+      <div className="cms-main">
         <header>
           <div>
             <span className="cms-eyebrow">CREATOX CONTENT STUDIO</span>
@@ -841,10 +865,11 @@ export default function Admin() {
                         ? editor.id ? "Edit article" : "Write a new story"
                         : (
                           {
-                            overview: "A little clarity. More creativity.",
+                            overview: "Studio overview",
                             projects: "Case studies",
                             works: "Works",
                             campaigns: "Campaigns",
+                            services: "Services",
                             testimonials: "Client video reviews",
                             logos: "Client & partner logos",
                             team: "Team members",
@@ -988,7 +1013,7 @@ export default function Admin() {
               </article>
             </div>
 
-            <h2 style={{ marginTop: 40, marginBottom: 16 }}>Recent Projects</h2>
+            <h2 className="cms-overview-heading">Recent projects</h2>
             {projects.slice(0, 4).map((p) => (
               <div className="cms-row" key={p.slug}>
                 <div>
@@ -996,7 +1021,10 @@ export default function Admin() {
                   <small>/portfolio/{p.slug}</small>
                 </div>
                 <span className="cms-badge">{p.tags?.[0] || "Case Study"}</span>
-                <button className="cms-secondary" onClick={() => setProjectEditor({ ...p })}>
+                <button className="cms-secondary" onClick={() => {
+                  setTab("projects");
+                  setProjectEditor({ ...p });
+                }}>
                   Edit project
                 </button>
               </div>
@@ -1968,7 +1996,7 @@ export default function Admin() {
                       />
                     </label>
 
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    <div className="cms-field-pair">
                       <label>
                         Role / Designation
                         <input
@@ -1996,7 +2024,7 @@ export default function Admin() {
                       </label>
                     </div>
 
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    <div className="cms-field-pair">
                       <label style={{ marginBottom: 0 }}>
                         LinkedIn URL (Optional)
                         <input
@@ -2021,7 +2049,7 @@ export default function Admin() {
                     <p style={{ fontSize: 12, color: "#777", marginTop: 0, marginBottom: 20 }}>
                       Stored only for admin reference — never shown publicly on the website.
                     </p>
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    <div className="cms-field-pair">
                       <label>
                         Work Email
                         <input
@@ -2158,7 +2186,7 @@ export default function Admin() {
           ) : (
             <>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-                <div style={{ display: "flex", gap: 12, flex: 1, minWidth: 260, maxWidth: 640 }}>
+                <div style={{ display: "flex", gap: 12, flex: 1, minWidth: 0, maxWidth: 640 }}>
                   <input
                     className="cms-search"
                     style={{ marginBottom: 0, flex: 1 }}
@@ -2299,7 +2327,7 @@ export default function Admin() {
                 <p style={{ fontSize: 13, color: "#777", marginBottom: 20 }}>
                   These numbers and email are displayed in the Navbar, Footer, Mobile Sticky Bar, and Contact page.
                 </p>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+                <div className="cms-field-pair">
                   <label>
                     Primary Phone Number
                     <input
@@ -2356,7 +2384,7 @@ export default function Admin() {
                     />
                     <small>Full street address for footer and Google Maps directions link.</small>
                   </label>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+                  <div className="cms-field-pair">
                     <label>
                       Short City / Region Badge
                       <input
@@ -2387,7 +2415,7 @@ export default function Admin() {
                 <p style={{ fontSize: 13, color: "#777", marginBottom: 20 }}>
                   Links that open when visitors click the social icons in the footer.
                 </p>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
+                <div className="cms-field-pair">
                   <label>
                     Instagram Profile URL
                     <input
@@ -2572,7 +2600,7 @@ export default function Admin() {
                   boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 280 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 16, minWidth: 0 }}>
                   <div
                     style={{
                       width: 100,
@@ -2716,7 +2744,7 @@ export default function Admin() {
             <div style={{ display: "flex", gap: "12px", alignItems: "center", marginBottom: "18px", flexWrap: "wrap" }}>
               <input
                 className="cms-search"
-                style={{ flex: 1, minWidth: "260px", marginBottom: 0 }}
+                style={{ flex: 1, minWidth: 0, marginBottom: 0 }}
                 placeholder="Search enquiries by name or email…"
                 aria-label="Search enquiries"
                 value={search}
@@ -2797,7 +2825,7 @@ export default function Admin() {
             mediaPickerConfig.onSelect(url);
           }}
         />
-      </main>
+      </div>
     </div>
   );
 }

@@ -15,7 +15,6 @@ import AgencyHistory from "@/components/ui/agency-history";
 
 import fs from "fs";
 import path from "path";
-import Image from "next/image";
 import Link from "next/link";
 import teamSeedData from "@/data/website/team.json";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -31,6 +30,7 @@ import { LifeEditorial } from "./life-editorial";
 import { CaseStudies3DRotatingCarousel } from "./CaseStudies3DRotatingCarousel";
 import { CaseStudiesHero } from "./case-studies-hero";
 import { ContactGlobe } from "@/components/ui/contact-globe";
+import { CmsImage } from "@/components/CmsImage";
 import "./contact-hello.css";
 import { CareersBentoShowcase } from "./CareersBentoShowcase";
 import { ServiceOfferingsGrid } from "./ServiceOfferingsGrid";
@@ -326,7 +326,7 @@ export function TeamPage() {
       <section className="team-hero" aria-labelledby="team-hero-title">
         <InnerHeroNavigation overlay />
         <div className="team-hero-art" aria-hidden="true">
-          <Image src="/images/creatox-team-y2k-hero.jpg" alt="" fill sizes="100vw" priority />
+          <CmsImage slot="hero_team_careers" src="/images/creatox-team-y2k-hero.jpg" alt="" fill sizes="100vw" priority />
         </div>
         <div className="team-hero-copy">
           <h1 id="team-hero-title"><span>Our</span>{" "}<span className="team-hero-metallic">Strength</span></h1>
@@ -482,7 +482,7 @@ export function ProjectPage({ slug }: { slug: string }) {
     </>
   );
 }
-export function BlogPage({ latestArticles }: { latestArticles: React.ReactNode }) {
+export function BlogPage() {
   return (
     <>
       <JsonLd value={{
@@ -493,7 +493,7 @@ export function BlogPage({ latestArticles }: { latestArticles: React.ReactNode }
           { "@type": "ListItem", position: 2, name: "Blog & Insights", item: `${siteUrl}/blog/` },
         ],
       }} />
-      <BlogEditorialGrid latestArticles={latestArticles} articles={articles} />
+      <BlogEditorialGrid articles={articles} />
     </>
   );
 }
