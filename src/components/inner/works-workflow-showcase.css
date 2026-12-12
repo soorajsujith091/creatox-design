@@ -78,7 +78,7 @@
   aspect-ratio: 6 / 5;
   overflow: hidden;
   border-radius: clamp(12px, 1.8vw, 24px);
-  background: radial-gradient(ellipse at 50% 30%, #381220, #100c12 74%);
+  background: transparent;
 }
 
 .works-parallax-cover img,
@@ -104,7 +104,7 @@
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 8px;
-  background: #181019;
+  background: transparent;
 }
 
 @media (max-width: 1100px) {

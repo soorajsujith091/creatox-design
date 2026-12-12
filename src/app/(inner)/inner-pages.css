@@ -472,6 +472,18 @@ body:has(.inner-site)>nav {
   z-index: 2;
 }
 
+.expo-page-wrapper > .ip-hero h1 {
+  font-size: clamp(36px, 5.5vw, 86px);
+}
+
+.expo-page-wrapper > .ip-hero .ip-lead {
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+
+.expo-campaign-section {
+  --stack-section-background: #000;
+}
+
 .expo-page-wrapper .about-story-card {
   background: rgba(14, 12, 14, 0.72) !important;
   backdrop-filter: blur(14px) !important;

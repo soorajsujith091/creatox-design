@@ -25,7 +25,7 @@
 .event-timeline-stats dd{font-family:var(--font-heading),sans-serif;font-size:36px;line-height:1;color:#fff}
 .event-timeline-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 18px;border-radius:9999px;background:rgba(255,255,255,.04);border:1px solid rgba(220,2,8,.35);color:#ff5258;font-size:13px;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .event-timeline-link:hover{background:#DC2626;border-color:#DC2626;color:#fff}.event-timeline-link:focus-visible{outline:2px solid #DC0208;outline-offset:4px}
-.event-timeline-image{position:relative;min-width:0;min-height:340px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(220,2,8,.08),rgba(255,255,255,.025) 75%);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);padding:16px;align-self:stretch}
+.event-timeline-image{position:relative;min-width:0;min-height:340px;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(220,2,8,.08),rgba(255,255,255,.025) 75%);backdrop-filter:blur(12px);padding:16px;align-self:stretch}
 .event-timeline-image img{object-fit:contain}
 .event-timeline-end{height:80px}
 @media(max-width:1000px){.event-timeline-content{gap:24px;padding:36px 24px}.event-timeline-entry{grid-template-columns:80px 1fr}.event-timeline-date{padding-inline:16px}}

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { randomUUID } from "node:crypto";
+import { isAdmin, sameOrigin } from "@/lib/cms/server";
 import { imageOverridesFile, readImageOverrides, readLocalImageOverrides } from "@/lib/cms/image-overrides";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +28,7 @@ function safeReadJson<T>(relPath: string, fallback: T): T {
 
 export async function GET(_: Request, { params }: { params: { resource: string } }) {
   if (!resources.includes(params.resource)) return NextResponse.json({}, { status: 404 });
+  if (params.resource !== "team" && !(await isAdmin())) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
 
   if (params.resource === "team") {
     const list = safeReadJson<TeamItem[]>("src/data/website/team.json", []);
@@ -182,7 +185,8 @@ export async function GET(_: Request, { params }: { params: { resource: string }
       { key: "hero_portfolio", group: "Page Heroes", label: "Portfolio Hero (/portfolio/)", url: "/images/Robotic%20Hands%20and%20Glowing%20Starburst%20Emblem.png" },
       { key: "hero_case_studies", group: "Page Heroes", label: "Case Studies Hero (/case-studies/)", url: "/images/creatox-case-studies-hero.jpg" },
       { key: "hero_clients", group: "Page Heroes", label: "Our Clients Hero (/our-clients/)", url: "/images/creatox-creative-studio-hero.png" },
-      { key: "hero_team_careers", group: "Page Heroes", label: "Team & Careers Hero (/our-team/)", url: "/images/creatox-team-full-studio.webp" },
+      { key: "hero_team_careers", group: "Page Heroes", label: "Our Team & Life at Creatox Hero", url: "/images/creatox-team-full-studio.webp" },
+      { key: "hero_careers", group: "Page Heroes", label: "Careers Hero (/career/)", url: "/images/creatox-careers-studio.jpg" },
       { key: "hero_contact", group: "Page Heroes", label: "Contact Us Hero (/contact-us/)", url: "/images/creatox-contact-hero-eye.jpg" },
       { key: "hero_crm", group: "Page Heroes", label: "CRM Solutions Hero", url: "/images/creatox-crm-solutions-hero.jpg" },
       { key: "hero_erp", group: "Page Heroes", label: "ERP & Automation Hero", url: "/images/creatox-erp-automation-hero.jpg" },
@@ -196,6 +200,7 @@ export async function GET(_: Request, { params }: { params: { resource: string }
 
 export async function POST(request: Request, { params }: { params: { resource: string } }) {
   if (!resources.includes(params.resource)) return NextResponse.json({ error: "Invalid resource" }, { status: 404 });
+  if (!sameOrigin(request) || !(await isAdmin())) return NextResponse.json({ error: "Please sign in." }, { status: 401 });
 
   if (params.resource === "media") {
     try {
@@ -217,9 +222,29 @@ export async function POST(request: Request, { params }: { params: { resource: s
         return NextResponse.json({ error: "Unsupported media action." }, { status: 400 });
       }
 
+      if (Number(request.headers.get("content-length")) > 101 * 1024 * 1024) {
+        return NextResponse.json({ error: "Upload must be 100 MB or smaller." }, { status: 413 });
+      }
       const formData = await request.formData();
       const file = formData.get("file");
       const rawFolder = String(formData.get("folder") || "uploads");
+      if (rawFolder === "testimonials") {
+        if (process.env.NODE_ENV === "production") {
+          return NextResponse.json({ error: "Sign in to upload review videos." }, { status: 403 });
+        }
+        if (!(file instanceof File) || !file.size || file.size > 100 * 1024 * 1024) {
+          return NextResponse.json({ error: "Choose an MP4 video up to 100 MB." }, { status: 400 });
+        }
+        const header = Buffer.from(await file.slice(0, 12).arrayBuffer());
+        if (!/\.mp4$/i.test(file.name) || header.toString("ascii", 4, 8) !== "ftyp") {
+          return NextResponse.json({ error: "Choose a valid MP4 video." }, { status: 415 });
+        }
+        const directory = path.join(process.cwd(), "public", "videos", "testimonials");
+        await fs.promises.mkdir(directory, { recursive: true });
+        const fileName = `${randomUUID()}.mp4`;
+        await fs.promises.writeFile(path.join(directory, fileName), Buffer.from(await file.arrayBuffer()), { flag: "wx" });
+        return NextResponse.json([{ url: `/videos/testimonials/${fileName}` }], { status: 201 });
+      }
       const folder = rawFolder === "team" ? "team" : "uploads";
 
       if (!file || !(file instanceof File)) {

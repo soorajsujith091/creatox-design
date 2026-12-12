@@ -402,14 +402,14 @@ body:has(.blog-light-backdrop) .ip-nav {
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.03em;
-  color: #141315;
+  color: #f4f3f0;
   margin: 0 0 18px;
 }
 
 .blog-article-main-lead-light {
   font-size: clamp(17px, 1.3vw, 20px);
   line-height: 1.7;
-  color: #444148;
+  color: #d8d3dc;
   max-width: 820px;
   margin: 0 0 28px;
 }
@@ -421,7 +421,7 @@ body:has(.blog-light-backdrop) .ip-nav {
   overflow: hidden;
   border: 1px solid #e2ded7;
   background: #ece9e3;
-  margin-top: 12px;
+  margin-bottom: clamp(20px, 3vw, 36px);
 }
 
 .blog-article-cover-image {
@@ -1020,7 +1020,7 @@ body:has(.blog-light-backdrop) .ip-nav {
   max-width: 1240px;
   margin-inline: auto;
   padding-inline: clamp(20px, 4vw, 48px);
-  padding-block: clamp(48px, 6vw, 84px);
+  padding-block: clamp(16px, 2.5vw, 32px) clamp(48px, 6vw, 84px);
   box-sizing: border-box;
 }
 
@@ -1041,11 +1041,10 @@ body:has(.blog-light-backdrop) .ip-nav {
   flex-direction: column;
   gap: 12px;
   padding: 24px 22px;
-  background: #faf9f7;
-  border: 1px solid #e2ded7;
+  background: linear-gradient(145deg, #231316, #151214 64%);
+  border: 1px solid #ffffff24;
   border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(20, 19, 21, 0.04);
-  color: #141315;
+  color: #f4f3f0;
 }
 
 .blog-article-meta-badge {
@@ -1055,20 +1054,20 @@ body:has(.blog-light-backdrop) .ip-nav {
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: #dc0208 !important;
+  color: #ff757d !important;
 }
 
 .blog-article-meta-date {
   font-size: 15px !important;
   font-weight: 600 !important;
-  color: #141315 !important;
+  color: #c8c1cc !important;
   line-height: 1.4 !important;
 }
 
 .blog-article-meta-divider {
   width: 100% !important;
   height: 1px !important;
-  background: #e2ded7 !important;
+  background: #ffffff24 !important;
   margin: 4px 0 !important;
 }
 
@@ -1276,9 +1275,12 @@ body:has(.blog-light-backdrop) .ip-nav {
 
 @media (max-width: 640px) {
 
-  .blog-light-surface,
-  .blog-article-read-container {
+  .blog-light-surface {
     padding-block: 36px 56px;
+  }
+
+  .blog-article-read-container {
+    padding-block: 16px 56px;
   }
 
   .blog-readable-grid {

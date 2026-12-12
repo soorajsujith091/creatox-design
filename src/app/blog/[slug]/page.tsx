@@ -69,7 +69,7 @@ export default async function Article({ params }: { params: { slug: string } }) 
       <div className="inner-site">
         <div className="blog-article-read-backdrop" style={{ minHeight: "80vh" }}>
           <InnerHeroNavigation />
-          <div className="blog-article-read-container" style={{ maxWidth: 960, margin: "0 auto", padding: "130px 24px 80px" }}>
+          <div className="blog-article-read-container" style={{ maxWidth: 960 }}>
             <aside style={{ marginBottom: 32 }}>
               <a href="/blog/" className="blog-article-back-pill">← All articles</a>
             </aside>
@@ -78,11 +78,11 @@ export default async function Article({ params }: { params: { slug: string } }) 
               <time className="blog-article-meta-date" style={{ marginLeft: 14 }}>
                 {new Date(post.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
               </time>
-              <h1 className="blog-article-read-title" style={{ fontSize: "clamp(32px, 4.2vw, 52px)", lineHeight: 1.18, margin: "22px 0 16px", color: "#141315" }}>
+              <h1 className="blog-article-main-title-light">
                 {post.title}
               </h1>
               {post.excerpt && (
-                <p style={{ fontSize: 19, lineHeight: 1.7, color: "#454349", marginBottom: 32 }}>
+                <p className="blog-article-main-lead-light">
                   {post.excerpt}
                 </p>
               )}

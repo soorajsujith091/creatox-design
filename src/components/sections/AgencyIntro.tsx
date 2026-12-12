@@ -40,10 +40,13 @@ export function AgencyIntro() {
     let visible = false;
     const update = () => {
       if (reduced || !visible || document.hidden) video.pause();
-      else void video.play().catch(() => { });
+      else {
+        if (!video.hasAttribute("src")) video.src = "/videos/about-creatox-metallic.mp4";
+        void video.play().catch(() => {});
+      }
     };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); });
-    observer.observe(section);
+    const observer = new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .5; update(); }, { threshold: .5 });
+    observer.observe(video);
     document.addEventListener("visibilitychange", update);
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", update); video.pause(); };
   }, [reduced]);
@@ -62,7 +65,7 @@ export function AgencyIntro() {
       event.currentTarget.style.removeProperty("--about-art-x");
       event.currentTarget.style.removeProperty("--about-art-y");
     }}>
-      <div className="agency-about-art" aria-hidden="true"><motion.video style={{ filter: reduced ? "none" : videoBlur }} ref={backgroundVideo} src="/videos/about-creatox-metallic.mp4" poster="/images/about-chrome-sphere.jpeg" loop muted playsInline preload="metadata" tabIndex={-1} /></div>
+      <div className="agency-about-art" aria-hidden="true"><motion.video style={{ filter: reduced ? "none" : videoBlur }} ref={backgroundVideo} poster="/images/about-chrome-sphere.jpeg" loop muted playsInline preload="none" tabIndex={-1} /></div>
       <motion.div className="agency-intro-copy" initial={reduced ? false : { opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }}>
         <span className="agency-intro-label"><PageText field="a6a1a56bc_1" section="Agency Intro" label="Text">{"/ ABOUT CREATOX"}</PageText></span>
         <h2 id="agency-intro-heading"><MagicText progress={revealProgress} text="We believe creativity is a force for good. So we build meaningful brands through strategy, content and design, and help them grow with better digital experiences." highlightedPhrases={["meaningful brands", "strategy, content and design,", "digital experiences."]} /></h2>

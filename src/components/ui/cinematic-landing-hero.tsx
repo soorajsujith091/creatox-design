@@ -4,9 +4,10 @@
 import { PageAnchor } from "@/components/cms/PageContent";
 import { PageBackground } from "@/components/cms/PageContent";
 /* cms-page-fields */
-import { PageText, PageImage, PageNativeImage } from "@/components/cms/PageContent";
+import { PageText, PageImage } from "@/components/cms/PageContent";
 import { Component as GradientBlurBackground } from "@/components/ui/gradient-blur-bg";
 import React, { useEffect, useLayoutEffect, useRef } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -203,6 +204,8 @@ export function CinematicHero({
   
   const containerRef = useRef<HTMLDivElement>(null);
   const mainCardRef = useRef<HTMLDivElement>(null);
+  const studioInView = useInView(mainCardRef);
+  const reducedMotion = useReducedMotion();
   const mockupRef = useRef<HTMLDivElement>(null);
   const requestRef = useRef<number>(0);
 
@@ -346,7 +349,7 @@ export function CinematicHero({
 
       {/* FOREGROUND LAYER: The Physical Deep Blue Card */}
       <div className="cinematic-card-stage absolute inset-0 z-20 flex items-center justify-center pointer-events-none" style={{ perspective: "1500px" }}>
-        <PageBackground field="studio_background" section="PODE CUBE studio" image="/images/2B5A1178.JPG.jpeg"
+        <PageBackground field="studio_background" section="PODE CUBE studio" image="/images/pode-cube-studio-background.webp"
           ref={mainCardRef}
           className="main-card premium-depth-card relative overflow-hidden gsap-reveal flex items-center justify-center pointer-events-auto w-[92vw] md:w-[85vw] h-[92vh] md:h-[85vh] rounded-[32px] md:rounded-[40px]"
         >
@@ -391,14 +394,14 @@ export function CinematicHero({
                     {/* Studio reel fills the phone screen. Muting enables autoplay. */}
                     <video
                       className="absolute inset-0 h-full w-full object-cover"
-                      src="/videos/WhatsApp%20Video%202026-10-16%20at%204.50.28%20PM%20(1).mp4"
-                      poster="/images/service-productions-hero.jpg"
-                      autoPlay
+                      src={studioInView ? "/videos/pode-cube-web.mp4" : undefined}
+                      poster={studioInView ? "/images/service-productions-hero.jpg" : undefined}
+                      autoPlay={studioInView && !reducedMotion}
                       muted
                       loop
                       playsInline
                       controls
-                      preload="metadata"
+                      preload="none"
                       aria-label="PODE CUBE studio reel"
                     />
 
@@ -408,7 +411,7 @@ export function CinematicHero({
                 {/* Floating Glass Badges */}
                 <div className="floating-badge absolute flex top-6 lg:top-12 left-[-15px] lg:left-[-80px] floating-ui-badge rounded-xl lg:rounded-2xl p-3 lg:p-4 items-center gap-3 lg:gap-4 z-30">
                   <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-gradient-to-b from-red-500/20 to-red-900/10 flex items-center justify-center border border-red-400/30 shadow-inner">
-                    <PageNativeImage field="85a143f79_8" section="cinematic landing hero" src="/images/IMG_3517.PNG" alt="PODE CUBE Studio" className="h-full w-full object-contain p-1" />
+                    <PageImage field="85a143f79_8" section="cinematic landing hero" src="/images/IMG_3517.PNG" alt="PODE CUBE Studio" width={3147} height={1254} sizes="(max-width: 1023px) 32px, 40px" className="h-full w-full object-contain p-1" />
                   </div>
                   <div>
                     <p className="text-white text-xs lg:text-sm font-bold tracking-tight"><PageText field="85a143f79_9" section="cinematic landing hero" label="Text">{"Made for creators"}</PageText></p>

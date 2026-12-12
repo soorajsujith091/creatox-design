@@ -34,6 +34,7 @@ export default function ScrollExpandMedia({ mediaSrc, posterSrc, title, eyebrow,
   useEffect(() => { setMounted(true); }, []);
   const prefersReducedMotion = mounted && reduced === true;
   const inView = useInView(pinRef, { margin: "100px" });
+  const hasEntered = useInView(pinRef, { margin: "100px", once: true });
   const [paused, setPaused] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -69,9 +70,9 @@ export default function ScrollExpandMedia({ mediaSrc, posterSrc, title, eyebrow,
         <motion.div className="creatox-film-media" style={{ aspectRatio: videoAspectRatio, maxWidth: `calc((100svh - 48px) * ${videoAspectRatio})`, width: "100%", scale: prefersReducedMotion ? 1 : mediaScale, borderRadius: prefersReducedMotion ? 12 : mediaRadius }}>
           <video
             ref={videoRef}
-            src={mediaSrc}
-            poster={posterSrc}
-            autoPlay={inView && playbackEnabled} muted loop playsInline preload="metadata"
+            src={hasEntered ? mediaSrc : undefined}
+            poster={hasEntered ? posterSrc : undefined}
+            autoPlay={inView && playbackEnabled} muted loop playsInline preload="none"
             onPlay={() => setIsPlaying(true)}
             onPause={() => setIsPlaying(false)}
             aria-label="Creatox Designs agency profile film"

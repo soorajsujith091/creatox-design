@@ -520,6 +520,16 @@ export function ArticlePage({ slug }: { slug: string }) {
         <div className="blog-article-read-container">
           {/* Light Editorial Article Header */}
           <header className="blog-article-header-light">
+            {article.image && (
+              <div className="blog-article-cover-frame">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={article.image}
+                  alt={article.title}
+                  className="blog-article-cover-image"
+                />
+              </div>
+            )}
             <div className="blog-article-top-nav">
               <nav className="blog-breadcrumb-light" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
@@ -543,16 +553,6 @@ export function ArticlePage({ slug }: { slug: string }) {
             </div>
             <h1 className="blog-article-main-title-light">{article.title}</h1>
             <p className="blog-article-main-lead-light">{article.description}</p>
-            {article.image && (
-              <div className="blog-article-cover-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={article.image}
-                  alt={article.title}
-                  className="blog-article-cover-image"
-                />
-              </div>
-            )}
           </header>
 
           <section className="ip-section ip-article-layout blog-article-read-layout">

@@ -158,7 +158,6 @@ export function OurStory() {
               alt="Creatox Designs team together at the Kannur office"
               fill
               sizes="(max-width: 767px) 100vw, 42vw"
-              priority
             />
           </div>
 

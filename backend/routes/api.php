@@ -4,6 +4,9 @@ use App\Http\Controllers\PageContentController;
 use App\Http\Middleware\CmsAdmin;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 Route::post('/login',[CmsController::class,'login'])->middleware('throttle:5,1');
 Route::post('/leads',[CmsController::class,'lead'])->middleware('throttle:10,60');
@@ -16,6 +19,17 @@ Route::middleware(CmsAdmin::class)->group(function () {
     Route::post('/admin/page-content',[PageContentController::class,'save']);
     Route::get('/session',fn()=>['authenticated'=>true]);
     Route::post('/logout',[CmsController::class,'logout']);
+    Route::get('/admin/users', fn () => User::query()->orderBy('name')->get(['id', 'name', 'email']));
+    Route::post('/admin/users', function (Request $request) {
+        $request->merge(['email' => Str::lower(trim((string) $request->input('email')))]);
+        $data = $request->validate([
+            'name' => 'required|string|max:120',
+            'email' => 'required|email|max:254|unique:users,email',
+            'password' => 'required|string|min:12|max:72',
+        ]);
+        $user = User::create($data);
+        return response()->json(['name' => $user->name, 'email' => $user->email], 201);
+    })->middleware('throttle:10,1');
     Route::get('/admin/{resource}',[CmsController::class,'index']);
     Route::post('/admin/{resource}',[CmsController::class,'save']);
 });

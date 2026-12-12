@@ -170,7 +170,7 @@ export function BlogGrid() {
                     src={failedImages[post.id] ? "/images/creatox-our-story.png" : post.image}
                     alt={post.title}
                     fill
-                    sizes="(max-width: 767px) 100vw, (max-width: 1000px) 50vw, 34vw"
+                    sizes="(max-width: 1000px) 50vw, 34vw"
                     unoptimized={!failedImages[post.id] && post.image.startsWith("https://")}
                     onError={() => setFailedImages(previous => previous[post.id] ? previous : { ...previous, [post.id]: true })}
                   />

@@ -18,6 +18,7 @@ const jetBrainsMono = localFont({
   weight: "400 700",
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 const clashDisplay = localFont({

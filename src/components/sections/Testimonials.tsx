@@ -7,7 +7,7 @@ import { PageText } from "@/components/cms/PageContent";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Play, Volume2, VolumeX, X } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
 import "./testimonials.css";
@@ -23,6 +23,7 @@ export function Testimonials() {
   const revealTransition = { duration: reduced ? 0 : 1.1, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] };
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
+  const previewsVisible = useInView(viewportRef);
   const trackRef = useRef<HTMLDivElement>(null);
   const [story, setStory] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -146,7 +147,7 @@ export function Testimonials() {
                     >
                       {embedUrl ? (
                         <iframe
-                          src={embedUrl}
+                          src={previewsVisible ? embedUrl : undefined}
                           title={item.title}
                           className="client-story-preview client-story-embed"
                           loading="lazy"
@@ -160,12 +161,12 @@ export function Testimonials() {
                           ref={element => {
                             previews.current[index] = element;
                           }}
-                          src={item.videoUrl}
-                          autoPlay
+                          src={previewsVisible ? item.videoUrl : undefined}
+                          autoPlay={previewsVisible}
                           muted={audible !== index}
                           loop
                           playsInline
-                          preload="metadata"
+                          preload="none"
                           aria-hidden="true"
                           tabIndex={-1}
                           className="client-story-preview"

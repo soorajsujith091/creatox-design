@@ -4,7 +4,8 @@
 import { PageAnchor } from "@/components/cms/PageContent";
 /* cms-page-fields */
 import { PageText, PageLink } from "@/components/cms/PageContent";
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 import { ArrowUpRight } from "lucide-react";
 import { stats, badges } from "@/data/stats";
@@ -19,6 +20,8 @@ const descriptions = [
 
 export function Stats() {
   const reduced = useReducedMotion();
+  const photo = useRef<HTMLDivElement>(null);
+  const showVideo = useInView(photo) && !reduced;
   const reveal = { hidden: { opacity: 0, y: reduced ? 0 : 32 }, visible: { opacity: 1, y: 0 } };
   const transition = { duration: reduced ? 0 : 1.3, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] };
   const stagger = { hidden: {}, visible: { transition: { staggerChildren: reduced ? 0 : .3 } } };
@@ -28,7 +31,7 @@ export function Stats() {
       <motion.div variants={reveal} transition={transition} className="achievement-intro"><p><PageText field="f7f3e45a6_2" section="Stats" label="Text">{"Behind every project is a team that cares. We combine creativity, strategy and technology to turn brand ambitions into meaningful experiences."}</PageText></p><PageLink field="f7f3e45a6_3" section="Stats" href="/about-us/" className="achievement-about"><PageText field="f7f3e45a6_4" section="Stats" label="Text">{"Meet Creatox "}</PageText><ArrowUpRight size={17} aria-hidden="true" /></PageLink></motion.div>
     </motion.header>
     <div className="achievement-cards">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={transition} className="achievement-photo" style={{ border: "none", background: "transparent", boxShadow: "none" }}><video src="/videos/3d-glass-rotating-transparent-cube-and-circle-2026-01-28-03-20-02-utc.mp4" autoPlay muted loop playsInline disablePictureInPicture preload="metadata" aria-label="Rotating glass cube and circle animation" style={{ mixBlendMode: "screen", pointerEvents: "none" }} /></motion.div>
+      <motion.div ref={photo} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={transition} className="achievement-photo" style={{ border: "none", background: "transparent", boxShadow: "none" }}><video src={showVideo ? "/videos/3d-glass-rotating-transparent-cube-and-circle-2026-01-28-03-20-02-utc.mp4" : undefined} autoPlay={showVideo} muted loop playsInline disablePictureInPicture preload="none" aria-hidden="true" style={{ mixBlendMode: "screen", pointerEvents: "none" }} /></motion.div>
       {stats.slice(0, 3).map((stat, index) => <motion.article initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }} variants={reveal} transition={{ ...transition, delay: reduced ? 0 : (index + 1) * .15 }} key={stat.label} className={`achievement-card achievement-stat achievement-stat-${index}`} aria-label={`${stat.value} ${stat.label}`}>
         <span className={`achievement-motif achievement-motif-${index}`} aria-hidden="true" />
         <p className="achievement-value"><PageText field="f7f3e45a6_5" section="Stats" label="Text">{stat.value}</PageText></p><h3><PageText field="f7f3e45a6_6" section="Stats" label="Heading">{stat.label}</PageText></h3><p className="achievement-detail"><PageText field="f7f3e45a6_7" section="Stats" label="Text">{descriptions[index]}</PageText></p>

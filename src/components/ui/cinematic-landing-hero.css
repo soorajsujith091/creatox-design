@@ -7,7 +7,7 @@
 .creatox-cinematic .btn-modern-light:hover{background:#A50106}
 .creatox-cinematic .progress-ring{stroke-dashoffset:60}
 .creatox-cinematic .card-left-text p{color:#ddd}
-.creatox-cinematic .premium-depth-card{background:linear-gradient(110deg,rgba(0,0,0,.7),rgba(0,0,0,.35) 55%,rgba(0,0,0,.65)),var(--cms-background-image,url('/images/2B5A1178.JPG.jpeg')) center/cover no-repeat}
+.creatox-cinematic .premium-depth-card{background:linear-gradient(110deg,rgba(0,0,0,.7),rgba(0,0,0,.35) 55%,rgba(0,0,0,.65)),var(--cms-background-image,url('/images/pode-cube-studio-background.webp')) center/cover no-repeat}
 @media(max-width:767px),(prefers-reduced-motion:reduce){
   .creatox-cinematic{height:auto;min-height:0;display:flex;flex-direction:column;gap:35px;padding:55px 20px;overflow:hidden}
   .creatox-cinematic .gsap-reveal{visibility:visible}

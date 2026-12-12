@@ -34,7 +34,7 @@ const heroSlotKeys: Record<string, string> = {
   "Case studies": "hero_case_studies",
   "Our clients": "hero_clients",
   "Life at Creatox": "hero_team_careers",
-  "Careers": "hero_team_careers",
+  "Careers": "hero_careers",
   "Get in touch": "hero_contact",
   "CRM Solutions": "hero_crm",
   "ERP & Business Automation": "hero_erp",

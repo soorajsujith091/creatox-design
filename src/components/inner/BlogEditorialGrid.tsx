@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Search, X } from "lucide-react";
 import magazine from "@/data/blog-magazine.json";
+import { blogCategories } from "@/data/blog-categories";
 import { CmsImage } from "@/components/CmsImage";
+import { BrandLogo } from "@/components/BrandLogo";
 import { InnerHeroNavigation } from "./hero-navigation";
 import "./blog-index.css";
 
@@ -20,14 +22,7 @@ export interface BlogGridArticleItem {
 
 
 
-const FILTER_CATEGORIES = [
-  "All Articles",
-  "SEO & Search",
-  "Paid Ads & Growth",
-  "Social & Influencer",
-  "Content & Video",
-  "Design, 3D & Tech",
-] as const;
+const FILTER_CATEGORIES = ["All Articles", ...blogCategories] as const;
 
 function resolveArticleTopic(item: BlogGridArticleItem): string {
   if (
@@ -104,7 +99,6 @@ function Story({ post, variant = "card" }: { post: Article; variant?: "feature" 
         <Heading>{post.title}</Heading>
         {showsExcerpt && <p>{post.description}</p>}
         <div className="cx-mag-byline">
-          {isFeature && <span className="cx-mag-avatar" aria-hidden="true">CX</span>}
           {(isFeature || variant === "detail") && <span>by <strong>Creatox Team</strong></span>}
           {variant === "stack" && <strong>{post.topic}</strong>}
           <ArticleDate value={post.date} />
@@ -158,8 +152,8 @@ export function BlogEditorialGrid({ articles }: { articles: BlogGridArticleItem[
   return (
     <div className="cx-blog-mag">
       <header className="cx-mag-hero">
-        <div className="cx-mag-site-nav"><InnerHeroNavigation /></div>
         <div className="cx-mag-hero-stage">
+          <div className="cx-mag-site-nav"><InnerHeroNavigation /></div>
           <div className="cx-mag-hero-art" aria-hidden="true">
             <CmsImage slot="hero_blog" src="/images/blog-magazine/hero-analytics.jpg" alt="" fill priority sizes="55vw" />
           </div>
@@ -175,7 +169,10 @@ export function BlogEditorialGrid({ articles }: { articles: BlogGridArticleItem[
       <div className="cx-mag-masthead">
         <div className="cx-mag-wrap">
           <div className="cx-mag-masthead-top">
-            <Link href="/" className="cx-mag-brand">CREATOX <span>Insights</span></Link>
+            <Link href="/" className="cx-mag-brand" aria-label="Creatox Insights home">
+              <BrandLogo className="cx-mag-brand-image" />
+              <span className="cx-mag-brand-label">Insights</span>
+            </Link>
             <label className="cx-mag-search">
               <span className="sr-only">Search articles</span>
               <Search size={16} aria-hidden="true" />

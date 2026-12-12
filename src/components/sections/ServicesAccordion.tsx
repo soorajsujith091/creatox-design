@@ -79,6 +79,7 @@ export function ServicesAccordion() {
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia("(max-width: 767px)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
     const frame = requestAnimationFrame(() => {
       ScrollTrigger.sort();

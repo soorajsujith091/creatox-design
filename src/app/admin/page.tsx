@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
-import { ChevronDown, Eye, EyeOff } from "lucide-react";
+import { ChevronDown, Eye, EyeOff, Pencil, Search, Trash2 } from "lucide-react";
 import { LayoutDashboard, FileText, ImageIcon, Inbox, Plus, ExternalLink, Upload, ArrowLeft, FolderKanban, MessageSquareQuote, Building2, Settings, Users, ArrowUp, ArrowDown, RotateCcw, Download, LogOut } from "lucide-react";
 import { PageEditor } from "@/components/admin/PageEditor";
 import { WebsiteImages } from "@/components/admin/WebsiteImages";
@@ -8,6 +8,37 @@ import { MediaPickerModal } from "@/components/admin/MediaPickerModal";
 import { BrandLogo } from "@/components/BrandLogo";
 import type { Post, Lead, Media } from "@/lib/cms/types";
 import type { Testimonial } from "@/data/testimonials";
+import { blogCategories } from "@/data/blog-categories";
+
+function ArticleCategory({ value, existing, onChange }: { value: string; existing: string[]; onChange: (value: string) => void }) {
+  const [adding, setAdding] = useState(false);
+  const categories = Array.from(new Set(["General", ...blogCategories, ...existing, adding ? "" : value].filter(Boolean)));
+
+  return (
+    <>
+      <label>
+        Category
+        <select value={adding ? "__custom__" : value || "General"} onChange={event => {
+          const next = event.target.value;
+          if (next === "__custom__") {
+            setAdding(true);
+            onChange("");
+          } else {
+            setAdding(false);
+            onChange(next);
+          }
+        }}>
+          {categories.map(category => <option key={category}>{category}</option>)}
+          <option value="__custom__">Add a category…</option>
+        </select>
+      </label>
+      {adding && <label>
+        New category name
+        <input required maxLength={80} value={value} onChange={event => onChange(event.target.value)} />
+      </label>}
+    </>
+  );
+}
 
 export interface TeamMemberRecord {
   id: number;
@@ -123,6 +154,22 @@ export default function Admin() {
   const [showPassword, setShowPassword] = useState(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [tab, setTab] = useState("overview");
+  const [adminUsers, setAdminUsers] = useState<{ id: number; name: string; email: string }[] | null>(null);
+  const [adminUsersError, setAdminUsersError] = useState("");
+  const [adminUsersRevision, setAdminUsersRevision] = useState(0);
+  const canViewAdminUsers = session?.authenticated && tab === "admin-users";
+  useEffect(() => {
+    if (!canViewAdminUsers) return;
+    const controller = new AbortController();
+    setAdminUsersError("");
+    fetch("/api/cms/admin-users/", { cache: "no-store", signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error("Unable to load admin users.");
+        setAdminUsers(await response.json());
+      })
+      .catch(error => { if (!controller.signal.aborted) setAdminUsersError(error.message); });
+    return () => controller.abort();
+  }, [canViewAdminUsers, adminUsersRevision]);
   const [posts, setPosts] = useState<Post[]>([]);
   const [projects, setProjects] = useState<ProjectData[]>([]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -292,7 +339,7 @@ export default function Admin() {
     setNotice("");
     const formData = new FormData(event.currentTarget);
     const email = String(formData.get("email") || "").trim();
-    const password = String(formData.get("password") || "").trim();
+    const password = String(formData.get("password") || "");
 
     if (!email || !password) {
       setNotice("Please enter both email and password.");
@@ -324,6 +371,28 @@ export default function Admin() {
       // ignore
     } finally {
       setSession({ configured: true, authenticated: false });
+      setBusy(false);
+    }
+  }
+
+  async function createAdmin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    setBusy(true);
+    setNotice("");
+    try {
+      const account = await api("admin-users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(fields)),
+      });
+      form.reset();
+      setAdminUsersRevision(revision => revision + 1);
+      setNotice(`Admin account created for ${account.email}.`);
+    } catch (error) {
+      setNotice((error as Error).message);
+    } finally {
       setBusy(false);
     }
   }
@@ -427,6 +496,27 @@ export default function Admin() {
       setTestimonialEditor(null);
       setNotice("Testimonial saved successfully.");
       await load();
+    } catch (error) {
+      setNotice((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function uploadTestimonialVideo(file: File) {
+    if (!/\.mp4$/i.test(file.name) || !file.size || file.size > 100 * 1024 * 1024) {
+      setNotice("Choose an MP4 video up to 100 MB.");
+      return;
+    }
+    setBusy(true);
+    setNotice("");
+    try {
+      const form = new FormData();
+      form.set("file", file);
+      form.set("folder", "testimonials");
+      const [upload] = await api("media", { method: "POST", body: form });
+      setTestimonialEditor(current => current ? { ...current, videoUrl: upload.url } : current);
+      setNotice("Video uploaded. Save the review to publish it.");
     } catch (error) {
       setNotice((error as Error).message);
     } finally {
@@ -775,6 +865,11 @@ export default function Admin() {
     );
   }
 
+  const serviceQuery = search.trim().toLowerCase();
+  const filteredServices = services.filter(service =>
+    `${service.number} ${service.title} ${service.description} ${service.link}`.toLowerCase().includes(serviceQuery)
+  );
+
   return (
     <div className="cms-shell">
       <aside className="cms-sidebar" data-open={navigationOpen}>
@@ -802,6 +897,7 @@ export default function Admin() {
             ["team", "Team members", Users],
             ["posts", "Blog articles", FileText],
             ["studio", "Studio settings", Settings],
+            ["admin-users", "Admin users", Users],
             ["pages", "Pages & sections", FileText],
             ["media", "Media library", ImageIcon],
             ["leads", "Lead inbox", Inbox],
@@ -853,7 +949,9 @@ export default function Admin() {
           <div>
             <span className="cms-eyebrow">CREATOX CONTENT STUDIO</span>
             <h1>
-              {projectEditor
+              {serviceEditor
+                ? serviceEditor.id ? "Edit service" : "New service"
+                : projectEditor
                 ? projectEditor.slug ? "Edit case study" : "Create new case study"
                 : testimonialEditor
                   ? testimonialEditor.id ? "Edit client review" : "Add new client review"
@@ -874,6 +972,7 @@ export default function Admin() {
                             logos: "Client & partner logos",
                             team: "Team members",
                             studio: "Studio & global contact info",
+                            "admin-users": "Admin users",
                             pages: "Pages & sections",
                             posts: "Blog articles",
                             media: "Media library",
@@ -882,7 +981,11 @@ export default function Admin() {
                         )[tab]}
             </h1>
             <p>
-              {projectEditor
+              {tab === "admin-users"
+                ? "Give another person their own sign-in to manage the website."
+                : tab === "services"
+                ? "Manage the titles, descriptions, and links in your service directory."
+                : projectEditor
                 ? "Manage case studies, cover visuals, facts, and editorial gallery."
                 : testimonialEditor
                   ? "Manage video testimonials shown on the homepage carousel."
@@ -990,6 +1093,31 @@ export default function Admin() {
         </header>
 
         {notice && <div className="cms-notice" role="status">{notice}</div>}
+
+        {tab === "admin-users" && (
+          <>
+          <section className="cms-editor cms-service-editor" aria-labelledby="cms-admin-directory">
+            <h2 id="cms-admin-directory" className="cms-admin-directory-heading">Existing admin users</h2>
+            {adminUsersError ? <p role="status">{adminUsersError}</p> : adminUsers === null ? (
+              <p role="status">Loading admin users…</p>
+            ) : (
+              <ul className="cms-admin-directory">
+                {adminUsers.map(user => <li key={user.id}><strong>{user.name}</strong><span>{user.email}</span></li>)}
+              </ul>
+            )}
+          </section>
+          <form className="cms-editor cms-service-editor cms-admin-create" onSubmit={createAdmin}>
+            <label>Name<input name="name" autoComplete="off" required maxLength={120} /></label>
+            <label>Email<input name="email" type="email" autoComplete="off" required maxLength={254} /></label>
+            <label>
+              Password
+              <input name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={72} />
+              <small>Use at least 12 characters. This account will have full website administration access.</small>
+            </label>
+            <button type="submit" disabled={busy}><Plus size={17} aria-hidden="true" /> {busy ? "Creating…" : "Create admin"}</button>
+          </form>
+          </>
+        )}
 
         {/* OVERVIEW TAB */}
         {tab === "overview" && (
@@ -1612,7 +1740,7 @@ export default function Admin() {
         {/* SERVICES TAB */}
         {tab === "services" && (
           serviceEditor ? (
-            <form className="cms-editor" onSubmit={saveService} style={{ maxWidth: 680 }}>
+            <form className="cms-editor cms-service-editor" onSubmit={saveService}>
               <button
                 type="button"
                 className="cms-secondary"
@@ -1621,8 +1749,8 @@ export default function Admin() {
                 <ArrowLeft size={16} /> All services
               </button>
 
-              <div style={{ marginTop: 24 }}>
-                <div className="cms-row">
+              <div className="cms-service-fields">
+                <div className="cms-service-field-pair">
                   <label>
                     Number
                     <input
@@ -1665,7 +1793,7 @@ export default function Admin() {
                   />
                 </label>
 
-                <div className="cms-actions" style={{ marginTop: 24 }}>
+                <div className="cms-actions cms-service-actions">
                   <button type="submit" disabled={busy}>
                     {busy ? "Saving..." : "Save Service"}
                   </button>
@@ -1683,26 +1811,41 @@ export default function Admin() {
               </div>
             </form>
           ) : (
-            <div className="cms-list">
-              {services.map((svc) => (
-                <div key={svc.id} className="cms-item">
-                  <div>
-                    <strong>{svc.number} — {svc.title}</strong>
-                    <p style={{ margin: "4px 0 0", opacity: 0.75, fontSize: 13 }}>{svc.description}</p>
-                    <small style={{ opacity: 0.6 }}>{svc.link}</small>
-                  </div>
-                  <div className="cms-actions">
-                    <button type="button" className="cms-secondary" onClick={() => setServiceEditor(svc)}>
-                      Edit
-                    </button>
-                    <button type="button" className="cms-danger" onClick={() => deleteService(svc.id)}>
-                      Delete
-                    </button>
-                  </div>
+            <section aria-label="Service directory">
+              <div className="cms-service-toolbar">
+                <label className="cms-service-search">
+                  <span className="sr-only">Search services</span>
+                  <Search size={17} aria-hidden="true" />
+                  <input type="search" placeholder="Search services" value={search} onChange={event => setSearch(event.target.value)} />
+                </label>
+                <p role="status">{filteredServices.length} {filteredServices.length === 1 ? "service" : "services"}</p>
+              </div>
+              {filteredServices.length ? (
+                <ul className="cms-service-grid">
+                  {filteredServices.map(svc => (
+                    <li key={svc.id} className="cms-service-card">
+                      <span className="cms-service-number">{svc.number}</span>
+                      <h2>{svc.title}</h2>
+                      <p>{svc.description}</p>
+                      <span className="cms-service-path">{svc.link}</span>
+                      <div className="cms-actions cms-service-actions">
+                        <button type="button" className="cms-secondary" aria-label={`Edit ${svc.title}`} onClick={() => setServiceEditor(svc)}>
+                          <Pencil size={15} aria-hidden="true" /> Edit
+                        </button>
+                        <button type="button" className="cms-danger" aria-label={`Delete ${svc.title}`} disabled={busy} onClick={() => deleteService(svc.id)}>
+                          <Trash2 size={15} aria-hidden="true" /> Delete
+                        </button>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="cms-empty">
+                  <p>{serviceQuery ? "No services match your search." : "No services yet. Use New service to add one."}</p>
+                  {serviceQuery && <button type="button" className="cms-secondary" onClick={() => setSearch("")}>Clear search</button>}
                 </div>
-              ))}
-              {!services.length && <p>No services yet. Click &ldquo;New service&rdquo; to add one.</p>}
-            </div>
+              )}
+            </section>
           )
         )}
 
@@ -1732,6 +1875,16 @@ export default function Admin() {
                 </label>
 
                 <label>
+                  Upload video
+                  <input type="file" accept=".mp4,video/mp4" disabled={busy} onChange={event => {
+                    const file = event.currentTarget.files?.[0];
+                    event.currentTarget.value = "";
+                    if (file) void uploadTestimonialVideo(file);
+                  }} />
+                  <small>MP4, up to 100 MB. The video link fills in after upload.</small>
+                </label>
+
+                <label>
                   Video URL or Path
                   <input
                     required
@@ -1748,6 +1901,7 @@ export default function Admin() {
                       key={testimonialEditor.videoUrl}
                       src={testimonialEditor.videoUrl}
                       controls
+                      preload="metadata"
                       playsInline
                       style={{ width: "100%", maxHeight: 320, display: "block" }}
                     />
@@ -2536,14 +2690,7 @@ export default function Admin() {
                       onChange={(e) => setEditor({ ...editor, slug: e.target.value })}
                     />
                   </label>
-                  <label>
-                    Category
-                    <input
-                      maxLength={80}
-                      value={editor.category}
-                      onChange={(e) => setEditor({ ...editor, category: e.target.value })}
-                    />
-                  </label>
+                  <ArticleCategory key={editor.id || "new"} value={editor.category} existing={posts.map(post => post.category)} onChange={category => setEditor({ ...editor, category })} />
                   <label>
                     Visibility
                     <select

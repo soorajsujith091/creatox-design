@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { isAdmin, sameOrigin } from "@/lib/cms/server";
 import fs from "fs";
 import path from "path";
 import { allPaths, articles, companyPages, innerServices, projects } from "@/lib/inner-content";
@@ -7,11 +7,6 @@ import { allPaths, articles, companyPages, innerServices, projects } from "@/lib
 export const dynamic = "force-dynamic";
 
 const paths = () => Array.from(new Set(["/", ...allPaths().map((p) => `/${p}/`)]));
-
-function isAuth() {
-  const token = cookies().get("creatox-cms")?.value;
-  return Boolean(token);
-}
 
 function getPageContentStore(): Record<string, { draft?: Record<string, unknown>; published?: Record<string, unknown>; version?: number }> {
   const p = path.join(process.cwd(), "src/data/website/page-content.json");
@@ -29,7 +24,7 @@ function savePageContentStore(store: Record<string, unknown>) {
 }
 
 export async function GET(request: Request) {
-  if (!isAuth()) {
+  if (!(await isAdmin())) {
     return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   }
 
@@ -76,7 +71,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!isAuth()) {
+  if (!sameOrigin(request) || !(await isAdmin())) {
     return NextResponse.json({ error: "Please sign in." }, { status: 401 });
   }
 

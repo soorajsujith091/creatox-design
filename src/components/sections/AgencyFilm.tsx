@@ -10,8 +10,8 @@ export function AgencyFilm() {
   const reduceMotion = useReducedMotion();
   const reveal = { hidden: { opacity: 0, y: reduceMotion ? 0 : 32 }, visible: { opacity: 1, y: 0 } };
   return <ScrollExpandMedia
-    mediaSrc="/videos/creatox%20profile%20website%20(2).mp4"
-    posterSrc="/images/agency-runners.png"
+    mediaSrc="/videos/creatox-agency-film-web.mp4"
+    posterSrc="/images/agency-film-poster.webp"
     title="Creative thinking. Real impact."
     eyebrow="INSIDE CREATOX"
   >

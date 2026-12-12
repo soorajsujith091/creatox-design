@@ -760,3 +760,35 @@ body:has(.cms-login) {
     .cms-login-card { padding: 22px }
     .cms-media-grid { gap: 10px }
 }
+
+.cms-service-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px }
+.cms-main .cms-service-search { position: relative; display: block; width: min(100%, 340px); margin: 0; color: var(--cms-muted) }
+.cms-service-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); pointer-events: none }
+.cms-main .cms-service-search input { padding-left: 40px; min-height: 44px }
+.cms-service-toolbar p { flex-shrink: 0; margin: 0; font-weight: 600 }
+.cms-service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0 }
+.cms-service-card { display: flex; flex-direction: column; min-width: 0; padding: clamp(16px, 2vw, 24px); gap: 8px; background: var(--cms-panel); border: 1px solid var(--cms-edge); border-radius: 15px; box-shadow: 0 8px 20px -20px #55121960 }
+.cms-service-card:focus-within { border-color: #cd9295 }
+.cms-service-number { align-self: flex-start; border-radius: 6px; background: #f8e9ea; padding: 4px 8px; color: var(--cms-accent); font: 650 12px/1.3 var(--font-mono), monospace }
+.cms-service-card h2 { margin: 2px 0 0; color: var(--cms-ink); font-size: 18px; font-weight: 700; line-height: 1.25 }
+.cms-main .cms-service-card p { margin: 0; color: var(--cms-muted); font-size: 14px; line-height: 1.55 }
+.cms-service-path { display: block; margin: 2px 0 8px; color: #6d5c61; font-size: 12px; overflow-wrap: anywhere }
+.cms-service-card .cms-service-actions { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--cms-edge) }
+.cms-main .cms-service-actions .cms-danger { background: #fff; border-color: #e9c7ca; box-shadow: none; color: var(--cms-accent) }
+.cms-main .cms-service-actions .cms-danger:hover:not(:disabled) { background: #fff0f1 }
+.cms-service-editor { max-width: 740px }
+.cms-service-fields { margin-top: 24px }
+.cms-service-field-pair { display: grid; grid-template-columns: minmax(76px, .3fr) minmax(0, 1fr); gap: 16px }
+.cms-service-editor .cms-service-actions { padding-top: 14px; border-top: 1px solid var(--cms-edge) }
+.cms-main .cms-empty button { margin-top: 10px }
+@media (max-width: 480px) {
+    .cms-service-toolbar { align-items: stretch; flex-direction: column; gap: 6px }
+    .cms-main .cms-service-search { width: 100% }
+    .cms-service-field-pair { grid-template-columns: minmax(0, 1fr); gap: 0 }
+}
+
+.cms-admin-directory-heading { font-size: 19px; font-weight: 650; margin-bottom: 12px }
+.cms-admin-directory { list-style: none; margin: 0; padding: 0 }
+.cms-admin-directory li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 16px; padding: 12px 0; border-top: 1px solid var(--cms-edge); font-size: 14px }
+.cms-admin-directory li span { color: var(--cms-muted); overflow-wrap: anywhere }
+.cms-admin-create { margin-top: 18px }

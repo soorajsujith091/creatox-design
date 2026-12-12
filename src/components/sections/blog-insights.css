@@ -451,17 +451,32 @@
 
 @media (max-width: 680px) {
   .blog-insights-articles {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(8px, 2.5vw, 16px);
+    align-items: start;
   }
 
   .blog-insights-card {
-    padding: 12px 12px 18px;
+    padding: 6px;
+    border-radius: 14px;
   }
 
   .blog-card-title {
-    font-size: 20px;
+    font-size: clamp(13px, 3.45vw, 16px);
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
   }
+
+  .blog-card-badge-top { inset: 5px 5px auto; flex-wrap: wrap; gap: 3px; }
+  .blog-card-category-pill, .blog-card-readtime-pill { font-size: 7px; letter-spacing: .03em; padding: 3px 5px; }
+  .blog-card-content { padding: 7px 2px 0; }
+  .blog-card-meta { flex-wrap: wrap; gap: 4px; font-size: 9px; margin-bottom: 5px; }
+  .blog-card-excerpt { font-size: 11px; line-height: 1.5; margin-bottom: 5px; }
+  .blog-card-footer { padding-top: 2px; }
+  .blog-insights-read { min-height: 44px; gap: 4px; font-size: 11px; letter-spacing: 0; }
+  .blog-read-arrow-circle { width: 25px; height: 25px; flex: none; }
 
   .blog-insights-layout {
     gap: 32px;

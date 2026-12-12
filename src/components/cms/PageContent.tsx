@@ -6,11 +6,12 @@ import Link, { type LinkProps } from "next/link";
 
 export type PageField = { id: string; section: string; label: string; kind: "text" | "image" | "link"; original: string };
 export type PageValues = Record<string, { kind: PageField["kind"]; value: string }>;
-const Context = createContext<{ values: PageValues; register: (field: PageField) => () => void }>({ values: {}, register: () => () => {} });
+const emptyPageValues: PageValues = {};
+const Context = createContext<{ values: PageValues; register: (field: PageField) => (() => void) | undefined }>({ values: emptyPageValues, register: () => undefined });
 function fingerprint(value: string) { let hash = 2166136261; for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619); return (hash >>> 0).toString(36); }
 export function PageContentProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const [values, setValues] = useState<PageValues>({});
+  const [values, setValues] = useState<PageValues>(emptyPageValues);
   const registry = useRef(new Map<string, PageField>());
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const pathRef = useRef(pathname); pathRef.current = pathname;
@@ -20,14 +21,28 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
       if (window.parent !== window && new URLSearchParams(window.location.search).get("cms-preview") === "1") window.parent.postMessage({ type: "creatox:fields", path: pathRef.current, fields: Array.from(registry.current.values()) }, window.location.origin);
     }, 150);
   }, []);
-  const register = useCallback((field: PageField) => { registry.current.set(field.id, field); emit(); return () => { registry.current.delete(field.id); emit(); }; }, [emit]);
+  const register = useCallback((field: PageField) => {
+    // The registry is only consumed by the embedded CMS editor.
+    if (window.parent === window || new URLSearchParams(window.location.search).get("cms-preview") !== "1") return;
+    registry.current.set(field.id, field);
+    emit();
+    return () => { registry.current.delete(field.id); emit(); };
+  }, [emit]);
   useEffect(() => {
-    if (pathname.startsWith("/admin")) { setValues({}); return; }
+    if (pathname.startsWith("/admin")) { setValues(emptyPageValues); return; }
     let active = true;
     const path = pathname === "/" ? "/" : `/${pathname.split("/").filter(Boolean).join("/")}/`;
     const preview = new URLSearchParams(window.location.search).get("cms-preview") === "1";
-    const load = () => fetch(`/api/page-content/?path=${encodeURIComponent(path)}${preview ? "&preview=1" : ""}`).then(response => response.ok ? response.json() : { content: {} }).then(data => { if (active) { setValues(data.content || {}); emit(); } }).catch(() => { if (active) setValues({}); });
-    setValues({}); void load();
+    const load = () => fetch(`/api/page-content/?path=${encodeURIComponent(path)}${preview ? "&preview=1" : ""}`)
+      .then(response => response.ok ? response.json() : null)
+      .then(data => {
+        if (!active) return;
+        setValues(data?.content && Object.keys(data.content).length ? data.content : emptyPageValues);
+        if (preview) emit();
+      })
+      .catch(() => { if (active) setValues(emptyPageValues); });
+    setValues(emptyPageValues);
+    void load();
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== window.parent || !preview) return;
       if (event.data?.type === "creatox:refresh") void load();

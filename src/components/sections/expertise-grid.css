@@ -530,12 +530,16 @@
     display: none;
   }
   .expertise-visual-card {
-    flex: 0 0 clamp(250px, 80vw, 290px);
-    width: clamp(250px, 80vw, 290px);
-    min-height: 390px;
+    flex: 0 0 clamp(202px, 66vw, 246px);
+    width: clamp(202px, 66vw, 246px);
+    min-height: clamp(295px, 82vw, 340px);
+    padding: 8px;
+  }
+  .expertise-card-caption {
+    padding: 12px;
   }
   .expertise-card-caption h3 {
-    font-size: 17px;
+    font-size: 16px;
   }
   .expertise-showcase-footer {
     flex-direction: column;

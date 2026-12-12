@@ -6,7 +6,7 @@ import { PageAnchor } from "@/components/cms/PageContent";
 import { PageImage, PageText } from "@/components/cms/PageContent";
 
 import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
 export interface TimelineItem {
@@ -25,13 +25,17 @@ export interface TimelineItem {
 
 function EventImage({ item }: { item: TimelineItem }) {
   const [failed, setFailed] = useState(false);
+  const videoFrame = useRef<HTMLDivElement>(null);
+  const visible = useInView(videoFrame);
+  const reduced = useReducedMotion();
   if (item.video) {
     return (
       <div
+        ref={videoFrame}
         className="event-timeline-image"
         style={{ width: "fit-content", maxHeight: "420px", margin: "0 auto", background: "transparent", border: "none" }}
       >
-        <video src={item.video} autoPlay muted loop playsInline controls className="h-full max-h-[420px] w-auto object-contain block" />
+        <video src={visible ? item.video : undefined} autoPlay={visible && !reduced} muted loop playsInline controls preload="none" width={360} height={640} className="h-full max-h-[420px] w-auto object-contain block" />
       </div>
     );
   }

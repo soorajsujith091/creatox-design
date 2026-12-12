@@ -1,32 +1,80 @@
 "use client";
 
-/* cms-native-links */
-import { PageAnchor } from "@/components/cms/PageContent";
-/* cms-page-fields */
-import { PageText, PageLink } from "@/components/cms/PageContent";
+import { useId, useState } from "react";
+import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight, Layers3, Phone } from "lucide-react";
+import { PageAnchor, PageText, PageLink } from "@/components/cms/PageContent";
+import { companyInfo } from "@/data/stats";
+import "./mobile-sticky-bar.css";
 
-import { Phone } from "lucide-react";
+const positions = [40, 120, 200, 280] as const;
+type ActionIndex = 0 | 1 | 2 | 3;
+const actionIcons = [null, Layers3, Phone, ArrowUpRight] as const;
+
+function HomeEmblem({ className }: { className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={className} src="/images/creatox-emblem-red.png?v=2" width={22} height={22} alt="" />;
+}
 
 export function MobileStickyBar() {
+  const [active, setActive] = useState<ActionIndex>(0);
+  const reduced = useReducedMotion();
+  const gradient = useId();
+  const position = useSpring(positions[0], { stiffness: 250, damping: 32, mass: 1 });
+  const beadLeft = useTransform(position, x => `${x / 3.2}%`);
+  const surface = useTransform(position, x =>
+    `M0 33 Q0 21 10 21 H${x - 30} C${x - 18} 21 ${x - 23} 45 ${x} 45 S${x + 18} 21 ${x + 30} 21 H310 Q320 21 320 33 V58 Q320 74 304 74 H16 Q0 74 0 58 Z`
+  );
+  const ActiveIcon = actionIcons[active];
+  const phoneHref = `tel:${companyInfo.phone1.replace(/[^+\d]/g, "")}`;
+
+  function highlight(index: ActionIndex) {
+    setActive(index);
+    if (reduced) position.jump(positions[index]);
+    else position.set(positions[index]);
+  }
+
+  const interaction = (index: ActionIndex) => ({
+    "data-highlighted": active === index,
+    onPointerEnter: () => highlight(index),
+    onFocus: () => highlight(index),
+    onPointerDown: () => highlight(index),
+  });
+
   return (
-    <div
-      className="fixed inset-x-3 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-[#0e0b0d]/85 p-1.5 backdrop-blur-xl shadow-[0_14px_38px_rgba(0,0,0,0.65)] md:hidden"
-      style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 12px)" }}
-      role="complementary"
-      aria-label="Quick actions"
-    >
-      <PageAnchor field="anchor_a9d340218_1" section="MobileStickyBar"
-        href="tel:+918086082888"
-        className="flex-1 flex items-center justify-center gap-2 rounded-full py-3 text-white/90 font-mono text-[12px] hover:bg-white/10 transition-colors"
-        aria-label="Call now"
+    <div className="cx-mobile-actions" role="navigation" aria-label="Quick navigation and contact">
+      <svg className="cx-mobile-actions-surface" viewBox="0 0 320 75" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id={gradient} x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stopColor="#0a0a0a" stopOpacity=".76" />
+          <stop offset="1" stopColor="#0a0a0a" stopOpacity=".9" />
+        </linearGradient></defs>
+        <motion.path d={surface} fill={`url(#${gradient})`} stroke="#ffffff40" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <motion.span className="cx-mobile-actions-bead" data-home={active === 0} style={{ left: beadLeft }} aria-hidden="true">
+        {ActiveIcon ? <ActiveIcon size={17} /> : <HomeEmblem />}
+      </motion.span>
+      <PageLink field="mobile_footer_home" section="Mobile Sticky Bar" href="/" className="cx-mobile-action" {...interaction(0)}>
+        <HomeEmblem className="cx-mobile-action-icon" />
+        Home
+      </PageLink>
+      <PageLink field="mobile_footer_services" section="Mobile Sticky Bar" href="/services/" prefetch={false} className="cx-mobile-action" {...interaction(1)}>
+        <Layers3 className="cx-mobile-action-icon" size={17} aria-hidden="true" />
+        Services
+      </PageLink>
+      <PageAnchor
+        field="anchor_a9d340218_1" section="MobileStickyBar" href={phoneHref}
+        className="cx-mobile-action" {...interaction(2)}
       >
-        <Phone size={15} />
-        <PageText field="cf9c5e9e7_1" section="Mobile Sticky Bar" label="Text">{"Call Now"}</PageText></PageAnchor>
-      <PageLink field="cf9c5e9e7_2" section="Mobile Sticky Bar"
-        href="/#contact"
-        className="flex-1 flex items-center justify-center rounded-full py-3 bg-[#DC2626] text-white font-mono text-[12px] font-medium shadow-[0_6px_18px_rgba(220,38,38,0.45)] hover:bg-[#b91c1c] transition-colors"
+        <Phone className="cx-mobile-action-icon" size={17} aria-hidden="true" />
+        <PageText field="cf9c5e9e7_1" section="Mobile Sticky Bar" label="Text">{"Call Now"}</PageText>
+      </PageAnchor>
+      <PageLink
+        field="cf9c5e9e7_2" section="Mobile Sticky Bar" href="/contact-us/" prefetch={false}
+        className="cx-mobile-action" {...interaction(3)}
       >
-        <PageText field="cf9c5e9e7_3" section="Mobile Sticky Bar" label="Text">{"Start a Project →"}</PageText></PageLink>
+        <ArrowUpRight className="cx-mobile-action-icon" size={17} aria-hidden="true" />
+        <PageText field="cf9c5e9e7_3" section="Mobile Sticky Bar" label="Text">{"Start a Project"}</PageText>
+      </PageLink>
     </div>
   );
 }

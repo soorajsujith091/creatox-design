@@ -105,7 +105,7 @@ export function StickyCardStack({
       ref={containerRef}
       className={`stack-section ${className}`}
       style={{
-        backgroundColor: "#121212",
+        backgroundColor: "var(--stack-section-background, #121212)",
         padding: "80px 0 140px",
         position: "relative",
         overflow: "visible",

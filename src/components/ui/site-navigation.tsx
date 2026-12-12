@@ -12,7 +12,6 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, ChevronDown, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { innerServices } from "@/data/inner-services";
-import { useScroll } from "./use-scroll";
 import { MenuToggleIcon } from "./menu-toggle-icon";
 import FloatingMenu from "./liquid-morph-floating-menu";
 import "./site-navigation.css";
@@ -76,24 +75,28 @@ const serviceGroups = [
   },
 ];
 
-function ServiceMegaArt({ id }: { id: string }) {
+function ServiceMegaArt({ id, isOpen }: { id: string; isOpen: boolean }) {
   if (id === "about-agency") {
-    return (
-      <img
-        src="/images/Gemini_Generated_Image_bikquabikquabikq.png"
-        alt="About Creatox"
-        className="h-full w-full rounded-xl object-cover"
+    return isOpen ? (
+      <video
+        src="/videos/creatox-intro.mp4"
+        className="h-full w-full rounded-xl object-contain"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
       />
-    );
+    ) : null;
   }
   if (id === "campaigns-spotlight") {
-    return (
+    return isOpen ? (
       <img
         src="/images/Screenshot 2026-12-04 163826.png"
         alt="Campaigns"
         className="h-full w-full rounded-xl object-cover"
       />
-    );
+    ) : null;
   }
   if (id === "about-culture") {
     return (
@@ -197,9 +200,27 @@ export function SiteNavigation() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hoverOpenedAt = useRef<Record<string, number>>({});
-  const scrolled = useScroll(10);
   const [mobile, setMobile] = useState(false);
-  const sticky = mobile && scrolled;
+  const [mobileScroll, setMobileScroll] = useState<"top" | "up" | "down">("top");
+  const sticky = mobile && mobileScroll !== "top";
+
+  useEffect(() => {
+    if (!mobile) return;
+    let previous = Math.max(0, window.scrollY);
+    setMobileScroll(previous > 10 ? "up" : "top");
+    const update = () => {
+      const current = Math.max(0, window.scrollY);
+      if (current <= 10) {
+        previous = current;
+        setMobileScroll("top");
+      } else if (previous <= 10 || Math.abs(current - previous) >= 6) {
+        setMobileScroll(current > previous ? "down" : "up");
+        previous = current;
+      }
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [mobile, pathname]);
 
   const clearCloseTimer = useCallback(() => {
     if (closeTimer.current) {
@@ -356,7 +377,7 @@ export function SiteNavigation() {
                 {cols.map((col, colIndex) => (
                   <div key={col.id} className={`cx-mega-col cx-mega-col-${col.id}`} style={{ transitionDelay: isOpen ? `${200 + colIndex * 45}ms` : "0ms" }}>
                     <div className={`cx-mega-visual cx-mega-visual-${col.id}`}>
-                      <ServiceMegaArt id={col.id} />
+                      <ServiceMegaArt id={col.id} isOpen={isOpen} />
                     </div>
                     {col.eyebrow && <span className="cx-mega-eyebrow">{col.eyebrow}</span>}
                     {col.title && (
@@ -423,15 +444,15 @@ export function SiteNavigation() {
       </div>
     );
   };
-  const header = <header ref={root} className={`cx-site-header cx-header-2${sticky ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+  const header = <header ref={root} className={`cx-site-header cx-header-2${sticky ? " is-scrolled" : ""}${open ? " is-open" : ""}${sticky && mobileScroll === "down" && !open ? " is-scroll-hidden" : ""}`}>
     <PageLink field="234318f05_4" section="site navigation" href="/" className="cx-brand" aria-label="Creatox Designs home"><BrandLogo className="cx-brand-image" priority /></PageLink>
     <nav className="cx-desktop" aria-label="Main navigation">
       <PageLink field="234318f05_5" section="site navigation" href="/" aria-current={active("/") ? "page" : undefined}><PageText field="234318f05_6" section="site navigation" label="Text">{"Home"}</PageText></PageLink>
       {group("About", about)}
       {group("Services", services)}
       {group("Campaigns", campaigns)}
-      {links.map(link => <PageLink field="234318f05_7" section="site navigation" key={link.href} href={link.href} aria-current={active(link.href) ? "page" : undefined}><PageText field="234318f05_8" section="site navigation" label="Text">{link.label}</PageText></PageLink>)}
-      <PageLink field="234318f05_19" section="site navigation" href="/blog/" aria-current={active("/blog/") ? "page" : undefined}><PageText field="234318f05_20" section="site navigation" label="Text">{"Blog"}</PageText></PageLink>
+      {links.map(link => <PageLink field="234318f05_7" section="site navigation" key={link.href} href={link.href} prefetch={false} aria-current={active(link.href) ? "page" : undefined}><PageText field="234318f05_8" section="site navigation" label="Text">{link.label}</PageText></PageLink>)}
+      <PageLink field="234318f05_19" section="site navigation" href="/blog/" prefetch={false} aria-current={active("/blog/") ? "page" : undefined}><PageText field="234318f05_20" section="site navigation" label="Text">{"Blog"}</PageText></PageLink>
     </nav>
     <div className="cx-header-actions">
       <div className="cx-nav-phone-wrap">
@@ -451,7 +472,7 @@ export function SiteNavigation() {
           </span>
         </PageAnchor>
       </div>
-      <PageLink field="234318f05_9" section="site navigation" href="/contact-us/" className="cx-nav-contact"><PageText field="234318f05_10" section="site navigation" label="Text">{"Let’s talk"}</PageText><ArrowUpRight size={16} aria-hidden="true" /></PageLink>
+      <PageLink field="234318f05_9" section="site navigation" href="/contact-us/" prefetch={false} className="cx-nav-contact"><PageText field="234318f05_10" section="site navigation" label="Text">{"Let’s talk"}</PageText><ArrowUpRight size={16} aria-hidden="true" /></PageLink>
     </div>
     <button ref={trigger} className="cx-nav-toggle" type="button" aria-label="Open navigation" aria-expanded={open} aria-haspopup="dialog" aria-controls="cx-mobile-navigation" onClick={() => setOpen(true)}><MenuToggleIcon open={open} /></button>
     <dialog ref={dialog} id="cx-mobile-navigation" className="cx-mobile-dialog" aria-label="Site navigation" onCancel={() => setOpen(false)} onClose={() => { setOpen(false); trigger.current?.focus(); }} data-lenis-prevent>
