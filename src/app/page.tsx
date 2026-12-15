@@ -15,7 +15,7 @@ import { CinematicHero } from "@/components/ui/cinematic-landing-hero";
 import "./home-layout.css";
 import { AgencyFilm } from "@/components/sections/AgencyFilm";
 import { BrandsWorkedWith } from "@/components/sections/AgencyIntro";
-import { JsonLd, siteUrl } from "@/lib/inner-content";
+import { JsonLd, projects, siteUrl } from "@/lib/inner-content";
 import { companyInfo, socialLinks } from "@/data/stats";
 
 export const metadata: Metadata = {
@@ -25,6 +25,17 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const featuredProjects = [
+    "sunitha-furniture-social-media-marketing",
+    "bodhis-salon-social-media-marketing",
+    "fathima-hospital",
+    "amana-toyota-digital-marketing-case-study",
+  ].flatMap(slug => {
+    const project = projects.find(item => item.slug === slug);
+    if (!project) return [];
+    const { title, tags, image, description } = project;
+    return [{ id: slug, title, tags, image, description, link: `/works/${slug}/` }];
+  });
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -68,7 +79,7 @@ export default function Home() {
         <ServicesAccordion />
         <BrandsWorkedWith />
       </div>
-      <SelectedCreatoxWork />
+      <SelectedCreatoxWork projects={featuredProjects} />
       <ProjectImageMarquee />
       <div id="about"><OurStory /></div>
       <CinematicHero aria-label="PODE CUBE, our content production studio" />

@@ -20,7 +20,6 @@
   padding: 94px var(--life-gutter) 40px;
 }
 
-.life-breadcrumb,
 .life-eyebrow {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
@@ -29,19 +28,10 @@
   text-transform: uppercase;
 }
 
-.life-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  color: #d5c8c4;
-}
-
-.life-breadcrumb [aria-current="page"] { color: #ff8791; }
-
 .life-iris-headline,
 .life-album h2,
 .life-next h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), sans-serif;
   font-weight: 400;
   letter-spacing: -.06em;
   text-wrap: balance;
@@ -241,7 +231,7 @@ body:has(.life-iris[data-iris-active]) { overflow-x: clip; }
 }
 
 .life-instagram-heading h2 {
-  font: 400 clamp(36px, 6vw, 80px)/1 Georgia, "Times New Roman", serif;
+  font: 400 clamp(36px, 6vw, 80px)/1 var(--font-heading), sans-serif;
   letter-spacing: -.055em;
   overflow-wrap: anywhere;
 }

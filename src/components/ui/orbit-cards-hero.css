@@ -134,7 +134,7 @@
 }
 
 .cx-orbit-badge svg:first-child { position: absolute; inset: 0; animation: cx-orbit-badge 22s linear infinite; }
-.cx-orbit-badge text { fill: currentColor; font: 600 10px system-ui, sans-serif; }
+.cx-orbit-badge text { fill: currentColor; font: 600 10px var(--font-body), sans-serif; }
 .cx-orbit-badge > svg:last-child { width: 20px; }
 
 .cx-orbit-toggle {

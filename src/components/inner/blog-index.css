@@ -1,17 +1,8 @@
-@font-face {
-  font-family: "Creatox Blog Playfair";
-  src: url("/images/blog-magazine/playfair-display.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
 .cx-blog-mag {
   --mag-ink: #111827;
   --mag-muted: #4b5563;
   --mag-line: #e5e7eb;
   --mag-rose: #9f1239;
-  --mag-serif: "Creatox Blog Playfair", Georgia, "Times New Roman", serif;
   background: #fff;
   color: var(--mag-ink);
   font-family: var(--font-body), system-ui, sans-serif;
@@ -61,9 +52,8 @@
 }
 .cx-mag-hero-art img { object-fit: cover; }
 .cx-mag-hero-copy { position: relative; z-index: 1; padding-block: 54px; }
-.cx-mag-hero-copy nav { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 12px; color: var(--mag-muted); }
-.cx-mag-hero-copy nav span { color: var(--mag-ink); font-weight: 650; }
-.cx-mag-hero-copy h1 { margin: 0 0 20px; font: 400 clamp(44px, 6vw, 72px)/1.05 var(--mag-serif); letter-spacing: -.02em; color: #090b10; }
+.cx-mag-hero-copy nav { margin-bottom: var(--page-breadcrumb-gap); }
+.cx-mag-hero-copy h1 { margin: 0 0 20px; font: 400 clamp(44px, 6vw, 72px)/1.05 var(--font-heading), sans-serif; letter-spacing: -.02em; color: #090b10; }
 .cx-mag-hero-copy h1 span { color: #e83b61; }
 .cx-mag-hero-copy p { max-width: 45ch; margin: 0 0 28px; color: #374151; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.6; }
 .cx-mag-hero-copy > a { display: inline-flex; gap: 8px; align-items: center; min-height: 46px; padding-inline: 24px; border-radius: 999px; background: var(--mag-rose); color: #fff; font-size: 14px; font-weight: 650; }
@@ -89,8 +79,11 @@
 .cx-mag-count { color: var(--mag-muted); font-size: 12px; white-space: nowrap; }
 
 .cx-mag-content { padding-block: clamp(52px, 8vw, 128px) 64px; scroll-margin-top: 135px; }
-.cx-mag-masthead, .cx-mag-content, .cx-mag-content :is(h2, h3, p) {
+.cx-mag-masthead, .cx-mag-content {
   font-family: var(--font-body), Arial, sans-serif;
+}
+.cx-mag-content :is(h2, h3) {
+  font-family: var(--font-heading), sans-serif;
 }
 .cx-mag-feature-grid { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2,minmax(0,1fr)); gap: 32px; padding-bottom: 48px; border-bottom: 1px solid var(--mag-line); }
 .cx-mag-feature { text-align: left; }
@@ -152,7 +145,7 @@
 }
 @media (max-width: 480px) {
   .cx-mag-masthead-top { flex-wrap: wrap; }
-  .cx-mag-search { width: 100%; }
+  .cx-mag-search { width: 100%; flex: 1 1 100%; min-width: 0; }
   .cx-mag-search input { font-size: 16px; }
   .cx-mag-content { scroll-margin-top: 176px; }
   .cx-mag-stack-column, .cx-mag-brief-column, .cx-mag-story-grid, .cx-mag-sidebar { grid-template-columns: minmax(0,1fr); }
@@ -163,3 +156,9 @@
 }
 
 .cx-mag-sidebar-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; font-size: 11px; color: var(--mag-muted); }
+
+.cx-mag-hero-copy p,
+.cx-mag-story p,
+.cx-mag-feature p {
+  font-size: 15px;
+}

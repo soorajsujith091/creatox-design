@@ -64,7 +64,7 @@ export function WorksDetailGallery({ project }: { project: WorksGalleryProject }
       <div className="cx-work-detail-container">
         <section aria-label="Project overview">
           <InnerHeroNavigation />
-          <nav className="cx-work-breadcrumb" aria-label="Breadcrumb">
+          <nav className="cx-work-breadcrumb site-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <ArrowRight size={12} aria-hidden="true" />
             <Link href="/projects/">Works</Link>

@@ -64,7 +64,7 @@ export function PageHero({ eyebrow, title, description, image, backdrop, action,
         <PageImage field="35bbb6e58_15" section="shell" src={background} alt="" fill priority sizes="100vw" unoptimized={background.endsWith(".svg") || background.startsWith("https://")} />
       ))}
     </div>
-    <nav className="ip-breadcrumb" aria-label="Breadcrumb"><PageLink field="35bbb6e58_16" section="shell" href="/"><PageText field="35bbb6e58_17" section="shell" label="Text">{"Home"}</PageText></PageLink><ArrowRight size={12} aria-hidden="true" /><span aria-current="page"><PageText field="35bbb6e58_18" section="shell" label="Text">{eyebrow}</PageText></span></nav>
+    <nav className="ip-breadcrumb site-breadcrumb" aria-label="Breadcrumb"><PageLink field="35bbb6e58_16" section="shell" href="/"><PageText field="35bbb6e58_17" section="shell" label="Text">{"Home"}</PageText></PageLink><ArrowRight size={12} aria-hidden="true" /><span aria-current="page"><PageText field="35bbb6e58_18" section="shell" label="Text">{eyebrow}</PageText></span></nav>
     <Reveal><span className="ip-eyebrow"><PageText field="35bbb6e58_19" section="shell" label="Text">{"[ "}</PageText><PageText field="35bbb6e58_20" section="shell" label="Text">{eyebrow}</PageText> <PageText field="35bbb6e58_21" section="shell" label="Text">{"]"}</PageText></span><h1><PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText></h1><p className="ip-lead"><PageText field="35bbb6e58_23" section="shell" label="Text">{description}</PageText></p>{action}</Reveal>
   </section>;
 }

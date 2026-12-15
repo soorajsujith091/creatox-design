@@ -7,7 +7,7 @@
   gap: clamp(16px, 2.4vw, 40px);
   width: 100%;
   color: #fff;
-  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif
+  font-family: var(--font-body), sans-serif
 }
 
 .cx-header-slot {
@@ -215,7 +215,7 @@
   border: 0;
   background: transparent;
   color: rgba(255, 255, 255, 0.68);
-  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 13.5px;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -516,7 +516,7 @@
 }
 
 .cx-mega-heading {
-  font-family: var(--font-heading), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 19px;
   font-weight: 600;
   line-height: 1.15;
@@ -643,11 +643,9 @@
     0 8px 24px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
-    padding 0.32s cubic-bezier(0.16, 1, 0.3, 1),
     background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -656,26 +654,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cx-nav-phone-inline-text {
-  display: inline-block;
-  max-width: 0;
-  margin-left: 0;
-  opacity: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-  transform: translate3d(-6px, 0, 0);
-  transition:
-    max-width 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-    margin-left 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.24s ease,
-    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.25s ease;
 }
 
 .cx-nav-phone-btn>*,
@@ -686,11 +665,9 @@
 
 .cx-nav-phone-btn:hover,
 .cx-nav-phone-btn:focus-visible {
-  padding-inline: 14px;
   background: linear-gradient(135deg, rgba(220, 2, 8, 0.3) 0%, rgba(28, 12, 14, 0.94) 100%);
   border-color: rgba(220, 2, 8, 0.85);
   color: #ffffff;
-  transform: translateY(-1px);
   box-shadow:
     0 10px 28px rgba(220, 2, 8, 0.36),
     inset 0 0 0 1px rgba(255, 75, 80, 0.24);
@@ -699,15 +676,6 @@
 .cx-nav-phone-btn:hover .cx-nav-phone-icon,
 .cx-nav-phone-btn:focus-visible .cx-nav-phone-icon {
   color: #ff4b50;
-  transform: scale(1.08);
-}
-
-.cx-nav-phone-btn:hover .cx-nav-phone-inline-text,
-.cx-nav-phone-btn:focus-visible .cx-nav-phone-inline-text {
-  max-width: 175px;
-  margin-left: 9px;
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
 }
 
 .cx-nav-phone-popup {
@@ -716,6 +684,10 @@
   left: 50%;
   min-width: max-content;
   padding: 10px 14px 12px;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #fff;
   border-radius: 14px;
   background: rgba(16, 15, 17, 0.96);
   backdrop-filter: blur(28px);
@@ -727,15 +699,12 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
-  transform: translate3d(-50%, 8px, 0) scale(0.96);
-  transform-origin: top center;
+  translate: -50% 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  will-change: opacity, transform;
   transition:
     opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0s linear 0.24s;
   z-index: 110;
 }
@@ -751,15 +720,13 @@
   pointer-events: auto;
 }
 
-.cx-nav-phone-wrap.is-open>.cx-nav-phone-popup,
-.cx-nav-phone-wrap:has(:focus-visible)>.cx-nav-phone-popup {
+.cx-nav-phone-wrap:hover>.cx-nav-phone-popup,
+.cx-nav-phone-wrap:focus-within>.cx-nav-phone-popup {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translate3d(-50%, 0, 0) scale(1);
   transition:
     opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
     visibility 0s linear 0s;
 }
 
@@ -950,8 +917,7 @@
   .cx-nav-group>summary::after,
   .cx-dropdown-link-label,
   .cx-nav-phone-text,
-  .cx-nav-phone-icon,
-  .cx-nav-phone-inline-text {
+  .cx-nav-phone-icon {
     transition: none !important
   }
 
@@ -1005,7 +971,7 @@
   color: #fff;
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif
+  font-family: var(--font-body), sans-serif
 }
 
 .cx-mobile-dialog::backdrop {
@@ -1039,7 +1005,7 @@
   gap: 16px;
   padding: 14px 0;
   border-bottom: 1px solid #333;
-  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-weight: 600;
   letter-spacing: -0.025em;
   font-size: 22px;
@@ -1145,23 +1111,10 @@
     height: 44px;
   }
 
-  .cx-nav-phone-btn:hover .cx-nav-phone-inline-text,
-  .cx-nav-phone-btn:focus-visible .cx-nav-phone-inline-text {
-    max-width: 0;
-    margin-left: 0;
-    opacity: 0;
-  }
-
   .cx-nav-phone-popup {
     left: auto;
     right: -54px;
-    transform: translate3d(0, 8px, 0) scale(0.96);
-    transform-origin: top right;
-  }
-
-  .cx-nav-phone-wrap.is-open>.cx-nav-phone-popup,
-  .cx-nav-phone-wrap:has(:focus-visible)>.cx-nav-phone-popup {
-    transform: translate3d(0, 0, 0) scale(1);
+    translate: none;
   }
 
   .cx-nav-contact {

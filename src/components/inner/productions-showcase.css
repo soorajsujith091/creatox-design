@@ -5,7 +5,7 @@
 .prod-showcase-wrapper {
   width: 100%;
   position: relative;
-  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-family: var(--font-body), sans-serif;
 }
 
 .prod-container {
@@ -44,7 +44,7 @@
 }
 
 .prod-display-heading {
-  font-family: 'Plus Jakarta Sans', var(--font-heading), sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(36px, 4.4vw, 58px);
   font-weight: 700;
   line-height: 1.04;
@@ -57,7 +57,7 @@
 }
 
 .prod-section-heading {
-  font-family: 'Plus Jakarta Sans', var(--font-heading), sans-serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(28px, 3.3vw, 44px);
   font-weight: 700;
   line-height: 1.08;

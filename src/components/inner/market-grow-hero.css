@@ -27,7 +27,7 @@
   max-width: 17ch;
   margin-inline: auto;
   color: #fff5f3;
-  font: 500 clamp(42px, 7vw, 104px)/.96 Georgia, serif;
+  font: 500 clamp(42px, 7vw, 104px)/.96 var(--font-heading), sans-serif;
   letter-spacing: -.065em;
   text-wrap: balance;
 }

@@ -25,13 +25,7 @@
 }
 
 .scattered-case-copy nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 19px;
-  color: #ffb1c2;
-  font: 12px var(--font-mono), monospace;
+  margin-bottom: var(--page-breadcrumb-gap);
 }
 
 .scattered-case-copy h1 {

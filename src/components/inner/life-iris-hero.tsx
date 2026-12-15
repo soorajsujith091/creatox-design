@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CmsImage } from "@/components/CmsImage";
@@ -90,9 +90,9 @@ export function LifeIrisHero({ title, description }: { title: string; descriptio
     <section ref={root} className="life-iris" aria-labelledby="life-title">
       <div ref={frame} className="life-iris-stage">
         <InnerHeroNavigation overlay />
-        <nav aria-label="Breadcrumb" className="life-breadcrumb">
+        <nav aria-label="Breadcrumb" className="life-breadcrumb site-breadcrumb">
           <PageLink field="35bbb6e58_16" section="shell" href="/">Home</PageLink>
-          <span aria-hidden="true">/</span>
+          <ArrowRight size={12} aria-hidden="true" />
           <span aria-current="page">Life at Creatox</span>
         </nav>
         <h1 ref={headline} id="life-title" className="life-iris-headline">{line()}</h1>

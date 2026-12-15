@@ -279,11 +279,11 @@ export function ServicePage({ slug }: { slug: string }) {
 }
 export function AboutPage() {
   return (
-    <>
+    <div className="about-page">
       <ReferenceHome
         heroOnly
         showNavigation
-        heroImage="/images/agency-runners.png"
+        heroImage="/images/creatox-blog-hero-studio.jpg"
         heroClassName="ref-hero-about-page"
         showHeroBottom={false}
       />
@@ -292,7 +292,7 @@ export function AboutPage() {
       <AgencyHistory />
       <AgencyPrinciples />
       <AboutStoryBento />
-    </>
+    </div>
   );
 }
 export function ClientsPage() {
@@ -531,7 +531,7 @@ export function ArticlePage({ slug }: { slug: string }) {
               </div>
             )}
             <div className="blog-article-top-nav">
-              <nav className="blog-breadcrumb-light" aria-label="Breadcrumb">
+              <nav className="site-breadcrumb" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
                 <ArrowRight size={12} aria-hidden="true" />
                 <Link href="/blog/">Blog & Insights</Link>

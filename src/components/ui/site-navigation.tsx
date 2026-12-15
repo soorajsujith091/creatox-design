@@ -467,10 +467,10 @@ export function SiteNavigation() {
           <span className="cx-nav-phone-icon" aria-hidden="true">
             <Phone size={16} />
           </span>
-          <span className="cx-nav-phone-inline-text">
-            <PageText field="234318f05_25" section="site navigation" label="Text">{"+91 80860 82 888"}</PageText>
-          </span>
         </PageAnchor>
+        <span className="cx-nav-phone-popup" aria-hidden="true">
+          <PageText field="234318f05_25" section="site navigation" label="Text">{"+91 80860 82 888"}</PageText>
+        </span>
       </div>
       <PageLink field="234318f05_9" section="site navigation" href="/contact-us/" prefetch={false} className="cx-nav-contact"><PageText field="234318f05_10" section="site navigation" label="Text">{"Let’s talk"}</PageText><ArrowUpRight size={16} aria-hidden="true" /></PageLink>
     </div>

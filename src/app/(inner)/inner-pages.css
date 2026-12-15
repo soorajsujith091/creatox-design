@@ -75,7 +75,7 @@ body:has(.inner-site)>nav {
 
 .ip-section,
 .ip-hero {
-  padding: clamp(56px, 7vw, 112px) clamp(20px, 4vw, 80px)
+  padding: var(--page-section-space) var(--page-gutter)
 }
 
 .ip-hero {
@@ -114,10 +114,6 @@ body:has(.inner-site)>nav {
     radial-gradient(circle at 72% 45%, rgba(220, 2, 8, .16) 0%, transparent 58%)
 }
 
-.ip-hero .ip-breadcrumb {
-  color: #e4e4e7
-}
-
 .ip-hero .ip-eyebrow {
   color: #ff9aaf
 }
@@ -127,23 +123,8 @@ body:has(.inner-site)>nav {
 }
 
 .ip-breadcrumb {
-  display: inline-flex;
   align-self: flex-start;
-  align-items: center;
-  gap: 10px;
-  color: #a1a1aa;
-  font-size: 11px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 48px
-}
-
-.ip-breadcrumb a:hover {
-  color: #fff
+  margin-bottom: var(--page-breadcrumb-gap);
 }
 
 .ip-eyebrow {
@@ -3438,5 +3419,113 @@ body:has(.inner-site)>nav {
 
   .about-bento-modal {
     padding: 26px;
+  }
+}
+
+.about-page :is(
+  .ref-hero-middle,
+  .story-circles-intro,
+  .story-circles-deal [data-card] .story-circle,
+  .about-studio-robot,
+  .agency-history-copy,
+  .agency-principle-copy,
+  .about-bento-card-body
+) p,
+.about-page .about-bento-modal-copy {
+  font-size: 15px;
+}
+
+/* Public inner-page descriptions share the same type size. */
+.inner-site :is(
+  .ip-lead,
+  .ip-intro-copy,
+  .ip-hero .ip-lead,
+  .expo-page-wrapper > .ip-hero .ip-lead,
+  .ip-copy p,
+  .ip-intro-copy p,
+  .ip-feature p,
+  .ip-service-card p,
+  .ip-process p,
+  .ip-faq details p,
+  .ip-timeline p,
+  .opportunities-lead,
+  .opportunities-lead-text,
+  .card-desc,
+  .no-results-desc,
+  .team-hero-copy p,
+  .life-iris-footer > p,
+  .life-next div:last-child > p,
+  .cx-contact-sub,
+  .scattered-case-copy p,
+  .cx-work-detail-lead,
+  .cx-bento-spotlight-desc,
+  .works-parallax-description,
+  .trionn-slide-desc,
+  .active-card-desc,
+  .deck-card-desc,
+  .visual-panel-desc,
+  .offering-row-card:not(.is-red-banner) .offering-desc,
+  .offering-desc,
+  .node-desc,
+  .expertise-cell-desc,
+  .erp-explore-card p,
+  .erp-faq-answer p,
+  .erp-overview-copy p,
+  .erp-process-step p,
+  .growth-capability-top p,
+  .growth-explore-body p,
+  .growth-faq-answer p,
+  .growth-journey-card p,
+  .growth-narrative-card p,
+  .sm-capability-top p,
+  .sm-faq-answer p,
+  .sm-journey-card p,
+  .sm-narrative-card p,
+  .sm-specialty-body p
+) {
+  font-size: 15px;
+}
+
+/* Shared heading rhythm for the public inner pages. */
+.inner-site .ip-hero,
+.inner-site .team-hero,
+.inner-site .scattered-case-stage {
+  padding-inline: var(--page-gutter);
+}
+
+.inner-site :is(.expo-page-wrapper > .ip-hero, .ip-hero.ip-hero-build-transform) h1,
+.inner-site .ip-hero h1,
+.inner-site :is(.cx-mag-hero-copy, .scattered-case-copy, .cx-contact-hello > header) h1,
+.inner-site .team-hero h1 {
+  font-size: var(--page-title-size);
+  line-height: 1.04;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.inner-site .ip-hero .ip-breadcrumb,
+.inner-site .scattered-case-copy nav {
+  margin-block-end: var(--page-breadcrumb-gap);
+}
+
+.inner-site .ip-hero .ip-eyebrow {
+  margin-block-end: var(--page-title-gap);
+}
+
+.inner-site :is(.expo-page-wrapper > .ip-hero, .ip-hero.ip-hero-build-transform) .ip-lead,
+.inner-site .ip-hero .ip-lead,
+.inner-site .scattered-case-copy > p,
+.inner-site .team-hero-copy > p {
+  margin-block-start: var(--page-title-gap);
+}
+
+.inner-site .cx-mag-hero-copy h1 {
+  margin-block-end: var(--page-title-gap);
+}
+
+@media (max-width: 600px) {
+  .inner-site .ip-hero-market-grow .ip-breadcrumb {
+    position: static;
+    align-self: center;
   }
 }

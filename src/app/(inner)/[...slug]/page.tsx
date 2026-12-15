@@ -9,6 +9,7 @@ import { MarketGrowHero } from "@/components/inner/market-grow-hero";
 import { ProductionsShowcase } from "@/components/inner/ProductionsShowcase";
 import { BrandingShowcase } from "@/components/inner/BrandingShowcase";
 import { DesignExperienceHero } from "@/components/inner/design-experience-hero";
+import { ServiceWorks } from "@/components/inner/ServiceWorks";
 import { aliases, allPaths, companyPages, getProjects, innerServices, JsonLd, pageMetadata, siteUrl } from "@/lib/inner-content";
 
 const erpLayoutServiceSlugs = new Set([
@@ -156,5 +157,6 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     {faqSchema && <JsonLd value={faqSchema} />}
     {projectSchema && <JsonLd value={projectSchema} />}
     {content}
+    {matchedService && <ServiceWorks slug={matchedService.slug} projects={getProjects()} />}
   </>;
 }

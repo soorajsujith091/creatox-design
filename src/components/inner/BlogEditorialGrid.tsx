@@ -158,7 +158,7 @@ export function BlogEditorialGrid({ articles }: { articles: BlogGridArticleItem[
             <CmsImage slot="hero_blog" src="/images/blog-magazine/hero-analytics.jpg" alt="" fill priority sizes="55vw" />
           </div>
           <div className="cx-mag-wrap cx-mag-hero-copy">
-            <nav aria-label="Breadcrumb"><Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">Blog</span></nav>
+            <nav className="site-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">Blog</span></nav>
             <h1>Blog &amp; <span>insights.</span></h1>
             <p>Ideas from the Creatox studio on branding, design and digital marketing.</p>
             <a href="#articles-section">Browse articles <ArrowDown size={15} aria-hidden="true" /></a>

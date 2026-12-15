@@ -96,8 +96,10 @@
 .cx-contact-globe canvas:focus-visible { outline: 2px solid #ffa5b5; outline-offset: 3px; border-radius: 50%; }
 .cx-contact-globe figcaption { color: #f8a3b7; text-align: center; font: 12px var(--font-mono), monospace; }
 
-@media (max-width: 740px) {
+@media (max-width: 900px) {
   .cx-contact-hello-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 767px) {
   .cx-contact-globe { width: min(100%, 290px); }
   .cx-contact-hello-form .ip-form :is(input, textarea, select) { font-size: 16px; }
 }

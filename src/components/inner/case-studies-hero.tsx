@@ -68,7 +68,7 @@ export function CaseStudiesHero({ title, description, projects }: {
           viewport={{ once: true }}
           transition={{ duration: reduced ? 0 : .75, ease: [.22, 1, .36, 1] }}
         >
-          <nav aria-label="Breadcrumb"><Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">Case studies</span></nav>
+          <nav className="site-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">Case studies</span></nav>
           <h1 id="case-studies-hero-heading">
             <PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText>
           </h1>

@@ -219,7 +219,7 @@ export function LifeMemoriesGallery() {
   return (
     <div
       className="w-full text-[#171513] antialiased"
-      style={{ fontFamily: "'Plus Jakarta Sans', var(--font-body), sans-serif" }}
+
     >
       {/* 1. STICKY TOP BAR */}
       <div className="sticky top-0 z-40 h-14 bg-[#EAE5DF]/95 backdrop-blur-sm border-b border-[#171513]/15">

@@ -17,6 +17,115 @@
   --color-text-primary: #FFFFFF;
   --color-text-secondary: #CCCCCC;
   --color-text-muted: #888888;
+  --page-gutter: clamp(20px, 4vw, 80px);
+  --page-section-space: clamp(48px, 6vw, 96px);
+  --page-title-size: clamp(36px, 6vw, 76px);
+  --page-detail-title-size: clamp(32px, 4.5vw, 60px);
+  --section-title-size: clamp(24px, 3.2vw, 46px);
+  --section-title-compact-size: clamp(20px, 2.4vw, 34px);
+  --page-title-gap: clamp(16px, 2vw, 24px);
+  --page-breadcrumb-gap: clamp(24px, 3vw, 36px);
+  --mobile-dock-height: 75px;
+  --mobile-dock-offset: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  --mobile-dock-clearance: calc(var(--mobile-dock-height) + var(--mobile-dock-offset) + 12px);
+}
+
+.site-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: rgb(26 22 26 / 85%);
+  color: #e4e4e7;
+  font: 500 11px/1.4 var(--font-body), sans-serif;
+  text-align: start;
+}
+
+.site-breadcrumb svg {
+  flex-shrink: 0;
+}
+
+.site-breadcrumb a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.site-breadcrumb a:hover,
+.site-breadcrumb a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.site-breadcrumb [aria-current="page"] {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-title-size: clamp(32px, 8.5vw, 40px);
+    --page-detail-title-size: clamp(28px, 7.5vw, 36px);
+  }
+
+  .site-breadcrumb {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+}
+
+/* Section titles use a smaller scale than the main page heading. */
+#main-content :is(
+  .ip-section h2,
+  .ip-section-intro h2,
+  .ip-cta h2,
+  .agency-intro-about h2,
+  .expertise-columns-label h2,
+  .expertise-editorial-header h2,
+  .creatox-film-header h2,
+  .creatox-cinematic :is(.hero-text-wrapper, .cta-wrapper) h2,
+  .project-image-marquee h2,
+  .our-story-header h2,
+  .achievement-header h2,
+  .event-timeline-header h2,
+  .client-stories h2,
+  .blog-insights-intro h2,
+  .creatox-footer-banner-copy h2,
+  .creatox-footer-statement h2,
+  .creatox-team-heading h2,
+  .story-circles h2,
+  .about-bento-header h2,
+  .life-album h2,
+  .life-next h2,
+  .life-instagram-heading h2,
+  .careers-main-title,
+  .service-title-lg,
+  .sm-hero-title,
+  .sm-section-title,
+  .growth-overview-title,
+  .growth-section-title,
+  .erp-overview-title,
+  .erp-section-title,
+  .malabar-content h2,
+  .creatox-works-heading h2,
+  .works-parallax > h2,
+  .project-editorial-gallery-title
+) {
+  font-size: var(--section-title-size);
+}
+
+#main-content .inner-site :is(
+  .about-studio-robot h2,
+  .agency-history-intro h2,
+  .cx-contact-hello-form h2,
+  .cx-mag-feature h2
+) {
+  font-size: var(--section-title-compact-size);
 }
 
 /* ─── Base Reset ─── */
@@ -293,7 +402,11 @@ body {
 
 /* ─── Mobile Sticky Bar spacing ─── */
 @media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: var(--mobile-dock-clearance);
+  }
+
   main {
-    padding-bottom: 60px;
+    padding-bottom: var(--mobile-dock-clearance);
   }
 }

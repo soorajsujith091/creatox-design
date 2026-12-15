@@ -121,9 +121,15 @@ export function CurtainGallery({ images, label, className = "" }: { images: stri
   );
 }
 
-export function Reveal({ children, className = "", delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+const revealStarts = {
+  rise: { opacity: 0, y: 24 },
+  slide: { opacity: 0, x: 18 },
+  scale: { opacity: 0, scale: .97 },
+};
+
+export function Reveal({ children, className = "", delay = 0, effect = "rise" }: { children: ReactNode; className?: string; delay?: number; effect?: keyof typeof revealStarts }) {
   const reduced = useReducedMotion();
-  return <motion.div className={className} initial={reduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .8, delay: reduced ? 0 : delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
+  return <motion.div className={className} initial={reduced ? false : revealStarts[effect]} whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .8, delay: reduced ? 0 : delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
 
 // Adapted from Bundui's Magnetic Button interaction on 21st.dev with dynamic multi-layer spring physics

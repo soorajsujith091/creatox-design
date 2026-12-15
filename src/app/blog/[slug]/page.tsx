@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { configured, db } from "@/lib/cms/server";
 import type { Post } from "@/lib/cms/types";
 import { Footer } from "@/components/sections/Footer";
@@ -70,9 +72,15 @@ export default async function Article({ params }: { params: { slug: string } }) 
         <div className="blog-article-read-backdrop" style={{ minHeight: "80vh" }}>
           <InnerHeroNavigation />
           <div className="blog-article-read-container" style={{ maxWidth: 960 }}>
-            <aside style={{ marginBottom: 32 }}>
-              <a href="/blog/" className="blog-article-back-pill">← All articles</a>
-            </aside>
+            <div className="blog-article-top-nav">
+              <nav className="site-breadcrumb" aria-label="Breadcrumb">
+                <Link href="/">Home</Link>
+                <ArrowRight size={12} aria-hidden="true" />
+                <Link href="/blog/">Blog &amp; Insights</Link>
+                <ArrowRight size={12} aria-hidden="true" />
+                <span aria-current="page">Article</span>
+              </nav>
+            </div>
             <div className="blog-article-read-header">
               <span className="blog-article-meta-badge">{post.category || "CREATOX INSIGHTS"}</span>
               <time className="blog-article-meta-date" style={{ marginLeft: 14 }}>

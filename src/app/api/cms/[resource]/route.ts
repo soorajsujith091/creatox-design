@@ -181,7 +181,7 @@ export async function GET(_: Request, { params }: { params: { resource: string }
       // Inner Page Hero Banners
       { key: "hero_services", group: "Page Heroes", label: "Services Page Hero (/services/)", url: "/images/creatox-services-hero.jpg" },
       { key: "hero_blog", group: "Page Heroes", label: "Blog & Insights Hero (/blog/)", url: "/images/blog-magazine/hero-analytics.jpg" },
-      { key: "hero_about", group: "Page Heroes", label: "About Us Page Hero (/about-us/)", url: "/images/creatox-about-us-hero.jpg" },
+      { key: "hero_about", group: "Page Heroes", label: "About Us Page Hero (/about-us/)", url: "/images/creatox-blog-hero-studio.jpg" },
       { key: "hero_portfolio", group: "Page Heroes", label: "Portfolio Hero (/portfolio/)", url: "/images/Robotic%20Hands%20and%20Glowing%20Starburst%20Emblem.png" },
       { key: "hero_case_studies", group: "Page Heroes", label: "Case Studies Hero (/case-studies/)", url: "/images/creatox-case-studies-hero.jpg" },
       { key: "hero_clients", group: "Page Heroes", label: "Our Clients Hero (/our-clients/)", url: "/images/creatox-creative-studio-hero.png" },

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Montserrat:wght@200;300;400;500&family=Inter:wght@300;400;500;600&display=swap');
-
 /* ==========================================================================
    Raivat Luxury Editorial Dark & Crimson Case Study Showcase
    Strictly scoped to .project-editorial-page
@@ -9,7 +7,7 @@
   position: relative;
   background: #070506;
   color: #f5f2f2;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body), sans-serif;
   overflow: hidden;
   padding-bottom: 80px;
 }
@@ -30,11 +28,11 @@
 }
 
 .font-serif {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-heading), sans-serif;
 }
 
 .font-display {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body), sans-serif;
 }
 
 /* --------------------------------------------------------------------------
@@ -163,7 +161,7 @@
   background: rgba(220, 2, 8, 0.08);
   border: 1px solid rgba(220, 2, 8, 0.28);
   color: #ff5258;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -203,7 +201,7 @@
 }
 
 .project-editorial-stat-label {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -213,7 +211,7 @@
 }
 
 .project-editorial-stat-value {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 20px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -235,7 +233,7 @@
 
 /* Editorial Opening Lead Paragraph */
 .project-editorial-narrative .ip-copy>p:first-of-type {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: 23px;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.92);
@@ -244,10 +242,10 @@
   margin-bottom: 40px;
 }
 
-/* Section Headings with Cormorant Garamond Luxury Serif */
+/* Section headings */
 .project-editorial-narrative .ip-copy h2,
 .project-editorial-narrative .ip-copy h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(30px, 3.8vw, 42px);
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -323,7 +321,7 @@
 
 .project-editorial-gallery-eyebrow {
   display: block;
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -333,7 +331,7 @@
 }
 
 .project-editorial-gallery-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-heading), sans-serif;
   font-size: clamp(34px, 4.5vw, 54px);
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -389,7 +387,7 @@
   min-height: 54px;
   padding: 14px 34px;
   color: #ffffff;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;

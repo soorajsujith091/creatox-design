@@ -97,3 +97,34 @@
     padding-inline: 24px;
   }
 }
+
+/* Keep homepage description text consistent across sections. */
+.home-layout :is(
+  .agency-about-principles,
+  .expertise-column-intro,
+  .expertise-column-details,
+  .creatox-film-copy,
+  .expertise-header-note,
+  .expertise-intro-bottom,
+  .selected-work-drum-header,
+  .creatox-film-copy,
+  .our-story-header,
+  .creatox-cinematic .cta-wrapper,
+  .creatox-cinematic .card-left-text,
+  .achievement-intro,
+  .event-timeline-header,
+  .client-stories-sticky > header,
+  .blog-insights-intro,
+  .creatox-footer-statement
+) p,
+.home-layout :is(
+  .home-video-description,
+  .expertise-card-description,
+  .selected-work-drum-caption p[aria-live],
+  .our-story-belief,
+  .achievement-detail,
+  .event-timeline-description,
+  .blog-card-excerpt
+) {
+  font-size: 15px;
+}

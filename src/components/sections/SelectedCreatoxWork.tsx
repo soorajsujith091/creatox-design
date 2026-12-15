@@ -6,12 +6,9 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { PageAnchor, PageText } from "@/components/cms/PageContent";
-import { projects } from "@/data/projects";
-import { projectCoverImages } from "@/data/project-cover-images";
+import type { Project } from "@/data/projects";
 import "./selected-work-drum.css";
 
-const total = projects.length;
-const last = total - 1;
 const formatNumber = (number: number) => String(number).padStart(2, "0");
 
 const photoVariants = {
@@ -20,7 +17,9 @@ const photoVariants = {
   exit: (direction: number) => ({ scale: direction > 0 ? 0 : 1, zIndex: 1 }),
 };
 
-export function SelectedCreatoxWork() {
+export function SelectedCreatoxWork({ projects }: { projects: Omit<Project, "layout">[] }) {
+  const total = projects.length;
+  const last = total - 1;
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
@@ -36,7 +35,7 @@ export function SelectedCreatoxWork() {
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
-    if (!section || !stage || reducedMotion) return;
+    if (!section || !stage || reducedMotion || last < 1) return;
 
     let frame = 0;
     const sync = () => {
@@ -58,7 +57,7 @@ export function SelectedCreatoxWork() {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [reducedMotion]);
+  }, [last, reducedMotion]);
 
   const goTo = (next: number) => {
     const target = Math.min(last, Math.max(0, next));
@@ -76,6 +75,8 @@ export function SelectedCreatoxWork() {
       behavior: "instant",
     });
   };
+
+  if (!project) return null;
 
   return (
     <section
@@ -118,7 +119,7 @@ export function SelectedCreatoxWork() {
               transition={{ duration: reducedMotion ? 0 : .72, ease: [.5, 0, .3, 1] }}
               aria-hidden="true"
             >
-              <Image src={projectCoverImages[project.id] ?? project.image} alt="" sizes="100vw" fill draggable={false} />
+              <Image src={project.image} alt="" sizes="100vw" fill draggable={false} />
             </motion.div>
           </AnimatePresence>
         </div>

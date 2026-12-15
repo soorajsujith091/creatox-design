@@ -64,9 +64,6 @@ export default function Team01({ members }: { members: TeamMember[] }) {
     };
   }, []);
 
-  const [activeDept, setActiveDept] = useState<string>("All");
-  const departments = ["All", "Leadership", "Digital Marketing", "Design & Video", "Development", "Production"];
-
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const portraits = gridRef.current?.querySelectorAll<HTMLElement>("[data-team-window]");
@@ -89,30 +86,7 @@ export default function Team01({ members }: { members: TeamMember[] }) {
     });
 
     return () => observer.disconnect();
-  }, [activeDept, teamList]);
-
-  const matchesDept = (role = "", dept: string) => {
-    const r = role.toLowerCase();
-    if (dept === "All") return true;
-    if (dept === "Leadership") return r.includes("ceo") || r === "gm" || r.includes("manager");
-    if (dept === "Digital Marketing") return r.includes("digital") || r.includes("seo");
-    if (dept === "Design & Video") return r.includes("graphic") || r.includes("video");
-    if (dept === "Development") return r.includes("web") || r.includes("software development");
-    if (dept === "Production") return r.includes("production");
-    return true;
-  };
-
-  const filteredList = teamList.filter((m) => matchesDept(m.role, activeDept));
-  const showLeadershipRow = activeDept === "All";
-  const leadershipMembers = showLeadershipRow
-    ? filteredList.filter((m) => {
-        const r = (m.role || "").toLowerCase();
-        return r.includes("ceo") || r === "gm";
-      })
-    : [];
-  const gridMembers = showLeadershipRow
-    ? filteredList.filter((m) => !leadershipMembers.includes(m))
-    : filteredList;
+  }, [teamList]);
 
   const renderMemberCard = (member: (typeof teamList)[number], index: number) => (
     <article
@@ -150,25 +124,16 @@ export default function Team01({ members }: { members: TeamMember[] }) {
     </article>
   );
 
-  const displayedMembers = [...leadershipMembers, ...gridMembers];
-
   return <section className="ip-section creatox-team" aria-labelledby="creatox-team-heading">
     <header className="creatox-team-heading">
       <span className="creatox-team-eyebrow">Our team</span>
       <h2 id="creatox-team-heading"><PageText field="50f725774_1" section="team 01" label="Heading">{"Meet the creative minds"}</PageText>{" "}<PageText field="50f725774_2" section="team 01" label="Heading">{"behind "}</PageText><span><PageText field="50f725774_3" section="team 01" label="Text">{"our success."}</PageText></span></h2>
       <p><PageText field="50f725774_4" section="team 01" label="Text">{"Different talents. A shared passion for creating brands that connect."}</PageText></p>
-      <div className="creatox-team-filters" role="group" aria-label="Filter team by department">
-        {departments.map(dept => (
-          <button key={dept} type="button" aria-pressed={activeDept === dept} onClick={() => setActiveDept(dept)}>
-            {dept}
-          </button>
-        ))}
-      </div>
     </header>
 
     <div className="creatox-team-grid" ref={gridRef}>
-      {displayedMembers.map(renderMemberCard)}
-      {!displayedMembers.length && <p className="creatox-team-empty">No team members in this department.</p>}
+      {teamList.map(renderMemberCard)}
+      {!teamList.length && <p className="creatox-team-empty">No team members to display.</p>}
     </div>
   </section>;
 }

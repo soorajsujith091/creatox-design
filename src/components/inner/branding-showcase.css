@@ -5,7 +5,7 @@
 .brand-showcase-wrapper {
   width: 100%;
   position: relative;
-  font-family: 'Plus Jakarta Sans', var(--font-body), sans-serif;
+  font-family: var(--font-body), sans-serif;
 }
 
 .brand-container {
@@ -45,7 +45,7 @@
 
 .brand-display-heading,
 .brand-section-heading {
-  font-family: 'Plus Jakarta Sans', var(--font-heading), sans-serif;
+  font-family: var(--font-heading), sans-serif;
   margin-bottom: 0;
 }
 

@@ -3,10 +3,10 @@
   z-index: 50;
   isolation: isolate;
   inset-inline: 0;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  bottom: var(--mobile-dock-offset);
   margin-inline: auto;
   width: min(calc(100% - 24px), 400px);
-  height: 75px;
+  height: var(--mobile-dock-height);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
