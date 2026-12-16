@@ -189,7 +189,7 @@ export function BrandingShowcase({ service, otherServices }: BrandingShowcasePro
         <div className="brand-container">
           <Reveal className="mb-10">
             <span className="brand-mono-kicker block">
-              [ 02 / CAPABILITIES ] <span className="text-[#DC2626]">•</span> BRAND ARCHITECTURE
+              02 / CAPABILITIES <span className="text-[#DC2626]">•</span> BRAND ARCHITECTURE
             </span>
             <h2
               id="brand-capabilities-heading"
@@ -273,7 +273,7 @@ export function BrandingShowcase({ service, otherServices }: BrandingShowcasePro
         <div className="brand-container">
           <Reveal className="mb-10">
             <span className="brand-mono-kicker block">
-              [ 03 / THE PROCESS ] <span className="text-[#DC2626]">•</span> METHODOLOGY
+              03 / THE PROCESS <span className="text-[#DC2626]">•</span> METHODOLOGY
             </span>
             <h2
               id="brand-process-heading"
@@ -314,7 +314,7 @@ export function BrandingShowcase({ service, otherServices }: BrandingShowcasePro
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <span className="brand-mono-kicker block">
-                [ 04 / DISCOVERY ] <span className="text-[#DC2626]">•</span> FAQ
+                04 / DISCOVERY <span className="text-[#DC2626]">•</span> FAQ
               </span>
               <h2
                 id="brand-faq-heading"
@@ -381,7 +381,7 @@ export function BrandingShowcase({ service, otherServices }: BrandingShowcasePro
         <div className="brand-container">
           <Reveal className="mb-10">
             <span className="brand-mono-kicker block">
-              [ 05 / ECOSYSTEM ] <span className="text-[#DC2626]">•</span> SERVICES
+              05 / ECOSYSTEM <span className="text-[#DC2626]">•</span> SERVICES
             </span>
             <h2
               id="brand-services-heading"

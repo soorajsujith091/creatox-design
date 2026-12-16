@@ -43,7 +43,7 @@
   content: "";
   background:
     linear-gradient(0deg, #000e, transparent 45%, transparent 58%, #000d),
-    linear-gradient(90deg, #0009, #0003 70%, #0009);
+    linear-gradient(90deg, #000e 0%, #000c 20%, #0008 42%, #0002 72%, #0002 100%);
 }
 
 .selected-work-drum-header {
@@ -62,6 +62,10 @@
 .selected-work-drum-controls > span {
   font: 500 11px/1.4 var(--font-mono), monospace;
   letter-spacing: .08em;
+}
+
+.selected-work-drum-header h2 {
+  font-family: var(--font-body), sans-serif;
 }
 
 .selected-work-drum-header h2,

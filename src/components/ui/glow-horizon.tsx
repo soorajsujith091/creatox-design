@@ -6,10 +6,10 @@ import "./glow-horizon.css";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 const arcs = [
-  { color: "#ffdade", scale: 1.32, shadow: "0 -4px 24px #ff667baa", offset: 0, delay: .35 },
-  { color: "#ff3657", scale: 1.2, blur: 28, offset: 30, delay: .18 },
-  { color: "#a30824", scale: 1.24, blur: 22, offset: 36, delay: 0 },
-  { color: "#070407", scale: 1.2, blur: 42, offset: 32, delay: 0 },
+  { color: "var(--color-white)", scale: 1.32, shadow: "0 -4px 24px #dc0208aa", offset: 0, delay: .35 },
+  { color: "var(--color-red)", scale: 1.2, blur: 28, offset: 30, delay: .18 },
+  { color: "var(--color-red-dark)", scale: 1.24, blur: 22, offset: 36, delay: 0 },
+  { color: "var(--color-brand-dark)", scale: 1.2, blur: 42, offset: 32, delay: 0 },
 ];
 
 export function GlowHorizon() {

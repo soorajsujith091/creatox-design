@@ -117,13 +117,10 @@ function Blocks({ blocks }: { blocks: Block[] }) {
 export function ServicesPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Our expertise"
+      <DesignExperienceHero
         title={companyPages.services.title}
         description={companyPages.services.description}
-        image="/images/creatox-services-hero.jpg"
-        compact
-        className="ip-hero-services"
+        capabilitiesId="services-showcase"
       />
 
       {/* Interactive 3D Layered Scroll Showcase - 2 Rows Animated Fan-Out */}
@@ -165,6 +162,7 @@ export function ServicePage({ slug }: { slug: string }) {
     <>
       <PageHero
         eyebrow={service.title}
+        hideEyebrow
         title={service.title}
         description={service.description}
         image={service.image}
@@ -297,7 +295,11 @@ export function AboutPage() {
 }
 export function ClientsPage() {
   const source = sourcePages.find(page => page.slug === "our-clients")!;
-  return <><ClientsLogoHero title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} /><section id="client-brands" className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}</div></section><section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section></>;
+  return <>
+    <ClientsLogoHero title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} />
+    <section id="client-brands" className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}</div></section>
+    <section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section>
+  </>;
 }
 export function TeamPage() {
   let rows: Array<{ id: number; name: string; role?: string; department?: string; image?: string; linkedin?: string; website?: string; order?: number; active?: boolean }> = teamSeedData;

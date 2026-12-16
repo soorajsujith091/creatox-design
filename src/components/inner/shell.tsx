@@ -40,7 +40,7 @@ const heroSlotKeys: Record<string, string> = {
   "ERP & Business Automation": "hero_erp",
 };
 
-export function PageHero({ eyebrow, title, description, image, backdrop, action, compact = false, className = "" }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; compact?: boolean; className?: string }) {
+export function PageHero({ eyebrow, title, description, image, backdrop, action, compact = false, className = "", hideEyebrow = false }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; compact?: boolean; className?: string; hideEyebrow?: boolean }) {
   const customHeroImages: Record<string, string> = {
     "CRM Solutions": "/images/creatox-crm-solutions-hero.jpg",
     "ERP & Business Automation": "/images/creatox-erp-voxel-hero.jpg",
@@ -65,10 +65,10 @@ export function PageHero({ eyebrow, title, description, image, backdrop, action,
       ))}
     </div>
     <nav className="ip-breadcrumb site-breadcrumb" aria-label="Breadcrumb"><PageLink field="35bbb6e58_16" section="shell" href="/"><PageText field="35bbb6e58_17" section="shell" label="Text">{"Home"}</PageText></PageLink><ArrowRight size={12} aria-hidden="true" /><span aria-current="page"><PageText field="35bbb6e58_18" section="shell" label="Text">{eyebrow}</PageText></span></nav>
-    <Reveal><span className="ip-eyebrow"><PageText field="35bbb6e58_19" section="shell" label="Text">{"[ "}</PageText><PageText field="35bbb6e58_20" section="shell" label="Text">{eyebrow}</PageText> <PageText field="35bbb6e58_21" section="shell" label="Text">{"]"}</PageText></span><h1><PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText></h1><p className="ip-lead"><PageText field="35bbb6e58_23" section="shell" label="Text">{description}</PageText></p>{action}</Reveal>
+    <Reveal>{!hideEyebrow && <span className="ip-eyebrow"><PageText field="35bbb6e58_20" section="shell" label="Text">{eyebrow}</PageText></span>}<h1><PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText></h1><p className="ip-lead"><PageText field="35bbb6e58_23" section="shell" label="Text">{description}</PageText></p>{action}</Reveal>
   </section>;
 }
 
 export function SectionIntro({ label, title, children }: { label: string; title: string; children?: ReactNode }) {
-  return <Reveal className="ip-section-intro"><div><span className="ip-eyebrow"><PageText field="35bbb6e58_24" section="shell" label="Text">{"[ "}</PageText><PageText field="35bbb6e58_25" section="shell" label="Text">{label}</PageText> <PageText field="35bbb6e58_26" section="shell" label="Text">{"]"}</PageText></span><h2><PageText field="35bbb6e58_27" section="shell" label="Heading">{title}</PageText></h2></div>{children && <div className="ip-intro-copy">{children}</div>}</Reveal>;
+  return <Reveal className="ip-section-intro"><div><span className="ip-eyebrow"><PageText field="35bbb6e58_25" section="shell" label="Text">{label}</PageText> </span><h2><PageText field="35bbb6e58_27" section="shell" label="Heading">{title}</PageText></h2></div>{children && <div className="ip-intro-copy">{children}</div>}</Reveal>;
 }

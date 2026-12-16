@@ -485,11 +485,11 @@
 }
 
 .cx-mega-visual-design {
-  background: radial-gradient(circle at 50% 45%, rgba(167, 139, 250, 0.18), rgba(14, 15, 20, 0.94) 72%);
+  background: radial-gradient(circle at 50% 45%, rgba(220, 2, 8, 0.18), rgba(16, 16, 16, 0.94) 72%);
 }
 
 .cx-mega-visual-build {
-  background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.18), rgba(13, 16, 22, 0.94) 72%);
+  background: radial-gradient(circle at 50% 45%, rgba(220, 2, 8, 0.18), rgba(16, 16, 16, 0.94) 72%);
 }
 
 .cx-mega-visual-grow {
@@ -502,7 +502,7 @@
 }
 
 .cx-mega-visual-about-culture {
-  background: radial-gradient(circle at 50% 45%, rgba(192, 132, 252, 0.18), rgba(14, 15, 21, 0.94) 72%);
+  background: radial-gradient(circle at 50% 45%, rgba(220, 2, 8, 0.18), rgba(16, 16, 16, 0.94) 72%);
 }
 
 .cx-mega-eyebrow {
@@ -524,6 +524,10 @@
   color: #ffffff;
   margin: 0 0 14px;
   padding-inline: 10px;
+}
+
+.cx-services-mega {
+  text-align: start;
 }
 
 .cx-mega-links {
@@ -1258,6 +1262,7 @@
   .cx-header-2 .cx-desktop {
     position: static;
     backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   .cx-header-2 .cx-nav-group {

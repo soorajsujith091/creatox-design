@@ -46,14 +46,14 @@ export function ServiceEditorialShowcase({ service, otherServices }: ServiceEdit
       </div>
 
       {/* =========================================================================
-          SECTION 1: [ THE BIG PICTURE ]
+          SECTION 1: THE BIG PICTURE
       ========================================================================= */}
       <section className="service-section section-big-picture">
         <div className="service-container">
           <div className="big-picture-grid">
             {/* Left Column: Eyebrow + Large Title + Red CTA Button */}
             <div className="big-picture-left">
-              <span className="service-eyebrow-tag">[ THE BIG PICTURE ]</span>
+              <span className="service-eyebrow-tag">THE BIG PICTURE</span>
               <h2 className="service-title-lg">{service.kicker}</h2>
 
               <Link href="/contact-us/" className="big-picture-cta-btn">
@@ -86,11 +86,11 @@ export function ServiceEditorialShowcase({ service, otherServices }: ServiceEdit
       </section>
 
       {/* =========================================================================
-          SECTION 2: [ WHAT WE DO ] - STACKED NUMERALS & SATIN RED BANNERS
+          SECTION 2: WHAT WE DO - STACKED NUMERALS & SATIN RED BANNERS
       ========================================================================= */}
       <section id="web-design-capabilities" className="service-section section-what-we-do">
         <div className="service-container">
-          <span className="service-eyebrow-tag">[ WHAT WE DO ]</span>
+          <span className="service-eyebrow-tag">WHAT WE DO</span>
           <h2 className="service-title-lg">The right skills. A clear direction.</h2>
 
           <div className="what-we-do-layout">
@@ -147,11 +147,11 @@ export function ServiceEditorialShowcase({ service, otherServices }: ServiceEdit
       </section>
 
       {/* =========================================================================
-          SECTION 3: [ OUR PROCESS ] - ORBITAL SYSTEM WITH CRIMSON ORB (NO WHITE ROTATING DOT)
+          SECTION 3: OUR PROCESS - ORBITAL SYSTEM WITH CRIMSON ORB (NO WHITE ROTATING DOT)
       ========================================================================= */}
       <section className="service-section section-our-process">
         <div className="service-container">
-          <span className="service-eyebrow-tag">[ OUR PROCESS ]</span>
+          <span className="service-eyebrow-tag">OUR PROCESS</span>
           <h2 className="service-title-lg">From first conversation to final detail.</h2>
 
           <div className="process-orbital-stage">
@@ -241,12 +241,12 @@ export function ServiceEditorialShowcase({ service, otherServices }: ServiceEdit
       </section>
 
       {/* =========================================================================
-          SECTION 4: [ FAQS ] - CLEAN ARCHITECTURAL ACCORDION
+          SECTION 4: FAQS - CLEAN ARCHITECTURAL ACCORDION
       ========================================================================= */}
       {service.faqs && service.faqs.length > 0 && (
         <section className="service-section section-faqs">
           <div className="service-container">
-            <span className="service-eyebrow-tag">[ FAQS ]</span>
+            <span className="service-eyebrow-tag">FAQS</span>
             <h2 className="service-title-lg">Before we get started.</h2>
 
             <div className="faq-accordion-list">
@@ -280,12 +280,12 @@ export function ServiceEditorialShowcase({ service, otherServices }: ServiceEdit
       )}
 
       {/* =========================================================================
-          SECTION 5: [ MORE EXPERTISE ] - 2x2 ARCHITECTURAL CROSSHAIR GRID
+          SECTION 5: MORE EXPERTISE - 2x2 ARCHITECTURAL CROSSHAIR GRID
       ========================================================================= */}
       {otherServices && otherServices.length > 0 && (
         <section className="service-section section-more-expertise">
           <div className="service-container">
-            <span className="service-eyebrow-tag">[ MORE EXPERTISE ]</span>
+            <span className="service-eyebrow-tag">MORE EXPERTISE</span>
             <h2 className="service-title-lg">Better, together.</h2>
 
             <div className="more-expertise-crosshair-wrap">

@@ -75,8 +75,8 @@
 }
 
 .sm-hero-title-accent {
-  color: #f87171;
-  text-shadow: 0 0 28px rgba(239, 68, 68, 0.45);
+  color: var(--color-red);
+  text-shadow: 0 0 28px color-mix(in srgb, var(--color-red) 45%, transparent);
 }
 
 .sm-cta-row {

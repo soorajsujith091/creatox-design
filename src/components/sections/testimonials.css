@@ -37,6 +37,10 @@
   color: #DC0208;
 }
 
+header .client-stories-eyebrow {
+  font-family: var(--font-body), sans-serif;
+}
+
 .client-stories h2 {
   font-family: var(--font-heading), sans-serif;
   font-size: clamp(28px, 3.2vw, 52px);

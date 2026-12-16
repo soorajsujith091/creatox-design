@@ -57,7 +57,7 @@
 
 /* Reference-inspired typography; retain the video and sticky scroll stage. */
 .agency-intro-about .agency-intro-copy { max-width: 1260px; }
-.agency-intro-about .agency-intro-label { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(28px, 3vw, 46px); font-size: 11px; letter-spacing: .12em; }
+.agency-intro-about .agency-intro-label { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(28px, 3vw, 46px); font-family: var(--font-body), sans-serif; font-size: 11px; letter-spacing: .12em; }
 .agency-intro-about .agency-intro-label::before { content: ""; width: 36px; height: 1px; background: #DC0208; }
 .agency-intro.agency-intro-about h2 { max-width: 1000px; font-size: clamp(32px, 3.8vw, 64px); font-weight: 500; line-height: 1.22; letter-spacing: -.045em; color: #f3f2ec; text-wrap: pretty; }
 .agency-intro-about .magic-text-highlight { color: #DC0208; font-family: var(--font-heading), sans-serif; font-style: italic; font-weight: 400; }

@@ -336,7 +336,7 @@ export function Services3DLayeredScroll({ services }: Services3DLayeredScrollPro
   }, [row1Services.length, row2Services.length, filteredServices.length]);
 
   return (
-    <section ref={trackRef} className="layered-scroll-track" aria-label="Interactive 2-Row 3D Services Showcase">
+    <section id="services-showcase" ref={trackRef} className="layered-scroll-track" aria-label="Interactive 2-Row 3D Services Showcase">
       <div className="layered-scroll-sticky">
         {/* KINETIC CELESTIAL STUDIO ARTWORK */}
         <div className="layered-celestial-art" aria-hidden="true">
@@ -346,7 +346,7 @@ export function Services3DLayeredScroll({ services }: Services3DLayeredScrollPro
           <div className="celestial-axis axis-horizontal" />
           <div className="celestial-axis axis-vertical" />
           <div ref={coreGlowRef} className="celestial-core-glow" />
-          <div className="celestial-spec-label">[ CREATOX // 14 CAPABILITIES SPECTRUM ]</div>
+          <div className="celestial-spec-label">CREATOX // 14 CAPABILITIES SPECTRUM</div>
         </div>
 
         {/* TOP HUD CONSOLE */}

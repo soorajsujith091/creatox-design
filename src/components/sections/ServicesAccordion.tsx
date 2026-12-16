@@ -22,6 +22,19 @@ const expertiseServices = [
   ...services.filter(service => !firstViewOrder.includes(service.id)),
 ];
 
+const cardDescriptions: Record<string, string> = {
+  "social-media": "Content, campaigns and community management.",
+  "ads-campaigns": "Paid campaigns on Facebook, Instagram and Google.",
+  seo: "Technical SEO and content that help customers find you.",
+  "influencer-marketing": "Creator partnerships and PR for your brand.",
+  "branding-design": "Brand strategy, logos and visual identities.",
+  "web-design": "Responsive websites built around your users.",
+  productions: "Brand films, photography and video content.",
+  ecommerce: "Online stores with a smooth checkout.",
+  "custom-software": "Custom dashboards, portals and workflow tools.",
+  "web-mobile-apps": "Practical apps for web and mobile.",
+};
+
 const serviceDetails: Record<string, { tags: string[] }> = {
   "branding-design": { tags: ["Brand strategy", "Visual identity", "Logo design", "Print design"] },
   "social-media": { tags: ["Content strategy", "Social campaigns", "Community management"] },
@@ -202,11 +215,6 @@ export function ServicesAccordion() {
               </h2>
             </div>
             <div className="expertise-header-note">
-              <span>
-                <PageText field="9e2bafc67_3" section="Services Accordion" label="Text">
-                  {"FROM STRATEGY TO IMPACT"}
-                </PageText>
-              </span>
               <p>
                 <PageText field="9e2bafc67_4" section="Services Accordion" label="Text">
                   {"Branding, digital experiences and campaigns. Everything your brand needs to connect, create and grow."}
@@ -413,7 +421,7 @@ export function ServicesAccordion() {
                           </div>
                           <span className="expertise-card-description">
                             <PageText field="9e2bafc67_24" section="Services Accordion" label="Text">
-                              {service.description}
+                              {cardDescriptions[service.id] ?? service.description}
                             </PageText>
                           </span>
                         </div>

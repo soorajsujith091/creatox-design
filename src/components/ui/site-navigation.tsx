@@ -103,15 +103,15 @@ function ServiceMegaArt({ id, isOpen }: { id: string; isOpen: boolean }) {
       <svg viewBox="0 0 140 100" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="cx-clt-g1" x1="25" y1="15" x2="115" y2="85" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#C084FC" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#38BDF8" stopOpacity="0.5" />
+            <stop stopColor="#ff555b" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#dc0208" stopOpacity="0.5" />
           </linearGradient>
         </defs>
-        <circle cx="70" cy="38" r="14" fill="rgba(192,132,252,0.16)" stroke="url(#cx-clt-g1)" strokeWidth="1.3" />
-        <circle cx="44" cy="60" r="11" fill="rgba(56,189,248,0.14)" stroke="#7DD3FC" strokeWidth="1.2" />
-        <circle cx="96" cy="60" r="11" fill="rgba(167,139,250,0.16)" stroke="#C4B5FD" strokeWidth="1.2" />
-        <path d="M53 52L61 45M87 52L79 45M55 62H85" stroke="#DDD6FE" strokeWidth="1.1" strokeDasharray="2 2" strokeOpacity="0.8" />
-        <circle cx="70" cy="38" r="4" fill="#E9D5FF" />
+        <circle cx="70" cy="38" r="14" fill="rgba(220,2,8,0.16)" stroke="url(#cx-clt-g1)" strokeWidth="1.3" />
+        <circle cx="44" cy="60" r="11" fill="rgba(220,2,8,0.14)" stroke="#ff898d" strokeWidth="1.2" />
+        <circle cx="96" cy="60" r="11" fill="rgba(255,85,91,0.16)" stroke="#ffc4c5" strokeWidth="1.2" />
+        <path d="M53 52L61 45M87 52L79 45M55 62H85" stroke="#f5f5f5" strokeWidth="1.1" strokeDasharray="2 2" strokeOpacity="0.8" />
+        <circle cx="70" cy="38" r="4" fill="#fff" />
       </svg>
     );
   }
@@ -120,20 +120,20 @@ function ServiceMegaArt({ id, isOpen }: { id: string; isOpen: boolean }) {
       <svg viewBox="0 0 140 100" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="cx-des-g1" x1="20" y1="15" x2="120" y2="85" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#A78BFA" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#38BDF8" stopOpacity="0.45" />
+            <stop stopColor="#ff686b" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#dc0208" stopOpacity="0.45" />
           </linearGradient>
           <linearGradient id="cx-des-g2" x1="35" y1="25" x2="100" y2="80" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#F472B6" stopOpacity="0.85" />
-            <stop offset="1" stopColor="#818CF8" stopOpacity="0.35" />
+            <stop stopColor="#ff555b" stopOpacity="0.85" />
+            <stop offset="1" stopColor="#ff555b" stopOpacity="0.35" />
           </linearGradient>
         </defs>
         <path d="M22 36L70 14L118 36L70 58L22 36Z" fill="rgba(255,255,255,0.06)" stroke="url(#cx-des-g1)" strokeWidth="1.2" />
-        <path d="M36 52L76 34L112 50L72 68L36 52Z" fill="rgba(167,139,250,0.14)" stroke="url(#cx-des-g2)" strokeWidth="1.3" />
-        <path d="M48 66L78 52L104 64L74 78L48 66Z" fill="rgba(56,189,248,0.16)" stroke="#7DD3FC" strokeWidth="1.2" />
-        <rect x="64" y="42" width="14" height="14" rx="3" transform="rotate(-24 64 42)" fill="rgba(244,114,182,0.35)" stroke="#F9A8D4" strokeWidth="1.1" />
-        <circle cx="43" cy="36" r="2.2" fill="#C4B5FD" />
-        <circle cx="96" cy="54" r="2" fill="#7DD3FC" />
+        <path d="M36 52L76 34L112 50L72 68L36 52Z" fill="rgba(255,85,91,0.14)" stroke="url(#cx-des-g2)" strokeWidth="1.3" />
+        <path d="M48 66L78 52L104 64L74 78L48 66Z" fill="rgba(220,2,8,0.16)" stroke="#ff898d" strokeWidth="1.2" />
+        <rect x="64" y="42" width="14" height="14" rx="3" transform="rotate(-24 64 42)" fill="rgba(220,2,8,0.35)" stroke="#ff898d" strokeWidth="1.1" />
+        <circle cx="43" cy="36" r="2.2" fill="#ffc4c5" />
+        <circle cx="96" cy="54" r="2" fill="#ff898d" />
       </svg>
     );
   }
@@ -142,16 +142,16 @@ function ServiceMegaArt({ id, isOpen }: { id: string; isOpen: boolean }) {
       <svg viewBox="0 0 140 100" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="cx-bld-g1" x1="30" y1="15" x2="115" y2="85" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#38BDF8" stopOpacity="0.95" />
-            <stop offset="1" stopColor="#6366F1" stopOpacity="0.45" />
+            <stop stopColor="#dc0208" stopOpacity="0.95" />
+            <stop offset="1" stopColor="#a50106" stopOpacity="0.45" />
           </linearGradient>
         </defs>
-        <path d="M70 22L92 33V55L70 66L48 55V33L70 22Z" fill="rgba(56,189,248,0.15)" stroke="url(#cx-bld-g1)" strokeWidth="1.4" />
-        <path d="M70 22V44M70 44L92 33M70 44L48 33M70 44V66" stroke="#7DD3FC" strokeWidth="1.1" strokeOpacity="0.8" />
-        <path d="M32 62L46 55L60 62L46 69L32 62Z" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" strokeWidth="1.1" />
-        <path d="M80 62L94 55L108 62L94 69L80 62Z" fill="rgba(99,102,241,0.16)" stroke="#818CF8" strokeWidth="1.1" />
-        <path d="M56 76L70 69L84 76L70 83L56 76Z" fill="rgba(56,189,248,0.18)" stroke="#7DD3FC" strokeWidth="1.1" />
-        <path d="M46 55V45L54 41M94 55V45L86 41" stroke="rgba(125,211,252,0.55)" strokeWidth="1" strokeDasharray="2 2" />
+        <path d="M70 22L92 33V55L70 66L48 55V33L70 22Z" fill="rgba(220,2,8,0.15)" stroke="url(#cx-bld-g1)" strokeWidth="1.4" />
+        <path d="M70 22V44M70 44L92 33M70 44L48 33M70 44V66" stroke="#ff898d" strokeWidth="1.1" strokeOpacity="0.8" />
+        <path d="M32 62L46 55L60 62L46 69L32 62Z" fill="rgba(220,2,8,0.14)" stroke="#dc0208" strokeWidth="1.1" />
+        <path d="M80 62L94 55L108 62L94 69L80 62Z" fill="rgba(220,2,8,0.16)" stroke="#ff555b" strokeWidth="1.1" />
+        <path d="M56 76L70 69L84 76L70 83L56 76Z" fill="rgba(220,2,8,0.18)" stroke="#ff898d" strokeWidth="1.1" />
+        <path d="M46 55V45L54 41M94 55V45L86 41" stroke="rgba(255,137,141,0.55)" strokeWidth="1" strokeDasharray="2 2" />
       </svg>
     );
   }
@@ -159,21 +159,21 @@ function ServiceMegaArt({ id, isOpen }: { id: string; isOpen: boolean }) {
     <svg viewBox="0 0 140 100" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="cx-grw-g1" x1="25" y1="75" x2="115" y2="20" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#FB7185" stopOpacity="0.95" />
-          <stop offset="1" stopColor="#FBBF24" stopOpacity="0.85" />
+          <stop stopColor="#ff686b" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#ff9e9f" stopOpacity="0.85" />
         </linearGradient>
         <linearGradient id="cx-grw-bar" x1="0" y1="0" x2="0" y2="1">
-          <stop stopColor="#FB7185" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#FB7185" stopOpacity="0.12" />
+          <stop stopColor="#ff686b" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#ff686b" stopOpacity="0.12" />
         </linearGradient>
       </defs>
-      <rect x="30" y="60" width="11" height="18" rx="3" fill="url(#cx-grw-bar)" stroke="#FB7185" strokeWidth="1" />
-      <rect x="48" y="51" width="11" height="27" rx="3" fill="url(#cx-grw-bar)" stroke="#FB7185" strokeWidth="1" />
-      <rect x="66" y="41" width="11" height="37" rx="3" fill="url(#cx-grw-bar)" stroke="#F472B6" strokeWidth="1" />
-      <rect x="84" y="30" width="11" height="48" rx="3" fill="url(#cx-grw-bar)" stroke="#FBBF24" strokeWidth="1" />
+      <rect x="30" y="60" width="11" height="18" rx="3" fill="url(#cx-grw-bar)" stroke="#ff686b" strokeWidth="1" />
+      <rect x="48" y="51" width="11" height="27" rx="3" fill="url(#cx-grw-bar)" stroke="#ff686b" strokeWidth="1" />
+      <rect x="66" y="41" width="11" height="37" rx="3" fill="url(#cx-grw-bar)" stroke="#ff555b" strokeWidth="1" />
+      <rect x="84" y="30" width="11" height="48" rx="3" fill="url(#cx-grw-bar)" stroke="#ff9e9f" strokeWidth="1" />
       <path d="M26 62L48 49L68 42L104 20" stroke="url(#cx-grw-g1)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M95 19H105V29" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="105" cy="20" r="3" fill="#FDE68A" />
+      <path d="M95 19H105V29" stroke="#ff9e9f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="105" cy="20" r="3" fill="#fff" />
     </svg>
   );
 }
@@ -271,7 +271,8 @@ export function SiteNavigation() {
       let played = false;
       const context = gsap.context(() => {
         const entrance = gsap.timeline({ paused: true }).fromTo(
-          header.querySelectorAll(".cx-brand, .cx-desktop > *, .cx-nav-phone-wrap, .cx-nav-contact, .cx-nav-toggle"),
+          // Animate the triggers so their full-width dropdowns stay anchored to the header.
+          header.querySelectorAll(".cx-brand, .cx-desktop > a, .cx-desktop > .cx-nav-group > .cx-nav-trigger, .cx-nav-phone-wrap, .cx-nav-contact, .cx-nav-toggle"),
           { autoAlpha: 0, y: -16 },
           { autoAlpha: 1, y: 0, duration: .85, stagger: .065, ease: "power3.out", clearProps: "transform,opacity,visibility" },
         );

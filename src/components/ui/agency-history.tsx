@@ -65,7 +65,7 @@ export default function AgencyHistory() {
 
   return <section ref={sectionRef} className="agency-history" aria-labelledby="agency-history-heading">
     <div className="agency-history-sticky">
-      <header className="agency-history-header"><span className="ip-eyebrow"><PageText field="bc7148ea8_1" section="agency history" label="Text">{"[ Our history ]"}</PageText></span><p><PageText field="bc7148ea8_2" section="agency history" label="Text">{"2019 — 2027 "}</PageText><span aria-hidden="true"><PageText field="bc7148ea8_4" section="agency history" label="Text">{"/"}</PageText></span> <PageText field="bc7148ea8_3" section="agency history" label="Text">{"Made to keep moving."}</PageText></p></header>
+      <header className="agency-history-header"><span className="ip-eyebrow"><PageText field="bc7148ea8_1" section="agency history" label="Text">{"Our history"}</PageText></span><p><PageText field="bc7148ea8_2" section="agency history" label="Text">{"2019 — 2027 "}</PageText><span aria-hidden="true"><PageText field="bc7148ea8_4" section="agency history" label="Text">{"/"}</PageText></span> <PageText field="bc7148ea8_3" section="agency history" label="Text">{"Made to keep moving."}</PageText></p></header>
       <div className="agency-history-viewport" role="region" aria-label="Creatox history timeline" tabIndex={0}>
         <div ref={trackRef} className="agency-history-track">
           <div className="agency-history-intro">

@@ -11,6 +11,7 @@ export function MarketGrowHero({ title, description, capabilitiesId }: {
 }) {
   return (
     <PageHero
+      hideEyebrow
       eyebrow={title}
       title={title}
       description={description}

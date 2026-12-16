@@ -3,15 +3,15 @@
   inset: 0;
   overflow: hidden;
   isolation: isolate;
-  background: #0b070a;
+  background: #080608;
   pointer-events: none;
 }
 
 .glow-horizon-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(#ff9aab20 1px, transparent 1px),
-    linear-gradient(90deg, #ff9aab20 1px, transparent 1px);
+  background-image: linear-gradient(#dc020826 1px, transparent 1px),
+    linear-gradient(90deg, #dc020826 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: radial-gradient(ellipse at 78% 74%, #000 0%, transparent 68%);
 }

@@ -141,12 +141,12 @@ export function CareersBentoShowcase() {
   return (
     <div ref={wrapperRef} className="careers-bento-wrapper">
       {/* =========================================================================
-          SECTION 1: [ WHY CREATOX ] - BENTO GRID CULTURE
+          SECTION 1: WHY CREATOX - BENTO GRID CULTURE
       ========================================================================= */}
       <section className="careers-section">
         <div className="careers-container">
           <div className="careers-header-block fade-up">
-            <span className="careers-tag-eyebrow">[ WHY CREATOX ]</span>
+            <span className="careers-tag-eyebrow">WHY CREATOX</span>
             <h2 className="careers-main-title">Create boldly. Grow together.</h2>
           </div>
 
@@ -205,12 +205,12 @@ export function CareersBentoShowcase() {
       </section>
 
       {/* =========================================================================
-          SECTION 2: [ OPPORTUNITIES ] - FILTERABLE JOBS LIST
+          SECTION 2: OPPORTUNITIES - FILTERABLE JOBS LIST
       ========================================================================= */}
       <section className="careers-section" id="open-roles">
         <div className="careers-container">
           <div className="careers-header-block fade-up">
-            <span className="careers-tag-eyebrow">[ OPPORTUNITIES ]</span>
+            <span className="careers-tag-eyebrow">OPPORTUNITIES</span>
           </div>
 
           <div className="careers-opportunities-grid">
@@ -282,12 +282,12 @@ export function CareersBentoShowcase() {
       </section>
 
       {/* =========================================================================
-          SECTION 3: [ JOIN THE TEAM ] - STUDIO APPLICATION FORM
+          SECTION 3: JOIN THE TEAM - STUDIO APPLICATION FORM
       ========================================================================= */}
       <section className="careers-section" ref={applySectionRef} id="apply">
         <div className="careers-container">
           <div className="careers-header-block fade-up">
-            <span className="careers-tag-eyebrow">[ JOIN THE TEAM ]</span>
+            <span className="careers-tag-eyebrow">JOIN THE TEAM</span>
             <h2 className="careers-main-title">We’d love to meet you.</h2>
           </div>
 

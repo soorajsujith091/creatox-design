@@ -88,7 +88,7 @@
   .expertise-columns-label h2,
   .expertise-editorial-header h2,
   .creatox-film-header h2,
-  .creatox-cinematic :is(.hero-text-wrapper, .cta-wrapper) h2,
+  .creatox-cinematic .cta-wrapper h2,
   .project-image-marquee h2,
   .our-story-header h2,
   .achievement-header h2,
@@ -216,12 +216,40 @@ body {
 
 /* ─── Section Label ─── */
 .section-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body), sans-serif;
   font-size: 12px;
   text-transform: uppercase;
   color: var(--color-red);
   letter-spacing: 0.12em;
   margin-bottom: 24px;
+}
+
+#main-content :is(
+  .ip-eyebrow,
+  .about-bento-header .about-bento-eyebrow,
+  .agency-intro-brands .agency-intro-label,
+  .blog-eyebrow-light,
+  .blog-cta-eyebrow,
+  .brand-mono-kicker,
+  .careers-tag-eyebrow,
+  .console-eyebrow-badge,
+  .creatox-team-eyebrow,
+  .deck-eyebrow-wrap,
+  .erp-eyebrow,
+  .event-timeline-label,
+  .growth-eyebrow,
+  .life-eyebrow,
+  .prod-kicker,
+  .project-editorial-gallery-eyebrow,
+  .selected-work-eyebrow,
+  .service-eyebrow-tag,
+  .sm-eyebrow,
+  .story-circles-label,
+  .trionn-section-eyebrow,
+  .creatox-works-eyebrow,
+  .cx-bento-kicker
+) {
+  font-family: var(--font-body), sans-serif;
 }
 
 /* ─── Fluid Typography ─── */

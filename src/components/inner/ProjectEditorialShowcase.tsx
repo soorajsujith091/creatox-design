@@ -157,7 +157,7 @@ export function ProjectEditorialShowcase({ project }: { project: ProjectData }) 
       {project.gallery && project.gallery.length > 0 && (
         <section className="project-editorial-gallery-section">
           <div className="project-editorial-gallery-header fade-up">
-            <span className="project-editorial-gallery-eyebrow">[ PROJECT GALLERY ]</span>
+            <span className="project-editorial-gallery-eyebrow">PROJECT GALLERY</span>
             <h2 className="project-editorial-gallery-title">The details make the difference.</h2>
             <span className="line-expand" />
           </div>

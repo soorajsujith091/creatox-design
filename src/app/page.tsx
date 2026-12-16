@@ -26,14 +26,30 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const featuredProjects = [
-    "sunitha-furniture-social-media-marketing",
-    "bodhis-salon-social-media-marketing",
-    "fathima-hospital",
-    "amana-toyota-digital-marketing-case-study",
-  ].flatMap(slug => {
+    {
+      slug: "sunitha-furniture-social-media-marketing",
+      image: "/images/works/SELECTED CREATOX WORK3.jpeg",
+      description: "Social content, video and Meta ads showcasing Sunitha Furniture’s collections.",
+    },
+    {
+      slug: "bodhis-salon-social-media-marketing",
+      image: "/images/works/SELECTED CREATOX WORK2.jpeg",
+      description: "Social campaigns and video content highlighting Bodhis Salon’s services.",
+    },
+    {
+      slug: "fathima-hospital",
+      image: "/images/works/SELECTED CREATOX WORK4.jpeg",
+      description: "Clear, approachable social content about Fathima Hospital’s care and services.",
+    },
+    {
+      slug: "amana-toyota-digital-marketing-case-study",
+      image: "/images/works/SELECTED CREATOX WORK1.jpeg",
+      description: "Automotive content and digital campaigns for Amana Toyota.",
+    },
+  ].flatMap(({ slug, image, description }) => {
     const project = projects.find(item => item.slug === slug);
     if (!project) return [];
-    const { title, tags, image, description } = project;
+    const { title, tags } = project;
     return [{ id: slug, title, tags, image, description, link: `/works/${slug}/` }];
   });
   const organizationSchema = {

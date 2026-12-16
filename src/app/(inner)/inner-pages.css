@@ -204,7 +204,7 @@ body:has(.inner-site)>nav {
 .ip-hero-build-transform .ip-lead {
   max-width: 56ch;
   margin: 20px auto 0;
-  color: #eee6ea;
+  color: var(--color-text-secondary);
   font-size: clamp(15px, 1.4vw, 19px);
 }
 
@@ -3528,4 +3528,10 @@ body:has(.inner-site)>nav {
     position: static;
     align-self: center;
   }
+}
+
+.ip-section-intro .ip-eyebrow,
+.agency-history-header .ip-eyebrow,
+.about-bento-header .about-bento-eyebrow {
+  font-family: var(--font-body), sans-serif;
 }

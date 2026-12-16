@@ -2,7 +2,7 @@
 .creatox-film-scroll{position:relative;height:auto}
 .creatox-film-sticky{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding-block:48px 24px}
 .creatox-film-header{text-align:center;max-width:850px}
-.creatox-film-eyebrow{font-family:var(--font-mono),monospace;font-size:11px;letter-spacing:.12em;color:#DC0208}
+.creatox-film-eyebrow{font-family:var(--font-body),sans-serif;font-size:11px;letter-spacing:.12em;color:#DC0208}
 .creatox-film-header h2{font-family:var(--font-heading),sans-serif;font-size:clamp(32px,4.6vw,72px);font-weight:400;letter-spacing:-.045em;line-height:1.08;margin:16px 0}
 .creatox-film-header p{max-width:640px;margin-inline:auto;color:#ccc;font-size:clamp(14px,1.1vw,18px);line-height:1.6}
 .creatox-film-track{width:100%;height:200svh;position:relative}

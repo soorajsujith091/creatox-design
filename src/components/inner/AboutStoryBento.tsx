@@ -25,7 +25,7 @@ const STORY_CARDS: StoryCardItem[] = [
     title: "Our team",
     subtitle: "Meet the creative people behind our work.",
     href: "/our-team/",
-    eyebrow: "[ 01 // OUR TEAM ]",
+    eyebrow: "01 // OUR TEAM",
     modalHeadline: "Different talents. One creative purpose.",
     modalSummary:
       "Meet the strategists, visual designers, developers, and marketers based in Kannur, Kerala behind Creatox’s brand, web, and digital growth work.",
@@ -42,7 +42,7 @@ const STORY_CARDS: StoryCardItem[] = [
     title: "Life at Creatox",
     subtitle: "Learning, building and enjoying the journey together.",
     href: "/lifecreatox/",
-    eyebrow: "[ 02 // STUDIO CULTURE ]",
+    eyebrow: "02 // STUDIO CULTURE",
     modalHeadline: "Room for ideas. Space to be you.",
     modalSummary:
       "Our studio brings together curiosity, craft, and shared momentum—celebrating thoughtful critique, collaborative sprints, and lasting camaraderie.",
@@ -59,7 +59,7 @@ const STORY_CARDS: StoryCardItem[] = [
     title: "Our clients",
     subtitle: "Relationships built around a shared purpose.",
     href: "/our-clients/",
-    eyebrow: "[ 03 // PARTNERSHIPS ]",
+    eyebrow: "03 // PARTNERSHIPS",
     modalHeadline: "Trust is our favourite starting point.",
     modalSummary:
       "We partner closely with ambitious regional and international brands across hospitality, healthcare, retail, automotive, and large-scale events.",
@@ -76,7 +76,7 @@ const STORY_CARDS: StoryCardItem[] = [
     title: "Careers",
     subtitle: "Bring your ideas and grow with us.",
     href: "/career/",
-    eyebrow: "[ 04 // OPEN ROLES ]",
+    eyebrow: "04 // OPEN ROLES",
     modalHeadline: "Build meaningful work alongside driven creators.",
     modalSummary:
       "We look for curious thinkers, visual storytellers, and digital builders ready to shape standout brands and campaigns.",
@@ -160,11 +160,9 @@ export function AboutStoryBento() {
 
       <header className="about-bento-header">
         <span className="about-bento-eyebrow">
-          <span className="about-bento-bracket">[</span>{" "}
           <PageText field="35bbb6e58_25" section="shell" label="Text">
             {"GET TO KNOW US"}
-          </PageText>{" "}
-          <span className="about-bento-bracket">]</span>
+          </PageText>
         </span>
         <h2 id="about-bento-heading">
           <PageText field="35bbb6e58_27" section="shell" label="Heading">

@@ -1,11 +1,11 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CmsImage } from "@/components/CmsImage";
-import { PageAnchor, PageLink, PageText, usePageText } from "@/components/cms/PageContent";
+import { PageAnchor, PageText, usePageText } from "@/components/cms/PageContent";
 import { InnerHeroNavigation } from "./hero-navigation";
 
 export function LifeIrisHero({ title, description }: { title: string; description: string }) {
@@ -47,6 +47,7 @@ export function LifeIrisHero({ title, description }: { title: string; descriptio
         const y = gsap.utils.interpolate(origin.y, end.y, drift);
         const radius = origin.radius * Math.pow(end.radius / Math.max(1, origin.radius), open);
         layer!.style.clipPath = `circle(${radius}px at ${x}px ${y}px)`;
+        layer!.style.opacity = String(gsap.utils.clamp(0, 1, open / .08));
         heading!.style.opacity = String(1 - gsap.utils.clamp(0, 1, (open - .25) / .55));
         overlay!.style.opacity = String(1 - gsap.utils.clamp(0, 1, (open - .17) / .5));
         copy!.style.opacity = String(gsap.utils.clamp(0, 1, (open - .72) / .28));
@@ -75,26 +76,40 @@ export function LifeIrisHero({ title, description }: { title: string; descriptio
         resize.disconnect();
         delete section.dataset.irisActive;
         layer.style.removeProperty("clip-path");
-        [heading, overlay, copy].forEach(element => element.style.removeProperty("opacity"));
+        [layer, heading, overlay, copy].forEach(element => element.style.removeProperty("opacity"));
       };
     }, section);
 
     return () => media.revert();
   }, [editedTitle]);
 
-  const line = (isOverlay = false) => <span>
-    {firstLine}{" "}<span ref={isOverlay ? undefined : dot} aria-hidden="true" className="life-iris-dot" />{" "}{secondLine}
-  </span>;
+  const firstMoment = firstLine.search(/\bmoments\b/i);
+  const secondMoment = secondLine.search(/\bmoments\b/i);
+  const line = (isOverlay = false) => {
+    const renderLine = (text: string, momentIndex: number) => {
+      if (momentIndex < 0) return text;
+      const letterIndex = momentIndex + 1;
+      return <>
+        {text.slice(0, letterIndex)}
+        <span ref={isOverlay ? undefined : dot} className="life-iris-dot">
+          <span className="sr-only">{text[letterIndex]}</span>
+        </span>
+        {text.slice(letterIndex + 1)}
+      </>;
+    };
+    return (
+      <span className="life-iris-lines">
+        <span>{renderLine(firstLine, secondMoment < 0 ? firstMoment : -1)}</span>
+        {" "}
+        <span>{renderLine(secondLine, secondMoment)}</span>
+      </span>
+    );
+  };
 
   return (
     <section ref={root} className="life-iris" aria-labelledby="life-title">
       <div ref={frame} className="life-iris-stage">
         <InnerHeroNavigation overlay />
-        <nav aria-label="Breadcrumb" className="life-breadcrumb site-breadcrumb">
-          <PageLink field="35bbb6e58_16" section="shell" href="/">Home</PageLink>
-          <ArrowRight size={12} aria-hidden="true" />
-          <span aria-current="page">Life at Creatox</span>
-        </nav>
         <h1 ref={headline} id="life-title" className="life-iris-headline">{line()}</h1>
         <div ref={photo} className="life-iris-photo">
           <CmsImage slot="hero_team_careers" src="/images/team/life-at-creatox-iris-hero.jpg" alt="Life at Creatox team photo" width={1440} height={960} priority sizes="100vw" />

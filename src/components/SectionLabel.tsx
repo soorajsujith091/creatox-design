@@ -46,8 +46,9 @@ export function SectionLabel({ text, className = "" }: SectionLabelProps) {
   return (
     <span
       ref={labelRef}
-      className={`section-label font-mono block opacity-0 ${className}`}
+      className={`section-label block ${className}`}
     >
-      <PageText field="8a1b66a49_1" section="Section Label" label="Text">{"[ "}</PageText><PageText field="8a1b66a49_2" section="Section Label" label="Text">{text}</PageText> <PageText field="8a1b66a49_3" section="Section Label" label="Text">{"]"}</PageText></span>
+      <PageText field="8a1b66a49_2" section="Section Label" label="Text">{text}</PageText>
+    </span>
   );
 }

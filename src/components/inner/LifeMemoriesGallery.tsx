@@ -330,7 +330,7 @@ export function LifeMemoriesGallery() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-white/10">
             <div className="lg:col-span-4 font-mono text-xs uppercase tracking-[0.18em] text-[#EAE5DF]/70">
-              [ WHAT WE DO ]
+              WHAT WE DO
             </div>
             <div className="lg:col-span-8">
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-white">
@@ -352,7 +352,7 @@ export function LifeMemoriesGallery() {
             {SERVICES.map((svc) => (
               <div key={svc.num} className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-12 items-start">
                 <div className="lg:col-span-4">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#EAE5DF]/60 mb-4">[ SCOPE ]</p>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#EAE5DF]/60 mb-4">SCOPE</p>
                   <div className="flex flex-wrap gap-2">
                     {svc.tags.map((tag) => (
                       <span key={tag} className="border border-white/15 px-2.5 py-1 font-mono text-[11px] text-[#EAE5DF]/80">
@@ -393,7 +393,7 @@ export function LifeMemoriesGallery() {
             <span>+</span><span>+</span><span>+</span>
           </div>
           <div className="relative z-10 mx-auto max-w-4xl text-center py-8">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#171513]/80 mb-5">[ OUR PHILOSOPHY ]</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#171513]/80 mb-5">OUR PHILOSOPHY</p>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.08]">
               Where Every Details Matters &amp; Every Space Has A Soul!
             </h2>
@@ -462,7 +462,7 @@ export function LifeMemoriesGallery() {
       <section id="selected-work" className="bg-[#171513] text-[#EAE5DF] py-20 sm:py-28">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12">
-            <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#EAE5DF]/70">[ SELECTED WORK ]</div>
+            <div className="font-mono text-xs uppercase tracking-[0.18em] text-[#EAE5DF]/70">SELECTED WORK</div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">Projects That Speak for Themselves</h2>
             <a href="/case-studies/" className="inline-block border-b border-white/40 pb-1 font-mono text-xs uppercase tracking-[0.18em] text-white self-start md:self-auto">
               VIEW ALL WORK →
@@ -571,7 +571,7 @@ export function LifeMemoriesGallery() {
           </div>
           <div className="border-t border-white/10 pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-6">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C58A64] mb-3">[ HOW WE WORK ]</p>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C58A64] mb-3">HOW WE WORK</p>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">A Clear Path From Vision to Reality</h2>
             </div>
             <div className="lg:col-span-6">

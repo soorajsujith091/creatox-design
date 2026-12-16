@@ -54,6 +54,7 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     content = (
       <>
         <PageHero
+          hideEyebrow
           eyebrow={matched.title}
           title={matched.title}
           description={matched.description}

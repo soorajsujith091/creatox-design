@@ -172,7 +172,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
         <div className="prod-container">
           <Reveal className="mb-10">
             <span className="prod-kicker block">
-              [ 02 / CAPABILITIES ] <span className="text-[#DC2626]">•</span> OUR PRODUCTION SPECIALTIES
+              02 / CAPABILITIES <span className="text-[#DC2626]">•</span> OUR PRODUCTION SPECIALTIES
             </span>
             <h2 id="prod-capabilities-heading" className="prod-section-heading mt-3">
               The right skills.
@@ -291,7 +291,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
         <div className="prod-container">
           <Reveal className="mb-10">
             <span className="prod-kicker block">
-              [ 03 / THE PROCESS ] <span className="text-[#DC2626]">•</span> WORKFLOW
+              03 / THE PROCESS <span className="text-[#DC2626]">•</span> WORKFLOW
             </span>
             <h2 id="prod-process-heading" className="prod-section-heading mt-3">
               From first conversation
@@ -346,7 +346,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <span className="prod-kicker block">
-                [ 04 / DISCOVERY ] <span className="text-[#DC2626]">•</span> FAQ
+                04 / DISCOVERY <span className="text-[#DC2626]">•</span> FAQ
               </span>
               <h2 id="prod-faq-heading" className="prod-section-heading mt-3">
                 Before we get started.
@@ -410,7 +410,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
         <div className="prod-container">
           <Reveal className="mb-10">
             <span className="prod-kicker block">
-              [ 05 / ECOSYSTEM ] <span className="text-[#DC2626]">•</span> SERVICES
+              05 / ECOSYSTEM <span className="text-[#DC2626]">•</span> SERVICES
             </span>
             <h2 id="prod-services-heading" className="prod-section-heading mt-3">
               Better, together.

@@ -46,6 +46,12 @@
   text-align: center;
 }
 
+.life-iris-lines {
+  display: grid;
+  justify-items: center;
+  gap: .15em;
+}
+
 .life-iris-dot {
   display: inline-block;
   width: .61em;
@@ -113,11 +119,6 @@ body:has(.life-iris[data-iris-active]) { overflow-x: clip; }
   top: 0;
   display: block;
   height: 100svh;
-}
-
-.life-iris[data-iris-active] .life-breadcrumb {
-  position: relative;
-  z-index: 3;
 }
 
 .life-iris[data-iris-active] .life-iris-headline {
