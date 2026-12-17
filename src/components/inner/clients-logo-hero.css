@@ -143,7 +143,7 @@
 .client-logo-cloud-track {
   display: flex;
   width: max-content;
-  animation: clients-logo-slide 38s linear infinite;
+  animation: clients-logo-slide 100s linear infinite;
 }
 
 .client-logo-cloud-viewport[data-paused="true"] .client-logo-cloud-track,
@@ -177,6 +177,9 @@
   height: clamp(52px, 6vw, 68px);
   object-fit: contain;
 }
+
+.client-logo-cloud-row .client-sunitha-logo { height: clamp(52px, 6vw, 68px); }
+.client-logo-cloud-name { color: #171315; font: 600 15px/1.2 var(--font-body), sans-serif; text-align: center; }
 
 @keyframes clients-logo-slide {
   to { transform: translateX(-50%); }

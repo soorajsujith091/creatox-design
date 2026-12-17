@@ -2,14 +2,15 @@
 
 import { useId, useState } from "react";
 import { motion, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, Layers3, Phone } from "lucide-react";
+import { Crown, Layers3, Phone } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { PageAnchor, PageText, PageLink } from "@/components/cms/PageContent";
 import { companyInfo } from "@/data/stats";
 import "./mobile-sticky-bar.css";
 
 const positions = [40, 120, 200, 280] as const;
 type ActionIndex = 0 | 1 | 2 | 3;
-const actionIcons = [null, Layers3, Phone, ArrowUpRight] as const;
+const actionIcons = [null, Layers3, Phone, Crown] as const;
 
 function HomeEmblem({ className }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
@@ -17,10 +18,12 @@ function HomeEmblem({ className }: { className?: string }) {
 }
 
 export function MobileStickyBar() {
-  const [active, setActive] = useState<ActionIndex>(0);
+  const pathname = usePathname();
+  const initialAction = pathname === "/prime/" || pathname === "/prime" ? 3 : 0;
+  const [active, setActive] = useState<ActionIndex>(initialAction);
   const reduced = useReducedMotion();
   const gradient = useId();
-  const position = useSpring(positions[0], { stiffness: 250, damping: 32, mass: 1 });
+  const position = useSpring(positions[initialAction], { stiffness: 250, damping: 32, mass: 1 });
   const beadLeft = useTransform(position, x => `${x / 3.2}%`);
   const surface = useTransform(position, x =>
     `M0 33 Q0 21 10 21 H${x - 30} C${x - 18} 21 ${x - 23} 45 ${x} 45 S${x + 18} 21 ${x + 30} 21 H310 Q320 21 320 33 V58 Q320 74 304 74 H16 Q0 74 0 58 Z`
@@ -50,7 +53,7 @@ export function MobileStickyBar() {
         </linearGradient></defs>
         <motion.path d={surface} fill={`url(#${gradient})`} stroke="#ffffff40" vectorEffect="non-scaling-stroke" />
       </svg>
-      <motion.span className="cx-mobile-actions-bead" data-home={active === 0} style={{ left: beadLeft }} aria-hidden="true">
+      <motion.span className="cx-mobile-actions-bead" data-home={active === 0} data-prime={active === 3} style={{ left: beadLeft }} aria-hidden="true">
         {ActiveIcon ? <ActiveIcon size={17} /> : <HomeEmblem />}
       </motion.span>
       <PageLink field="mobile_footer_home" section="Mobile Sticky Bar" href="/" className="cx-mobile-action" {...interaction(0)}>
@@ -69,11 +72,11 @@ export function MobileStickyBar() {
         <PageText field="cf9c5e9e7_1" section="Mobile Sticky Bar" label="Text">{"Call Now"}</PageText>
       </PageAnchor>
       <PageLink
-        field="cf9c5e9e7_2" section="Mobile Sticky Bar" href="/contact-us/" prefetch={false}
-        className="cx-mobile-action" {...interaction(3)}
+        field="mobile_footer_prime" section="Mobile Sticky Bar" href="/prime/" prefetch={false}
+        className="cx-mobile-action cx-mobile-action-prime" aria-current={initialAction === 3 ? "page" : undefined} {...interaction(3)}
       >
-        <ArrowUpRight className="cx-mobile-action-icon" size={17} aria-hidden="true" />
-        <PageText field="cf9c5e9e7_3" section="Mobile Sticky Bar" label="Text">{"Start a Project"}</PageText>
+        <Crown className="cx-mobile-action-icon" size={17} aria-hidden="true" />
+        Prime
       </PageLink>
     </div>
   );

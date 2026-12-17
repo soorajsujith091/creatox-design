@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Crown, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { innerServices } from "@/data/inner-services";
 import { MenuToggleIcon } from "./menu-toggle-icon";
@@ -189,7 +189,7 @@ const campaignGroups = [
     items: campaigns,
   },
 ];
-const links = [{ label: "Case studies", href: "/case-studies/" }, { label: "Works", href: "/projects/" }];
+const links = [{ label: "Prime", href: "/prime/" }, { label: "Case studies", href: "/case-studies/" }, { label: "Works", href: "/projects/" }];
 
 export function SiteNavigation() {
   const pathname = usePathname();
@@ -452,10 +452,13 @@ export function SiteNavigation() {
       {group("About", about)}
       {group("Services", services)}
       {group("Campaigns", campaigns)}
-      {links.map(link => <PageLink field="234318f05_7" section="site navigation" key={link.href} href={link.href} prefetch={false} aria-current={active(link.href) ? "page" : undefined}><PageText field="234318f05_8" section="site navigation" label="Text">{link.label}</PageText></PageLink>)}
+      {links.filter(link => link.href !== "/prime/").map(link => <PageLink field="234318f05_7" section="site navigation" key={link.href} href={link.href} prefetch={false} aria-current={active(link.href) ? "page" : undefined}><PageText field="234318f05_8" section="site navigation" label="Text">{link.label}</PageText></PageLink>)}
       <PageLink field="234318f05_19" section="site navigation" href="/blog/" prefetch={false} aria-current={active("/blog/") ? "page" : undefined}><PageText field="234318f05_20" section="site navigation" label="Text">{"Blog"}</PageText></PageLink>
     </nav>
     <div className="cx-header-actions">
+      <PageLink field="234318f05_7" section="site navigation" href="/prime/" prefetch={false} className="cx-nav-prime" aria-label="Creatox Prime" aria-current={active("/prime/") ? "page" : undefined}>
+        <Crown className="cx-prime-crown" size={22} aria-hidden="true" /><span><PageText field="234318f05_8" section="site navigation" label="Text">Prime</PageText></span>
+      </PageLink>
       <div className="cx-nav-phone-wrap">
         <PageAnchor
           field="234318f05_22"

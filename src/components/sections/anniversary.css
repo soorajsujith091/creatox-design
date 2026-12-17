@@ -1,0 +1,73 @@
+.creatox-anniversary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(30px, 5vw, 80px) var(--section-gutter);
+  background: radial-gradient(ellipse at 65% 48%, #410509 0%, #180507 37%, #040404 76%);
+  color: #fff;
+}
+
+.anniversary-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.anniversary-background video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.anniversary-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #040404, transparent 15%, transparent 85%, #040404), linear-gradient(90deg, #040404bb, transparent 35%, transparent 65%, #040404bb);
+}
+
+.anniversary-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 1.5vw, 28px);
+  max-width: 1800px;
+  margin-inline: auto;
+}
+
+.anniversary-copy { position: relative; z-index: 1; min-width: 0; }
+.anniversary-copy-end { text-align: right; }
+
+.creatox-anniversary .anniversary-copy h2,
+.anniversary-statement {
+  margin: 0;
+  font: 600 clamp(29px, 3.1vw, 61px)/1.05 var(--font-heading), sans-serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.anniversary-statement span { color: #ff4e54; }
+.anniversary-copy p:not(.anniversary-statement) {
+  margin: 20px 0 0;
+  color: #e2d9db;
+  font: 400 15px/1.6 var(--font-body), sans-serif;
+}
+
+.anniversary-art {
+  aspect-ratio: .94;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .creatox-anniversary { padding-block: 42px 60px; }
+  .anniversary-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .anniversary-copy { text-align: center; }
+  .creatox-anniversary .anniversary-copy h2, .anniversary-statement { font-size: clamp(29px, 7vw, 45px); }
+  .anniversary-copy h2 br, .anniversary-statement br { display: none; }
+  .anniversary-copy p:not(.anniversary-statement) { margin-top: 12px; }
+  .anniversary-art { width: min(100%, 470px); margin-inline: auto; }
+  .anniversary-background::after { background: linear-gradient(180deg, #040404 0%, #040404a0 18%, transparent 36%, transparent 64%, #040404a0 82%, #040404 100%); }
+}

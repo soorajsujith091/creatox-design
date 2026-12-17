@@ -23,41 +23,15 @@ interface ProductionsShowcaseProps {
 }
 
 const CAPABILITY_PREVIEWS = [
-  {
-    src: "/images/expo-concert-friends-celebration.webp",
-    tag: "REEL / 01",
-    caption: "Short-form vertical cut",
-  },
-  {
-    src: "/images/service-productions-hero.jpg",
-    tag: "ANCHOR / 02",
-    caption: "Presenter-led brand story",
-  },
-  {
-    src: "/images/expo-celebration-aaha-armaadam.webp",
-    tag: "PROMO / 03",
-    caption: "Campaign launch spot",
-  },
-  {
-    src: "/images/creatox-team-full-studio.webp",
-    tag: "PODCAST / 04",
-    caption: "Multi-cam studio episode",
-  },
-  {
-    src: "/images/expo-theyyam-night-roof.webp",
-    tag: "SCRIPTED / 05",
-    caption: "Narrative short film",
-  },
-  {
-    src: "/images/creatox-immersive-brand-studio-hero.png",
-    tag: "AI VIDEO / 06",
-    caption: "Generative visual motion",
-  },
-  {
-    src: "/images/edusia-billboard.jpg",
-    tag: "THEATER / 07",
-    caption: "Big-screen cinema spot",
-  },
+  { src: "/images/service-productions-hero.jpg", tag: "COMMERCIAL / 01", caption: "Creative advertising" },
+  { src: "/images/creatox-team-full-studio.webp", tag: "BRAND FILM / 02", caption: "Corporate storytelling" },
+  { src: "/images/expo-concert-friends-celebration.webp", tag: "DIGITAL / 03", caption: "Social media content" },
+  { src: "/images/expo-theyyam-night-roof.webp", tag: "PHOTO / 04", caption: "Professional photography" },
+  { src: "/images/expo-celebration-aaha-armaadam.webp", tag: "EVENT / 05", caption: "Event productions" },
+  { src: "/images/service-productions-hero.jpg", tag: "PODCAST / 06", caption: "Interview productions" },
+  { src: "/images/creatox-immersive-brand-studio-hero.png", tag: "AI / 07", caption: "AI-powered content" },
+  { src: "/images/agency-film-poster.webp", tag: "EDIT / 08", caption: "Post-production" },
+  { src: "/images/creatox-team-full-studio.webp", tag: "PARTNER / 09", caption: "Creative partnerships" },
 ];
 
 const PROCESS_ICONS = [Clapperboard, Film, Sparkles];
@@ -122,7 +96,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
             <Reveal className="lg:col-span-6">
               <span className="prod-pill-badge inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 backdrop-blur-md">
                 <span className="prod-badge-dot" aria-hidden="true" />
-                <span>01 / OVERVIEW — CREATOX CREATIVE VIDEO PRODUCTION</span>
+                <span>About Creatox Productions</span>
               </span>
 
               <h2 id="prod-overview-heading" className="prod-display-heading mt-6">
@@ -139,14 +113,14 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
                   href="/contact-us/"
                   className="prod-btn-primary inline-flex items-center gap-2.5 rounded-full bg-[#DC2626] px-6 py-3 text-[13px] font-semibold text-white transition-all duration-300"
                 >
-                  <span>Let&apos;s discuss your project</span>
+                  <span>Start Your Production</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
                 <Link
                   href="/contact-us/"
                   className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-5 py-3 text-[13px] font-medium text-white/90 backdrop-blur-md transition-all duration-300 hover:border-[#DC2626]/55 hover:bg-white/[0.07]"
                 >
-                  <span>Reach out</span>
+                  <span>Discuss Your Project</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
               </div>
@@ -175,9 +149,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
               02 / CAPABILITIES <span className="text-[#DC2626]">•</span> OUR PRODUCTION SPECIALTIES
             </span>
             <h2 id="prod-capabilities-heading" className="prod-section-heading mt-3">
-              The right skills.
-              <br />
-              A clear direction.
+              Our Services
             </h2>
           </Reveal>
 
@@ -294,9 +266,7 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
               03 / THE PROCESS <span className="text-[#DC2626]">•</span> WORKFLOW
             </span>
             <h2 id="prod-process-heading" className="prod-section-heading mt-3">
-              From first conversation
-              <br />
-              to final detail.
+              Our Production Process
             </h2>
           </Reveal>
 
@@ -335,6 +305,62 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
               );
             })}
           </div>
+        </div>
+      </section>
+
+      <section className="ip-section prod-section" aria-labelledby="prod-expertise-heading">
+        <div className="prod-container">
+          <Reveal className="grid gap-10 md:grid-cols-2">
+            <div>
+              <h2 id="prod-expertise-heading" className="prod-section-heading mb-5">Our Capabilities</h2>
+              <ul className="space-y-3 text-[15px] text-white/80">
+                {["Creative direction and concept development", "Scriptwriting and visual storytelling", "Professional cinematography", "Multi-camera production", "Commercial photography", "Studio and on-location production", "Professional lighting and audio", "Aerial cinematography", "AI-assisted content creation", "Advanced post-production"].map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h2 className="prod-section-heading mb-5">Who We Work With</h2>
+              <ul className="space-y-3 text-[15px] text-white/80">
+                {["Corporate brands", "Advertising and marketing agencies", "Retail and lifestyle brands", "Healthcare institutions", "Hospitality brands", "Educational institutions", "Event organisers", "Content creators", "Entrepreneurs"].map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="ip-section prod-section" aria-labelledby="prod-why-heading">
+        <div className="prod-container">
+          <Reveal><h2 id="prod-why-heading" className="prod-section-heading mb-8">Why Creatox Productions?</h2></Reveal>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ["Creativity Meets Technology", "We combine creative storytelling with modern production techniques."],
+              ["End-to-End Production", "From concept development to final delivery, we bring every stage of production together."],
+              ["Professional Visual Standards", "We focus on quality, composition, storytelling and attention to detail."],
+              ["Brand-Focused Storytelling", "Every production is developed with your brand identity, audience and communication objectives in mind."],
+              ["Versatile Production Capabilities", "From short-form digital content to corporate films and large-scale commercial productions."],
+              ["Collaborative Approach", "We work closely with brands, agencies and creative partners to bring ideas to life."]
+            ].map(([title, description]) => (
+              <Reveal key={title}><article className="prod-ecosystem-card rounded-2xl border border-white/10 p-6">
+                <h3 className="text-lg font-semibold">{title}</h3>
+                <p className="mt-3 text-[15px] text-white/75">{description}</p>
+              </article></Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="production-showreel" className="ip-section prod-section" aria-labelledby="prod-showreel-heading">
+        <div className="prod-container">
+          <Reveal>
+            <span className="prod-kicker">Our Showreel</span>
+            <h2 id="prod-showreel-heading" className="prod-section-heading mt-3">Every Frame Has a Purpose.</h2>
+            <p className="my-5 text-[15px] text-white/80">Explore our creative productions, commercial films, corporate stories, photography and digital content.</p>
+            <video id="production-showreel-video" className="w-full rounded-2xl" src="/videos/creatox-agency-film-web.mp4" controls playsInline preload="none" poster="/images/agency-film-poster.webp" aria-label="Creatox showreel" />
+            <h3 className="prod-section-heading mt-10">Have a Story to Tell?</h3>
+            <p className="my-5 max-w-2xl text-[15px] text-white/80">A powerful idea deserves an equally powerful visual experience. Whether you are planning a commercial, corporate film, brand campaign or creative content series, we are ready to bring your vision to life.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link className="prod-btn-primary rounded-full bg-[#DC2626] px-6 py-3 text-white" href="/contact-us/">Start Your Production</Link>
+              <Link className="rounded-full border border-white/20 px-6 py-3" href="/projects/">Explore Our Portfolio</Link>
+              <Link className="rounded-full border border-white/20 px-6 py-3" href="/contact-us/">Discuss Your Project</Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 

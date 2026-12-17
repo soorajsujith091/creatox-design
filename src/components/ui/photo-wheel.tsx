@@ -4,9 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { PageImage } from "@/components/cms/PageContent";
 
-type WheelPhoto = { image: string; title: string; slug: string; contain: boolean };
+type WheelPhoto = { image: string; title: string; slug: string; contain: boolean; href?: string; imageClassName?: string };
 
 const rings = [
   { className: "block sm:hidden", size: 44, radius: 150, x: 50, count: 19, pad: 30 },
@@ -14,8 +15,9 @@ const rings = [
   { className: "hidden lg:block", size: 19.5, radius: 103, x: 20, count: 29, pad: 8 },
 ];
 
-export function PhotoWheel({ items, children }: { items: WheelPhoto[]; children: ReactNode }) {
+export function PhotoWheel({ items, children, gallery = false, showArrows = false }: { items: WheelPhoto[]; children: ReactNode; gallery?: boolean; showArrows?: boolean }) {
   const frame = useRef<HTMLDivElement>(null);
+  const step = useRef<(direction: number) => void>(() => {});
   const pause = useRef(false);
   const [paused, setPaused] = useState(false);
 
@@ -82,6 +84,12 @@ export function PhotoWheel({ items, children }: { items: WheelPhoto[]; children:
       }
     };
 
+    step.current = (direction) => {
+      const activeRing = window.innerWidth < 640 ? rings[0] : window.innerWidth < 1024 ? rings[1] : rings[2];
+      const distance = 2 * Math.PI * box.clientWidth * activeRing.radius / 100 / activeRing.count;
+      push(direction * distance);
+    };
+
     const onWheel = (event: WheelEvent) => {
       if (!event.shiftKey && Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
       event.preventDefault();
@@ -105,6 +113,7 @@ export function PhotoWheel({ items, children }: { items: WheelPhoto[]; children:
     box.addEventListener("pointerup", onPointerEnd);
     box.addEventListener("pointercancel", onPointerEnd);
     return () => {
+      step.current = () => {};
       gsap.ticker.remove(tick);
       observer.disconnect();
       context.revert();
@@ -120,7 +129,20 @@ export function PhotoWheel({ items, children }: { items: WheelPhoto[]; children:
 
   return (
     <div ref={frame} className="service-photo-wheel">
-      {children}
+      {gallery || showArrows ? (
+        <header className="service-works-header">
+          {children}
+          {items.length > 1 && (
+            <div className="case-gallery-arrows" role="group" aria-label="Gallery navigation">
+              <button type="button" aria-label="Previous image" onClick={() => step.current(-1)}><ArrowLeft size={16} aria-hidden="true" /></button>
+              <button type="button" aria-label="Next image" onClick={() => step.current(1)}><ArrowRight size={16} aria-hidden="true" /></button>
+            </div>
+          )}
+          <ul className="sr-only">
+            {items.map((item, index) => <li key={index}>{item.title}</li>)}
+          </ul>
+        </header>
+      ) : children}
       {items.length > 0 && rings.map(ring => (
         <div key={ring.radius} aria-hidden="true" className={`pointer-events-none absolute inset-0 ${ring.className}`}>
           <div data-wheel={ring.radius} className="absolute" style={{ left: `${ring.x}cqw`, bottom: `calc(${ring.pad}svh + ${ring.size / 2 + ring.radius}cqw)` }}>
@@ -129,9 +151,15 @@ export function PhotoWheel({ items, children }: { items: WheelPhoto[]; children:
               const angle = -(index * 360) / ring.count;
               return (
                 <div key={index} className="absolute left-0 top-0 aspect-square origin-top-left" style={{ width: `${ring.size}cqw`, transform: `rotate(${angle}deg) translateY(${ring.radius}cqw) translate(-50%, -50%)` }}>
-                  <Link href={`/works/${project.slug}/`} tabIndex={-1} data-wheel-photo className="pointer-events-auto relative block size-full overflow-hidden bg-white/5">
-                    <Image src={project.image} alt="" fill draggable={false} sizes="(max-width: 639px) 44vw, (max-width: 1023px) 28vw, 20vw" unoptimized={project.image.startsWith("https://")} className={project.contain ? "bg-white object-contain p-6" : "object-cover"} />
-                  </Link>
+                  {gallery ? (
+                    <div data-wheel-photo className="pointer-events-auto relative block size-full overflow-hidden">
+                      <PageImage field="748fdfbe0_4" section="page content" src={project.image} alt={project.title} fill draggable={false} sizes="(max-width: 639px) 44vw, (max-width: 1023px) 28vw, 20vw" unoptimized={project.image.startsWith("https://")} className="object-contain" />
+                    </div>
+                  ) : (
+                    <Link href={project.href ?? `/works/${project.slug}/`} tabIndex={-1} data-wheel-photo className={`pointer-events-auto relative block size-full overflow-hidden ${project.imageClassName ? "bg-transparent" : "bg-white/5"}`}>
+                      <Image src={project.image} alt="" fill draggable={false} sizes="(max-width: 639px) 44vw, (max-width: 1023px) 28vw, 20vw" unoptimized={project.image.startsWith("https://")} className={project.imageClassName ?? (project.contain ? "bg-white object-contain p-6" : "object-cover")} />
+                    </Link>
+                  )}
                 </div>
               );
             })}

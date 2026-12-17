@@ -2773,6 +2773,19 @@ body:has(.inner-site)>nav {
   filter: contrast(1.08) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
 }
 
+.client-sunitha-logo {
+  display: block;
+  height: clamp(60px, 6vw, 84px);
+  aspect-ratio: 115 / 122;
+  background-image: url('/images/sunitha-furniture-exchange-1.jpg');
+  background-size: 667.83% auto;
+  background-position: 4.59% 98.12%;
+  background-repeat: no-repeat;
+  transition: transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+
+.ip-client-grid div:hover .client-sunitha-logo { transform: scale(1.07); }
+
 @media (max-width: 1200px) {
   .ip-client-grid {
     grid-template-columns: repeat(4, 1fr);

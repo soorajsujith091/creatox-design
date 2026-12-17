@@ -40,7 +40,7 @@ const heroSlotKeys: Record<string, string> = {
   "ERP & Business Automation": "hero_erp",
 };
 
-export function PageHero({ eyebrow, title, description, image, backdrop, action, compact = false, className = "", hideEyebrow = false }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; compact?: boolean; className?: string; hideEyebrow?: boolean }) {
+export function PageHero({ eyebrow, title, description, image, backdrop, action, compact = false, className = "", hideEyebrow = false, serviceBreadcrumb = false }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; compact?: boolean; className?: string; hideEyebrow?: boolean; serviceBreadcrumb?: boolean }) {
   const customHeroImages: Record<string, string> = {
     "CRM Solutions": "/images/creatox-crm-solutions-hero.jpg",
     "ERP & Business Automation": "/images/creatox-erp-voxel-hero.jpg",
@@ -64,7 +64,12 @@ export function PageHero({ eyebrow, title, description, image, backdrop, action,
         <PageImage field="35bbb6e58_15" section="shell" src={background} alt="" fill priority sizes="100vw" unoptimized={background.endsWith(".svg") || background.startsWith("https://")} />
       ))}
     </div>
-    <nav className="ip-breadcrumb site-breadcrumb" aria-label="Breadcrumb"><PageLink field="35bbb6e58_16" section="shell" href="/"><PageText field="35bbb6e58_17" section="shell" label="Text">{"Home"}</PageText></PageLink><ArrowRight size={12} aria-hidden="true" /><span aria-current="page"><PageText field="35bbb6e58_18" section="shell" label="Text">{eyebrow}</PageText></span></nav>
+    <nav className="ip-breadcrumb site-breadcrumb" aria-label="Breadcrumb">
+      <PageLink field="35bbb6e58_16" section="shell" href="/"><PageText field="35bbb6e58_17" section="shell" label="Text">{"Home"}</PageText></PageLink>
+      <ArrowRight size={12} aria-hidden="true" />
+      {serviceBreadcrumb && <><PageLink field="service-breadcrumb-link" section="shell" href="/services/">Services</PageLink><ArrowRight size={12} aria-hidden="true" /></>}
+      <span aria-current="page"><PageText field="35bbb6e58_18" section="shell" label="Text">{eyebrow}</PageText></span>
+    </nav>
     <Reveal>{!hideEyebrow && <span className="ip-eyebrow"><PageText field="35bbb6e58_20" section="shell" label="Text">{eyebrow}</PageText></span>}<h1><PageText field="35bbb6e58_22" section="shell" label="Heading">{title}</PageText></h1><p className="ip-lead"><PageText field="35bbb6e58_23" section="shell" label="Text">{description}</PageText></p>{action}</Reveal>
   </section>;
 }

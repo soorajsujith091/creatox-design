@@ -10,6 +10,7 @@
 .cx-liquid-submenu{display:flex;flex-direction:column;padding:4px 0 10px 12px;border-left:1px solid #ffffff30}
 .cx-liquid-submenu>a{display:block;padding:10px 8px;min-height:44px;font-size:13px;color:#ddd}
 .cx-liquid-links a:hover,.cx-liquid-links [aria-current=page],.cx-liquid-links summary:hover{color:#ff8ba1}
+.cx-liquid-links>a[href="/prime/"]{color:#e9c98d}
 .cx-liquid-menu :is(a,button,summary):focus-visible{outline:2px solid #ff8ba1;outline-offset:-2px}
 .cx-liquid-label>span{display:flex}
 .cx-liquid-char{display:inline-block;height:1.15em;overflow:hidden}

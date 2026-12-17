@@ -27,7 +27,7 @@ import { companyInfo } from "@/data/stats";
 import { ProjectEditorialShowcase } from "./ProjectEditorialShowcase";
 import { StickyCardStack, StackCardItem } from "./StickyCardStack";
 import { LifeEditorial } from "./life-editorial";
-import { CaseStudies3DRotatingCarousel } from "./CaseStudies3DRotatingCarousel";
+import { SelectedWorkScroll } from "../ui/selected-work-scroll";
 import { CaseStudiesHero } from "./case-studies-hero";
 import { ContactGlobe } from "@/components/ui/contact-globe";
 import { CmsImage } from "@/components/CmsImage";
@@ -162,6 +162,7 @@ export function ServicePage({ slug }: { slug: string }) {
     <>
       <PageHero
         eyebrow={service.title}
+        serviceBreadcrumb
         hideEyebrow
         title={service.title}
         description={service.description}
@@ -295,9 +296,22 @@ export function AboutPage() {
 }
 export function ClientsPage() {
   const source = sourcePages.find(page => page.slug === "our-clients")!;
+  const topClients = [
+    { image: "/images/client-logo-bodhys.png", name: "Bodhis Salon" },
+    { image: "/images/client-logo-fathima-hospital.png", name: "Fathima Hospital" },
+    { image: "/images/client-logo-amana-toyota.png", name: "Amana Toyota" },
+  ];
+  const remainingLogos = source.images.filter(image => image !== "/images/client-logo-v-circle.png" && !topClients.some(client => client.image === image));
   return <>
     <ClientsLogoHero title={companyPages["our-clients"].title} description={companyPages["our-clients"].description} />
-    <section id="client-brands" className="ip-section"><SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." /><div className="ip-client-grid">{source.images.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}</div></section>
+    <section id="client-brands" className="ip-section">
+      <SectionIntro label="Brands we’ve worked with" title="Trust is our favourite starting point." />
+      <div className="ip-client-grid">
+        <div><span className="client-sunitha-logo" role="img" aria-label="Sunitha Furniture" /></div>
+        {topClients.map(client => <div key={client.image}><PageImage field="748fdfbe0_30" section="page content" src={client.image} alt={client.name} width={180} height={90} unoptimized /></div>)}
+        {remainingLogos.map((image, index) => <div key={image}><PageImage field="748fdfbe0_30" section="page content" src={image} alt={`Client brand ${index + 1}`} width={180} height={90} unoptimized /></div>)}
+      </div>
+    </section>
     <section className="ip-section"><SectionIntro label="The work behind the relationships" title="See what we make together." /><MagneticLink href="/case-studies/">Explore case studies</MagneticLink></section>
   </>;
 }
@@ -397,11 +411,30 @@ const excludedWorksSlugs = new Set([
   "sunitha-furniture-social-media-marketing",
 ]);
 
-const excludedCaseStudySlugs = new Set([
-  "renovearth",
-  "sdh-interiors",
-  "kannur-botanical-identity",
-]);
+const caseStudyOrder = [
+  "sunitha-furniture-social-media-marketing",
+  "amana-toyota-digital-marketing-case-study",
+  "kamath-ceramics",
+  "fathima-hospital",
+  "bodhis-salon-social-media-marketing",
+  "nile-food-products",
+  "fizzy-ice-creams",
+  "sheetal-refrigeration-social-media-marketing",
+  "hotel-grand-benale-website-launch-campaign",
+  "green-trail-holidays-social-media-marketing",
+  "secura-greensmart-digital-marketing",
+  "best-western-plus",
+  "dubai-corporate-games",
+  "kvn-farm-rich-website-development",
+  "best-western-premier",
+  "misty-lounge-resort-branding-website",
+  "pack-n-fresh-website-development",
+  "humble-jo",
+  "canice-branding-digital-marketing-case-study",
+  "desham-brings",
+  "edusia",
+  "pink-papilio",
+];
 
 const worksMosaicCovers: Record<string, string> = {
   edusia: "/images/edusia-works-cover.jpg",
@@ -421,8 +454,9 @@ const worksWorkflowCovers: Record<string, string> = {
 export function WorkPage({ cases = false }: { cases?: boolean }) {
   const allProjects = getProjects();
   const info = companyPages[cases ? "case-studies" : "projects"];
-  const caseStudies = cases ? allProjects
-    .filter(project => !excludedCaseStudySlugs.has(project.slug))
+  const caseStudies = cases ? caseStudyOrder
+    .map(slug => allProjects.find(project => project.slug === slug))
+    .filter((project): project is (typeof allProjects)[number] => Boolean(project))
     .map(project => ({ ...project, href: `/portfolio/${project.slug}/` })) : [];
   const allWorkflowItems = allProjects
     .filter(project => !excludedWorksSlugs.has(project.slug))
@@ -437,12 +471,12 @@ export function WorkPage({ cases = false }: { cases?: boolean }) {
             : project.slug === "nile-food-products"
               ? ["/images/nile-food-products-cover.jpg", "/images/nile-chappathi.jpg", "/images/nile-puttupodi.jpg"]
               : project.slug === "best-western-plus"
-                ? [
+                ? Array.from(new Set([
                   ...(project.gallery || []),
                   "/images/best-western-plus-birthday-flyer.jpg",
                   "/images/best-western-plus-keto-bowl.jpg",
                   "/images/best-western-plus-web-graphic-card.jpg",
-                ]
+                ]))
                 : project.gallery,
       href: `/works/${project.slug}/`,
     }));
@@ -462,7 +496,25 @@ export function WorkPage({ cases = false }: { cases?: boolean }) {
         <WorksLampHero title={info.title} description={info.description} />
       )}
       {cases ? (
-        <CaseStudies3DRotatingCarousel items={caseStudies} />
+        <SelectedWorkScroll
+          projects={caseStudies.map(project => ({
+            title: project.title,
+            role: project.tags?.join(" · "),
+            description: project.description,
+            image: project.image,
+            alt: project.title,
+            href: project.href,
+          }))}
+          heading="Case / studies"
+          kicker="Creatox Case Studies"
+          ctaLabel="All works"
+          ctaHref="/projects/"
+          backgroundColor="#080608"
+          inkColor="#ffffff"
+          accentColor="#ff454b"
+          fontFamily="var(--font-body), sans-serif"
+          titleWeight={500}
+        />
       ) : (
         <WorksWorkflowShowcase projects={allWorkflowItems} />
       )}
@@ -479,8 +531,7 @@ export function ProjectPage({ slug }: { slug: string }) {
         : project.image;
   return (
     <>
-      <PageHero eyebrow="Case study" title={project.title} description={project.description} image={heroImage} imageAlt={`${project.title} project by Creatox`} />
-      <ProjectEditorialShowcase project={project} />
+      <ProjectEditorialShowcase project={project} heroImage={heroImage} />
     </>
   );
 }

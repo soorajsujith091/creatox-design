@@ -14,6 +14,7 @@ export function DesignExperienceHero({
 }) {
   return (
     <PageHero
+      serviceBreadcrumb
       hideEyebrow
       eyebrow={title}
       title={title}

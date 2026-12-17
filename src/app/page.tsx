@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ReferenceHome } from "@/components/sections/ReferenceHome";
 import { HomeVideoHero } from "@/components/sections/HomeVideoHero";
+import { Anniversary } from "@/components/sections/Anniversary";
+import { PrimeIntro } from "@/components/sections/PrimeIntro";
 import { ThreePillars } from "@/components/sections/ThreePillars";
 import { ServicesAccordion } from "@/components/sections/ServicesAccordion";
 import { SelectedCreatoxWork } from "@/components/sections/SelectedCreatoxWork";
@@ -93,9 +95,11 @@ export default function Home() {
       <AgencyFilm />
       <div id="services" className="services-brands-stack">
         <ServicesAccordion />
+        <Anniversary />
         <BrandsWorkedWith />
       </div>
       <SelectedCreatoxWork projects={featuredProjects} />
+      <PrimeIntro />
       <ProjectImageMarquee />
       <div id="about"><OurStory /></div>
       <CinematicHero aria-label="PODE CUBE, our content production studio" />

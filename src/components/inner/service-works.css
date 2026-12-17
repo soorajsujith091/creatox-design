@@ -60,6 +60,11 @@
   color: var(--color-red);
 }
 
+.case-gallery-arrows { display: flex; gap: 8px; margin-top: 18px; pointer-events: auto; }
+.case-gallery-arrows button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ffffff29; background: #ffffff0a; color: #fff; transition: background .25s ease, border-color .25s ease; }
+.case-gallery-arrows button:hover { border-color: #ff555a; background: #dc0208; }
+.case-gallery-arrows button:focus-visible { outline: 2px solid #ff555a; outline-offset: 3px; }
+
 .service-photo-wheel-pause {
   position: absolute;
   z-index: 2;

@@ -2,9 +2,10 @@
   position: relative;
   isolation: isolate;
   background:
+    linear-gradient(to bottom, transparent 55%, #080608 100%),
     radial-gradient(ellipse at 18% 70%, #4e102563, transparent 62%),
     radial-gradient(ellipse at 89% 18%, #65142a5c, transparent 58%),
-    #0b080c;
+    #080608;
   color: #fff;
 }
 

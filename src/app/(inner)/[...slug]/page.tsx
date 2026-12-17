@@ -10,6 +10,8 @@ import { ProductionsShowcase } from "@/components/inner/ProductionsShowcase";
 import { BrandingShowcase } from "@/components/inner/BrandingShowcase";
 import { DesignExperienceHero } from "@/components/inner/design-experience-hero";
 import { ServiceWorks } from "@/components/inner/ServiceWorks";
+import { PrimePage } from "@/components/inner/PrimePage";
+import { ProductionLensHero } from "@/components/ui/aperture-scroll-driven-3d-lens";
 import { aliases, allPaths, companyPages, getProjects, innerServices, JsonLd, pageMetadata, siteUrl } from "@/lib/inner-content";
 
 const erpLayoutServiceSlugs = new Set([
@@ -54,6 +56,7 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     content = (
       <>
         <PageHero
+          serviceBreadcrumb
           hideEyebrow
           eyebrow={matched.title}
           title={matched.title}
@@ -82,11 +85,7 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     const otherServices = innerServices.filter(s => s.slug !== "productions");
     content = (
       <>
-        <DesignExperienceHero
-          title={prodService.title}
-          description={prodService.description}
-          capabilitiesId="prod-capabilities-heading"
-        />
+        <ProductionLensHero title={prodService.title} description={prodService.description} />
         <ProductionsShowcase service={prodService} otherServices={otherServices} />
       </>
     );
@@ -106,6 +105,7 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
   } else if(path.startsWith("service/")) content=<ServicePage slug={params.slug[1]}/>;
   else if(path.startsWith("portfolio/")) content=<ProjectPage slug={params.slug[1]}/>;
   else switch(path) {
+    case "prime":content=<PrimePage/>;break;
     case "about-us":content=<AboutPage/>;break;
     case "services":content=<ServicesPage/>;break;
     case "our-clients":content=<ClientsPage/>;break;
@@ -153,7 +153,7 @@ export default function InnerPage({ params }: { params: { slug: string[] } }) {
     creator: { "@type": "Organization", name: "Creatox Designs", url: `${siteUrl}/` },
   } : null;
   return <>
-    <JsonLd value={{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:`${siteUrl}/`},{"@type":"ListItem",position:2,name:label,item:`${siteUrl}/${path}/`}]}}/>
+    <JsonLd value={{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:`${siteUrl}/`},...(matchedProject ? [{"@type":"ListItem",position:2,name:"Case studies",item:`${siteUrl}/case-studies/`}] : matchedService ? [{"@type":"ListItem",position:2,name:"Services",item:`${siteUrl}/services/`}] : []),{"@type":"ListItem",position:matchedProject || matchedService ? 3 : 2,name:matchedProject?.title || matchedService?.title || label,item:`${siteUrl}/${path}/`}]}}/>
     {serviceSchema && <JsonLd value={serviceSchema} />}
     {faqSchema && <JsonLd value={faqSchema} />}
     {projectSchema && <JsonLd value={projectSchema} />}
