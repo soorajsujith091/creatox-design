@@ -1,0 +1,30 @@
+.website-works {
+  padding: clamp(56px, 8vw, 110px) var(--page-gutter);
+  background: #080608;
+}
+.website-works .service-works-header { padding: 0; margin-bottom: 38px; }
+.website-deck { list-style: none; margin: 0 auto; padding: 0; max-width: min(1440px, calc(68svh * 16 / 9 + 2px)); }
+.website-deck-item { position: sticky; top: clamp(72px, 12svh, 140px); margin-bottom: clamp(40px, 12svh, 140px); perspective: 1400px; }
+.website-deck-item:last-child { margin-bottom: 0; }
+.website-deck-card { position: relative; isolation: isolate; border-radius: 20px; background: #121012; border: 1px solid #ffffff20; overflow: hidden; box-shadow: 0 24px 80px #000a; transform-origin: center bottom; }
+.website-deck-image { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.website-deck-image img { object-fit: contain; }
+.website-deck-visit { position: absolute; bottom: 0; right: 0; display: flex; align-items: center; gap: 20px; background: #080608; border-radius: 20px 0 0 0; padding: 16px 20px; max-width: 85%; }
+.website-deck-copy { display: grid; gap: 4px; min-width: 0; }
+.website-deck-copy strong { font: 600 clamp(16px, 1.5vw, 22px)/1.2 var(--font-body), sans-serif; }
+.website-deck-copy > span { font-size: 12px; color: #ccc; overflow-wrap: anywhere; }
+.website-deck-arrow { flex: 0 0 42px; height: 42px; display: grid; place-items: center; background: #dc0208; border-radius: 50%; color: white; transition: transform .3s ease, background .3s ease; }
+.website-deck-visit:hover .website-deck-arrow { transform: rotate(8deg); background: #ff3038; }
+.website-deck-count { position: absolute; top: 14px; left: 14px; background: #080608da; padding: 6px 10px; border-radius: 20px; font-size: 11px; color: #fff; }
+.website-deck-visit:focus-visible { outline: 2px solid #ff777d; outline-offset: -3px; }
+.website-deck-item:focus-within { z-index: 20 !important; }
+@media (max-width: 767px) {
+  .website-deck-item { top: 80px; margin-bottom: 40px; }
+  .website-deck-card { border-radius: 12px; }
+  .website-deck-visit { position: relative; max-width: none; border-radius: 0; padding: 12px 56px 12px 12px; justify-content: space-between; gap: 10px; }
+  .website-deck-arrow { flex-basis: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .website-deck-item { position: relative; top: auto; }
+  .website-deck-card { transform: none !important; filter: none !important; }
+}

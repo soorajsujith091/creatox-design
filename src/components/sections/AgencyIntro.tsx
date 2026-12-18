@@ -12,22 +12,7 @@ import dynamic from "next/dynamic";
 const BrandPerspectiveMarquee = dynamic(() => import("@/components/ui/brand-perspective-marquee").then(module => module.BrandPerspectiveMarquee), { ssr: false });
 import "./agency-intro.css";
 
-const homeBrandLogos = [
-  { name: "Dubai Corporate Games", file: "client-logo-dcg-runner.png" },
-  { name: "Fathima Hospital", file: "client-logo-fathima-hospital.png" },
-  { name: "KVN Farm Rich", file: "client-logo-kvn-farm-rich.png" },
-  { name: "Secura Green Smart", file: "client-logo-secura-green-smart.png" },
-  { name: "Dubai Corporate Games", file: "client-logo-dubai-corporate-games-shutter.png" },
-  { name: "Amana Toyota Kannur", file: "client-logo-amana-toyota.png" },
-  { name: "Fizzy", file: "client-logo-fizzy.png" },
-  { name: "Natural Look Collections", file: "client-logo-natural-look-collections.png" },
-  { name: "Sheetal Refrigeration", file: "client-logo-sheetal-refrigeration.png" },
-  { name: "Best Western Plus", file: "client-logo-best-western-plus.png" },
-  { name: "Humble Jo Ice Cream", file: "client-logo-humble-jo.png" },
-  { name: "Nile Food Products", file: "client-logo-nile-food-products.png" },
-  { name: "SR Engineers & Consultants", file: "client-logo-sr-engineers.png" },
-  { name: "Bodhys", file: "client-logo-bodhys.png" },
-];
+import { topClientLogos as homeBrandLogos } from "@/data/top-client-logos";
 
 export function AgencyIntro() {
   const reduced = useReducedMotion();
@@ -80,7 +65,7 @@ export function AgencyIntro() {
   </section>;
 }
 
-export function BrandsWorkedWith({ items = homeBrandLogos }: { items?: { name: string; file: string }[] } = {}) {
+export function BrandsWorkedWith({ items = homeBrandLogos }: { items?: { name: string; file?: string; sunitha?: boolean }[] } = {}) {
   return <section className="agency-intro agency-intro-brands" aria-label="Brands we've worked with">
     <div className="agency-intro-partners" aria-label="Brands in our portfolio">
       <span className="agency-intro-label"><PageText field="a6a1a56bc_9" section="Agency Intro" label="Text">{"BRANDS WE’VE WORKED WITH"}</PageText></span>

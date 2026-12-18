@@ -9,11 +9,12 @@ import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Crown, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Phone } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { innerServices } from "@/data/inner-services";
 import { MenuToggleIcon } from "./menu-toggle-icon";
 import FloatingMenu from "./liquid-morph-floating-menu";
+import { PrimeMedallion } from "./PrimeMedallion";
 import "./site-navigation.css";
 
 const about = [
@@ -457,7 +458,7 @@ export function SiteNavigation() {
     </nav>
     <div className="cx-header-actions">
       <PageLink field="234318f05_7" section="site navigation" href="/prime/" prefetch={false} className="cx-nav-prime" aria-label="Creatox Prime" aria-current={active("/prime/") ? "page" : undefined}>
-        <Crown className="cx-prime-crown" size={22} aria-hidden="true" /><span><PageText field="234318f05_8" section="site navigation" label="Text">Prime</PageText></span>
+        <PrimeMedallion /><span><PageText field="234318f05_8" section="site navigation" label="Text">Prime</PageText></span>
       </PageLink>
       <div className="cx-nav-phone-wrap">
         <PageAnchor

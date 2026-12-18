@@ -35,7 +35,7 @@ function EventImage({ item }: { item: TimelineItem }) {
         className="event-timeline-image"
         style={{ width: "fit-content", maxHeight: "420px", margin: "0 auto", background: "transparent", border: "none" }}
       >
-        <video src={visible ? item.video : undefined} autoPlay={visible && !reduced} muted loop playsInline controls preload="none" width={360} height={640} className="h-full max-h-[420px] w-auto object-contain block" />
+        <video src={visible ? item.video : undefined} poster={item.image} aria-label={item.title + " highlights video"} autoPlay={visible && !reduced} muted loop playsInline controls preload="none" width={360} height={640} className="h-full max-h-[420px] w-auto max-w-full object-contain block" />
       </div>
     );
   }

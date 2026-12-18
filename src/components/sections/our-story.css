@@ -351,29 +351,17 @@
 }
 
 .our-story-team-photo-wrap {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  order: 1;
+  flex: 1 0 auto;
+  aspect-ratio: 16 / 9;
+  margin: 8px -14px 0;
   overflow: hidden;
 }
 
 .our-story-team-photo-wrap img {
-  object-fit: cover;
-  object-position: center 25%;
-  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.our-story-team:hover .our-story-team-photo-wrap img {
-  transform: scale(1.04);
-}
-
-/* Dark gradient vignette over team photo */
-.our-story-team::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, transparent 45%, rgba(0, 0, 0, 0.85) 100%);
-  pointer-events: none;
-  z-index: 1;
+  object-fit: contain;
+  object-position: center;
 }
 
 /* Top Live Studio Badge on Card 3 */
@@ -421,6 +409,7 @@
 /* Bottom Caption Bar on Team Card */
 .our-story-team figcaption {
   position: relative;
+  order: 2;
   z-index: 2;
   display: flex;
   align-items: center;

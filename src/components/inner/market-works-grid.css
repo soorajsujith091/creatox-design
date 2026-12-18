@@ -1,0 +1,45 @@
+.market-works {
+  padding: var(--page-section-space) 0;
+  background: #080608;
+  color: #fff;
+}
+
+.market-works-inner { width: 100%; margin-inline: auto; }
+.market-works-header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: clamp(24px, 4vw, 48px); padding-inline: var(--page-gutter); }
+.market-works-header h2 { font: 500 clamp(32px, 4.6vw, 64px)/1 var(--font-heading), sans-serif; letter-spacing: -.04em; }
+.market-works-header p { color: #c6bec3; margin-top: 10px; font-size: 15px; }
+.market-works-all { display: inline-flex; align-items: center; gap: 7px; color: var(--color-red); font-size: 14px; white-space: nowrap; }
+
+.market-works-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
+}
+
+.market-works-cell { aspect-ratio: 1; min-width: 0; }
+.market-works-photo { position: relative; display: block; height: 100%; overflow: hidden; background: #191416; isolation: isolate; }
+.market-works-photo img { object-fit: cover; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.market-works-photo:hover img, .market-works-photo:focus-visible img { transform: scale(1.08); }
+.market-works-photo-label { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: end; gap: 5px; padding: 12px 8px 9px; font-size: 11px; line-height: 1.2; background: linear-gradient(transparent, #080608e6); color: #fff; opacity: 0; transition: opacity .25s ease; }
+.market-works-photo-label svg { flex: none; }
+.market-works-photo:hover .market-works-photo-label, .market-works-photo:focus-visible .market-works-photo-label { opacity: 1; }
+.market-works :is(a):focus-visible { outline: 2px solid #ff666b; outline-offset: 3px; }
+
+@media (max-width: 1024px) {
+  .market-works-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .market-works-header { align-items: start; }
+  .market-works-all { font-size: 12px; padding-top: 6px; }
+  .market-works-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .market-works-photo-label { display: none; }
+}
+
+@media (max-width: 360px) {
+  .market-works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .market-works-photo img, .market-works-photo-label { transition: none; }
+}

@@ -494,7 +494,7 @@ export default function Admin() {
         body: JSON.stringify({ testimonial: testimonialEditor })
       });
       setTestimonialEditor(null);
-      setNotice("Testimonial saved successfully.");
+      setNotice("Client story saved successfully.");
       await load();
     } catch (error) {
       setNotice((error as Error).message);
@@ -525,7 +525,7 @@ export default function Admin() {
   }
 
   async function deleteTestimonial(id: number) {
-    if (!confirm("Are you sure you want to delete this testimonial?")) return;
+    if (!confirm("Are you sure you want to delete this client story?")) return;
     setBusy(true);
     try {
       await api("testimonials", {
@@ -533,7 +533,7 @@ export default function Admin() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "delete", id })
       });
-      setNotice("Testimonial deleted.");
+      setNotice("Client story deleted.");
       await load();
     } catch (error) {
       setNotice((error as Error).message);
@@ -892,7 +892,7 @@ export default function Admin() {
             ["works", "Works", ImageIcon],
             ["campaigns", "Campaigns", FolderKanban],
             ["services", "Services", FolderKanban],
-            ["testimonials", "Client reviews", MessageSquareQuote],
+            ["testimonials", "Client stories", MessageSquareQuote],
             ["logos", "Client logos", Building2],
             ["team", "Team members", Users],
             ["posts", "Blog articles", FileText],
@@ -954,7 +954,7 @@ export default function Admin() {
                 : projectEditor
                 ? projectEditor.slug ? "Edit case study" : "Create new case study"
                 : testimonialEditor
-                  ? testimonialEditor.id ? "Edit client review" : "Add new client review"
+                  ? testimonialEditor.id ? "Edit client story" : "Add new client story"
                   : logoEditor
                     ? logoEditor.id ? "Edit client logo" : "Add new client logo"
                     : teamEditor
@@ -968,7 +968,7 @@ export default function Admin() {
                             works: "Works",
                             campaigns: "Campaigns",
                             services: "Services",
-                            testimonials: "Client video reviews",
+                            testimonials: "Client video stories",
                             logos: "Client & partner logos",
                             team: "Team members",
                             studio: "Studio & global contact info",
@@ -988,7 +988,7 @@ export default function Admin() {
                 : projectEditor
                 ? "Manage case studies, cover visuals, facts, and editorial gallery."
                 : testimonialEditor
-                  ? "Manage video testimonials shown on the homepage carousel."
+                  ? "Manage client stories shown on the homepage carousel."
                   : logoEditor
                     ? "Manage partner logos appearing on the homepage 3D marquee."
                     : teamEditor
@@ -1019,7 +1019,7 @@ export default function Admin() {
                 setTestimonialEditor({ id: 0, title: "", videoUrl: "" });
               }}
             >
-              <Plus size={18} /> New review
+              <Plus size={18} /> New story
             </button>
           )}
 
@@ -1128,7 +1128,7 @@ export default function Admin() {
                 <strong>{projects.length}</strong>
               </article>
               <article>
-                <span>Client reviews</span>
+                <span>Client stories</span>
                 <strong>{testimonials.length}</strong>
               </article>
               <article>
@@ -1858,7 +1858,7 @@ export default function Admin() {
                 className="cms-secondary"
                 onClick={() => setTestimonialEditor(null)}
               >
-                <ArrowLeft size={16} /> All testimonials
+                <ArrowLeft size={16} /> All client stories
               </button>
 
               <div style={{ marginTop: 24 }}>
@@ -1917,13 +1917,13 @@ export default function Admin() {
             <>
               <input
                 className="cms-search"
-                placeholder="Search testimonials by title…"
-                aria-label="Search testimonials"
+                placeholder="Search client stories by title…"
+                aria-label="Search client stories"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
               <div className="cms-row-header">
-                <span>Testimonial</span>
+                <span>Client story</span>
                 <span>Type</span>
                 <span>Action</span>
                 <span>Remove</span>
@@ -1953,7 +1953,7 @@ export default function Admin() {
                   </div>
                 ))}
               {!testimonials.length && (
-                <p className="cms-empty">No testimonials found. Click &quot;New review&quot; above to add one.</p>
+                <p className="cms-empty">No client stories found. Click &quot;New story&quot; above to add one.</p>
               )}
             </>
           )
@@ -2552,7 +2552,7 @@ export default function Admin() {
                       Studio Working Hours
                       <input
                         required
-                        value={studio.hours || "Monday–Saturday: 9:30 am – 6:00 pm IST"}
+                        value={studio.hours || "Monday–Saturday: 9:30 AM–6:00 PM IST"}
                         onChange={(e) => setStudio({ ...studio, hours: e.target.value })}
                       />
                       <small>Displayed on the contact page directory.</small>

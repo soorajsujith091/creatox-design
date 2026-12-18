@@ -135,7 +135,7 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
       { label: "Features", href: "#" },
       { label: "Benefits", href: "#" },
       { label: "Pricing", href: "#" },
-      { label: "Testimonials", href: "#" },
+      { label: "Client stories", href: "#" },
     ],
   },
   {

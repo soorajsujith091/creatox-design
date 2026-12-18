@@ -897,12 +897,12 @@ function createScene(canvas:HTMLCanvasElement){
     lens.group.position.set(0,0,-(parts[4].z+lens.units[4].position.z)*exit).applyQuaternion(lens.group.quaternion)
     const short=portrait&&h<=620
     const spread=portrait?Math.max(short?22.1:h<760?17.9:16.55,5.8/aspect):Math.max(5.8,11.77/aspect)
-    const home=portrait?Math.max(8.0,4.4/aspect):Math.max(3.78,6.19/aspect)
+    const home=portrait?Math.max(12.6,6.2/aspect):Math.max(4.6,6.7/aspect)
     const close=portrait?Math.max(short?12.6:8.65,3.7/aspect):Math.max(4.9,6.12/aspect)
     const size=lerp(lerp(home,spread,p),close,exit)
     const centerShift=1-(1-p)**2.4
     const cx=portrait?lerp(.511,short?.34:.5,exit):lerp(lerp(.681,.507,centerShift),.267,exit)
-    const cy=portrait?lerp(lerp(.63,short?.435:.458,p),short?.301:.269,exit):lerp(lerp(.488,.479,p),h<379?.418:.453,exit)
+    const cy=portrait?lerp(lerp(.70,.49,p),.30,exit):lerp(lerp(.55,.50,p),.43,exit)
     camera.fov=12.6-2.6*p*(1-exit)
     camera.position.z=size/(2*Math.tan(camera.fov*Math.PI/360))
     camera.setViewOffset(w,h,(.5-cx)*w,(.5-cy)*h,w,h)
@@ -1120,7 +1120,7 @@ function connect(root:HTMLElement,events:{
   function mountScroll(){
     // The same pin drives separation, iris reveal and the focus sweep.
     trigger=ScrollTrigger.create({
-      scroller,trigger:root,start:'top top',
+      scroller,trigger:root,start:()=> 'top+=' + Math.max(0,viewport.clientHeight-window.innerHeight) + ' top',
       end:()=>'+='+Math.max(1,root.offsetHeight-viewport.clientHeight),
       onUpdate:scrub,onRefresh:scrub
     })
@@ -1131,7 +1131,7 @@ function connect(root:HTMLElement,events:{
   }
   function measure(){
     width=viewport.clientWidth;height=viewport.clientHeight
-    portrait=width<=height
+    portrait=width<=767||width<=height
     viewport.dataset.portrait=String(portrait)
     invalidate()
   }
@@ -1371,9 +1371,11 @@ export function ProductionLensHero({ title, description }: { title: string; desc
           <h1 id="production-lens-title"><PageText field="35bbb6e58_22" section="shell" label="Heading">Stories Worth Telling. Visuals Worth Remembering.</PageText></h1>
           <p className="ap-description">Professional Films | Commercial Productions | Creative Content</p>
           <p className="ap-description"><PageText field="35bbb6e58_23" section="shell">{description}</PageText></p>
+          <div className="ap-overview-actions">
           <button className="ap-action" type="button" onClick={() => go(1)}><Layers size={18} aria-hidden="true" />Explore the lens</button>
           <Link className="ap-action" href="/contact-us/">Start Your Production</Link>
           <a className="ap-action" href="#production-showreel">Watch Our Showreel</a>
+          </div>
         </div>
 
         <div className="ap-breakdown" aria-hidden={chapter !== 1}>

@@ -8,6 +8,7 @@ export function WorksLampHero({ title, description }: { title: string; descripti
   return (
     <PageHero
       eyebrow="Selected work"
+      hideEyebrow
       title={title}
       description={description}
       className="ip-hero-works"

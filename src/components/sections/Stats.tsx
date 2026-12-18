@@ -5,6 +5,7 @@ import { PageAnchor } from "@/components/cms/PageContent";
 /* cms-page-fields */
 import { PageText, PageLink } from "@/components/cms/PageContent";
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
 import { ArrowUpRight } from "lucide-react";
@@ -42,6 +43,15 @@ export function Stats() {
         <h3><PageText field="f7f3e45a6_10" section="Stats" label="Heading">{"Let’s build"}</PageText><br /><PageText field="f7f3e45a6_11" section="Stats" label="Heading">{"your next chapter."}</PageText></h3><p className="achievement-detail"><PageText field="f7f3e45a6_12" section="Stats" label="Text">{"Bring your idea. We’ll bring the creative thinking to move it forward."}</PageText></p><PageAnchor field="anchor_31d99d111_1" section="Stats" href="#contact" className="achievement-start-link"><PageText field="f7f3e45a6_13" section="Stats" label="Text">{"Get started with us "}</PageText><ArrowUpRight size={18} aria-hidden="true" /></PageAnchor>
       </motion.article>
     </div>
-    <motion.ul initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={reveal} transition={transition} className="achievement-badges" aria-label="Partnerships and affiliations">{badges.map(badge => <li key={badge}><PageText field="f7f3e45a6_14" section="Stats" label="Text">{badge}</PageText></li>)}</motion.ul>
+    <motion.ul initial="hidden" whileInView="visible" viewport={{ once: true, amount: .2 }} variants={reveal} transition={transition} className="achievement-badges" aria-label="Partnerships and affiliations">
+      {badges.map(badge => (
+        <li key={badge.label} className="achievement-partner-badge">
+          <div className="achievement-partner-logo">
+            <Image src={badge.logo} alt={badge.alt} width={badge.width} height={badge.height} sizes="160px" />
+          </div>
+          <span><PageText field="f7f3e45a6_14" section="Stats" label="Text">{badge.label}</PageText></span>
+        </li>
+      ))}
+    </motion.ul>
   </section>;
 }

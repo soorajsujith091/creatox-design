@@ -3,14 +3,16 @@
 /* cms-page-fields */
 import { PageText } from "@/components/cms/PageContent";
 import DiagonalMarqueeCarousel from "@/components/ui/great-ui-diagonal-marquee-carousel";
-import { projects } from "@/data/projects";
-import { projectCoverImages } from "@/data/project-cover-images";
-
-const cards = projects.map(project => ({
-  id: project.id,
-  title: project.title,
-  url: projectCoverImages[project.id] ?? project.image,
-}));
+const cards = [
+  { id: "amana-toyota", title: "Amana Toyota", url: "/images/works/SELECTED%20CREATOX%20WORK1.jpeg" },
+  { id: "bodhis-salon", title: "Bodhis Salon", url: "/images/works/SELECTED%20CREATOX%20WORK2.jpeg" },
+  { id: "sunitha-furniture", title: "Sunitha Furniture", url: "/images/works/SELECTED%20CREATOX%20WORK3.jpeg" },
+  { id: "fathima-hospital", title: "Fathima Hospital", url: "/images/works/SELECTED%20CREATOX%20WORK4.jpeg" },
+  { id: "artboard-1", title: "Creatox creative artwork 1", url: "/images/works/Artboard-1-1.png" },
+  { id: "artboard-2", title: "Creatox creative artwork 2", url: "/images/works/Artboard-2.png" },
+  { id: "humble-jo-2", title: "Humble Jo packaging mockup", url: "/images/works/humble-jo-mock-file-02.jpg-1.png" },
+  { id: "humble-jo-3", title: "Humble Jo brand mockup", url: "/images/works/humble-jo-mock-file-03.jpg.jpeg" },
+];
 
 export function ProjectImageMarquee() {
   return (

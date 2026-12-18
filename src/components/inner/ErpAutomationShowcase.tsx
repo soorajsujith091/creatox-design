@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import type { InnerService } from "@/data/inner-services";
-import { SiriOrb } from "@/components/SiriOrb";
+import { TechnologyIconCloud } from "@/components/ui/technology-icon-cloud";
 import { BlockFeature } from "@/components/ui/block-feature";
 import { TechnologyStack } from "@/components/ui/technology-stack";
 import { Reveal } from "./interactions";
@@ -101,8 +101,8 @@ export function ErpAutomationShowcase({ service, otherServices }: ErpAutomationS
               </h2>
             </Reveal>
 
-            <div className="erp-process-orb" aria-hidden="true">
-              <SiriOrb size={116} state="thinking" speed={1.35} className="erp-siri-orb" />
+            <div className="erp-process-cloud" aria-hidden="true">
+              <TechnologyIconCloud />
             </div>
           </div>
 

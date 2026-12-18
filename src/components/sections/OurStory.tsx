@@ -154,7 +154,7 @@ export function OurStory() {
           <div className="our-story-team-photo-wrap">
             <CmsImage
               slot="our_story_team"
-              src="/images/creatox-team-full-studio.webp"
+              src="/images/team/creatox team image .jpg.jpeg"
               alt="Creatox Designs team together at the Kannur office"
               fill
               sizes="(max-width: 767px) 100vw, 42vw"

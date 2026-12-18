@@ -112,18 +112,18 @@ export function Testimonials() {
           variants={{ hidden: {}, visible: { transition: { staggerChildren: reduced ? 0 : 0.2 } } }}
         >
           <motion.span variants={reveal} transition={revealTransition} className="client-stories-eyebrow">
-            / CLIENT LOVE
+            / CLIENT STORIES
           </motion.span>
           <motion.h2 variants={reveal} transition={revealTransition} id="client-stories-title">
             Why do ambitious brands<br />
-            love working with <span><PageText field="cbea6cc4e_1" section="Testimonials" label="Text">{"Creatox?"}</PageText></span>
+            love working with <span><PageText field="cbea6cc4e_1" section="Client Stories" label="Text">{"Creatox?"}</PageText></span>
           </motion.h2>
           <motion.p variants={reveal} transition={revealTransition}>
             Real feedback. Shared ambition. Lasting relationships.
           </motion.p>
         </motion.header>
 
-        <div className="client-stories-carousel" role="region" aria-label="Client testimonials">
+        <div className="client-stories-carousel" role="region" aria-label="Client stories">
           <div className="client-stories-viewport" ref={viewportRef}>
             <div className="client-stories-track" ref={trackRef}>
               {testimonials.map((item, index) => {
@@ -175,16 +175,16 @@ export function Testimonials() {
                       <span className="client-story-shade" aria-hidden="true" />
                       <span className="client-story-top">
                         <span className="client-story-category">
-                          <PageText field="cbea6cc4e_2" section="Testimonials" label="Text">{"CLIENT TESTIMONIAL"}</PageText>
+                          <PageText field="cbea6cc4e_2" section="Client Stories" label="Text">{"CLIENT STORY"}</PageText>
                         </span>
                       </span>
                       <span className="client-story-bottom">
                         <span className="client-story-quote">
-                          <PageText field="cbea6cc4e_3" section="Testimonials" label="Text">{item.title}</PageText>
+                          <PageText field="cbea6cc4e_3" section="Client Stories" label="Text">{item.title}</PageText>
                         </span>
                         <span className="client-story-action">
                           <Play size={14} fill="currentColor" />{" "}
-                          <PageText field="cbea6cc4e_4" section="Testimonials" label="Text">{"Watch testimonial"}</PageText>
+                          <PageText field="cbea6cc4e_4" section="Client Stories" label="Text">{"Watch story"}</PageText>
                         </span>
                       </span>
                     </button>
@@ -229,14 +229,14 @@ export function Testimonials() {
             const modalEmbedUrl = getInstagramEmbedUrl(testimonials[story].videoUrl);
             return (
               <>
-                <button className="client-story-close" onClick={() => setStory(null)} aria-label="Close testimonial">
+                <button className="client-story-close" onClick={() => setStory(null)} aria-label="Close client story">
                   <X size={22} />
                 </button>
                 <span className="client-stories-eyebrow">
-                  <PageText field="cbea6cc4e_6" section="Testimonials" label="Text">{"/ CLIENT STORY"}</PageText>
+                  <PageText field="cbea6cc4e_6" section="Client Stories" label="Text">{"/ CLIENT STORY"}</PageText>
                 </span>
                 <h3>
-                  <PageText field="cbea6cc4e_7" section="Testimonials" label="Heading">{testimonials[story].title}</PageText>
+                  <PageText field="cbea6cc4e_7" section="Client Stories" label="Heading">{testimonials[story].title}</PageText>
                 </h3>
                 {modalEmbedUrl ? (
                   <iframe
@@ -259,8 +259,8 @@ export function Testimonials() {
                     aria-label={testimonials[story].title}
                   />
                 )}
-                <PageAnchor field="anchor_6875b4ef9_1" section="Testimonials" href="#contact" onClick={() => setStory(null)}>
-                  <PageText field="cbea6cc4e_8" section="Testimonials" label="Text">{"Start your project "}</PageText>
+                <PageAnchor field="anchor_6875b4ef9_1" section="Client Stories" href="#contact" onClick={() => setStory(null)}>
+                  <PageText field="cbea6cc4e_8" section="Client Stories" label="Text">{"Start your project "}</PageText>
                   <ArrowUpRight size={18} />
                 </PageAnchor>
               </>

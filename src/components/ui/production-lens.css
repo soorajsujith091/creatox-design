@@ -423,3 +423,136 @@
   .production-lens-track .ap-scene[data-portrait=true] .ap-examine h2 { font-size:17px; }
   .production-lens-track :is(.ap-examine p,.ap-setting p,.ap-scroll,.ap-photo figcaption) { font-size:11px; }
 }
+/* Reserve space for the shared navigation, chapter controls, and content. */
+.production-lens-track {
+  --lens-height: max(680px,100svh);
+  height:calc(420svh + max(0px,680px - 100svh));
+}
+.production-lens-track .ap-scene {
+  height:var(--lens-height);
+  top:min(0px,calc(100svh - var(--lens-height)));
+}
+.production-lens-track .ap-chapter-header {
+  top:clamp(100px,12svh,132px);
+}
+.production-lens-track .ap-copy {
+  top:calc(clamp(100px,12svh,132px) + 65px);
+  left:var(--gutter);
+  width:min(39%,570px);
+  transform:translateX(calc(-8% + 8% * var(--home)));
+}
+.production-lens-track .ap-copy h1 {
+  font-size:clamp(28px,min(3.15vw,5.6svh),52px);
+  margin:12px 0;
+}
+.production-lens-track .ap-description {
+  max-width:48ch;
+  margin-bottom:14px;
+}
+.production-lens-track .ap-overview-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.production-lens-track .ap-copy .ap-action {
+  margin:0;
+  height:40px;
+  padding-inline:14px;
+  white-space:nowrap;
+}
+.production-lens-track .ap-poster { top:55%; width:min(51vw,78svh); }
+.production-lens-track .ap-examine { bottom:calc(var(--space) + 65px); }
+@media (max-width:1100px) {
+  .production-lens-track .ap-chapter-header { top:82px; }
+  .production-lens-track .ap-copy { top:207px; }
+}
+@media (max-width:767px),(max-aspect-ratio:1/1) {
+  .production-lens-track {
+    --lens-height:max(860px,100svh);
+    height:calc(360svh + max(0px,860px - 100svh));
+  }
+  .production-lens-track .ap-chapter-header {
+    top:82px;
+    left:14px;
+    right:14px;
+    gap:6px;
+  }
+  .production-lens-track .ap-chapter-header .ap-breadcrumb {
+    flex-shrink:0;
+    font-size:10px;
+  }
+  .production-lens-track .ap-chapter-header .ap-spec { font-size:10px; }
+  .production-lens-track .ap-view-nav { gap:24px; }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-copy,
+  .production-lens-track .ap-copy {
+    top:174px;
+    left:5%;
+    right:5%;
+    width:90%;
+    text-align:center;
+    transform:none;
+  }
+  .production-lens-track .ap-copy .ap-overline {
+    display:flex;
+    justify-content:center;
+    font-size:10px;
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-copy h1,
+  .production-lens-track .ap-copy h1 {
+    font-size:clamp(23px,5.7vw,40px);
+    line-height:1.08;
+    margin:8px 0;
+  }
+  .production-lens-track .ap-description {
+    font-size:12px;
+    line-height:1.5;
+    max-width:54ch;
+    margin:0 auto 8px;
+  }
+  .production-lens-track .ap-overview-actions { justify-content:center; gap:6px; }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-copy .ap-action {
+    position:static;
+    transform:none;
+    height:34px;
+    padding-inline:10px;
+    margin:0;
+    font-size:11px;
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-poster,
+  .production-lens-track .ap-poster {
+    left:50%;
+    top:70%;
+    width:min(68vw,300px);
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-cells,
+  .production-lens-track .ap-scene[data-portrait=true] .ap-assembly { top:46%; width:min(130vw,545px); }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-iris {
+    top:30%;
+    left:50%;
+    width:min(42vw,175px);
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-setting {
+    top:41%;
+    height:auto;
+    width:min(82vw,350px);
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-setting output {
+    position:static;
+    transform:none;
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-setting .ap-dial { top:auto; margin-top:8px; }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-photo {
+    top:68%;
+    width:min(84vw,355px);
+  }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-photo figcaption { display:flex; }
+  .production-lens-track .ap-scene[data-portrait=true] .ap-examine {
+    bottom:calc(var(--mobile-dock-clearance,80px) + 54px);
+    width:min(88%,500px);
+  }
+}
+@media (max-width:360px) {
+  .production-lens-track .ap-chapter-header { left:8px; right:8px; }
+  .production-lens-track .ap-chapter-header .ap-breadcrumb { padding-inline:7px; gap:4px; }
+  .production-lens-track .ap-chapter-header .ap-spec { padding-inline:7px; }
+}

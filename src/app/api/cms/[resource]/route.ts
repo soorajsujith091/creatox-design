@@ -165,7 +165,7 @@ export async function GET(_: Request, { params }: { params: { resource: string }
       // Home & Global sections
       { key: "footer_banner", group: "Home & Global", label: "Footer CTA Banner", url: "/images/creatox-immersive-brand-studio-hero.png" },
       { key: "our_story", group: "Home & Global", label: "Home: Our Story Artwork", url: "/images/creatox-our-story.png" },
-      { key: "our_story_team", group: "Home & Global", label: "Home: Kannur Studio Team Photo", url: "/images/creatox-team-full-studio.webp" },
+      { key: "our_story_team", group: "Home & Global", label: "Home: Kannur Studio Team Photo", url: "/images/team/creatox team image .jpg.jpeg" },
       { key: "grand_malabar_expo", group: "Home & Global", label: "Home: Grand Malabar Expo Feature", url: "/images/expo-celebration-aaha-armaadam.webp" },
       { key: "malabar_jalolsavam", group: "Home & Global", label: "Home: Malabar Jalolsavam Feature", url: "/images/Creatox%20x%20jalolsavam%20copy.jpg.jpeg" },
 
@@ -185,7 +185,8 @@ export async function GET(_: Request, { params }: { params: { resource: string }
       { key: "hero_portfolio", group: "Page Heroes", label: "Portfolio Hero (/portfolio/)", url: "/images/Robotic%20Hands%20and%20Glowing%20Starburst%20Emblem.png" },
       { key: "hero_case_studies", group: "Page Heroes", label: "Case Studies Hero (/case-studies/)", url: "/images/creatox-case-studies-hero.jpg" },
       { key: "hero_clients", group: "Page Heroes", label: "Our Clients Hero (/our-clients/)", url: "/images/creatox-creative-studio-hero.png" },
-      { key: "hero_team_careers", group: "Page Heroes", label: "Our Team & Life at Creatox Hero", url: "/images/creatox-team-full-studio.webp" },
+      { key: "hero_our_team", group: "Page Heroes", label: "Our Team Hero (/our-team/)", url: "/images/team/creatox team image .jpg.jpeg" },
+      { key: "hero_team_careers", group: "Page Heroes", label: "Life at Creatox Hero", url: "/images/creatox-team-full-studio.webp" },
       { key: "hero_careers", group: "Page Heroes", label: "Careers Hero (/career/)", url: "/images/creatox-careers-studio.jpg" },
       { key: "hero_contact", group: "Page Heroes", label: "Contact Us Hero (/contact-us/)", url: "/images/creatox-contact-hero-eye.jpg" },
       { key: "hero_crm", group: "Page Heroes", label: "CRM Solutions Hero", url: "/images/creatox-crm-solutions-hero.jpg" },

@@ -1504,3 +1504,6 @@
 @media (max-width: 767px) {
   .cx-header-2 .cx-nav-prime { display: none; }
 }
+
+/* Premium medallion drawn with the gold coin's polished rim and raised sparkle. */
+.cx-header-2 .cx-nav-prime { padding:5px 13px 5px 5px; gap:7px; }

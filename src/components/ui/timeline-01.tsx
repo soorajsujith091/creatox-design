@@ -18,6 +18,7 @@ const timelineData: TimelineItem[] = [
     title: "MALABAR JALOLSAVAM", heading: "Making waves. Reaching millions.", date: "2026",
     description: "For Malabar Jalolsavam 2026, Creatox brought the excitement of the boat race to social media. Creative content and digital promotion helped Navodaya Mangalassery reach audiences far beyond the venue.",
     image: "/images/Creatox%20x%20jalolsavam%20copy.jpg.jpeg",
+    video: "/videos/navodaya-highlights-web.mp4",
     imageAlt: "Creatox campaign for Malabar Jalolsavam 2026, featuring snake boats and social media creatives",
     href: "/images/Creatox%20x%20jalolsavam%20copy.jpg.jpeg", linkLabel: "View the campaign",
     stats: [{ label: "Content views", value: "5M+" }, { label: "Malabar Jalolsavam", value: "2026" }],

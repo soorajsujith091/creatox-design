@@ -1,27 +1,27 @@
 [
   {
-    "id": 1,
-    "title": "Client Testimonial 01",
-    "videoUrl": "/videos/client-testimonial-01.mp4"
-  },
-  {
-    "id": 2,
-    "title": "Client Testimonial 02",
-    "videoUrl": "/videos/client-testimonial-02.mp4"
-  },
-  {
     "id": 3,
-    "title": "AK Testimonial",
+    "title": "AK Client Story",
     "videoUrl": "/videos/AK%20Testimonial%20Creatox%20video.mp4"
   },
   {
     "id": 4,
-    "title": "Creatox Testimonial",
+    "title": "Creatox Client Story",
     "videoUrl": "/videos/Creatox%20Testimonial1_1.mp4"
   },
   {
     "id": 5,
-    "title": "BNI Testimonial",
+    "title": "BNI Client Story",
     "videoUrl": "/videos/BNI%20Testimonial%202.mp4"
+  },
+  {
+    "id": 1,
+    "title": "Client Story 01",
+    "videoUrl": "/videos/client-testimonial-01.mp4"
+  },
+  {
+    "id": 2,
+    "title": "Client Story 02",
+    "videoUrl": "/videos/client-testimonial-02.mp4"
   }
 ]

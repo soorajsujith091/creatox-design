@@ -78,6 +78,8 @@
   box-shadow: 0 0 0 2px #ff788e30;
 }
 .cx-contact-hello-form .ip-form-note { color: #b9aab3; }
+.cx-contact-hello-form .ip-form label::first-letter,
+.cx-contact-hello-form .ip-form-note::first-letter { text-transform: uppercase; }
 .cx-contact-globe {
   position: relative;
   width: min(100%, 370px);

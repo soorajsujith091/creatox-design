@@ -1,4 +1,5 @@
 import studioData from "@/data/website/studio.json";
+import { innerServices } from "@/data/inner-services";
 
 export interface Stat {
   value: string;
@@ -34,10 +35,10 @@ export const stats: Stat[] = [
   },
 ];
 
-export const badges: string[] = [
-  "Official Social Media Partner — Grand Malabar Expo 2025",
-  "Proud BNI Member",
-  "Kerala Startup Mission",
+export const badges = [
+  { label: "Official Social Media Partner — Grand Malabar Expo 2025", logo: "/images/client-logo-grand-malabar-expo-2025.png", alt: "Grand Malabar Expo 2025", width: 930, height: 215 },
+  { label: "Kerala Startup Mission", logo: "/images/Logo/Kerala Startup Mission.png", alt: "Kerala Startup Mission", width: 2362, height: 1782 },
+  { label: "Proud BNI Member", logo: "/images/Logo/BNI Aspire.png", alt: "BNI Aspire Kannur", width: 1380, height: 344 },
 ];
 
 export const socialLinks = [
@@ -82,23 +83,16 @@ export const companyInfo = {
   email: studioData.email,
   address: studioData.address,
   addressShort: studioData.addressShort,
-  hours: studioData.hours || "Monday–Saturday: 9:30 am – 6:00 pm IST",
+  hours: studioData.hours || "Monday–Saturday: 9:30 AM–6:00 PM IST",
   established: studioData.established,
   directorName: studioData.directorName,
   directorImage: studioData.directorImage,
 };
 
-export const footerServices = [
-  { name: "Social Media Management", link: "/service/social-media-management/" },
-  { name: "Ads & Campaigns", link: "/service/ads-and-campaigns/" },
-  { name: "SEO", link: "/service/seo/" },
-  { name: "Branding & Design", link: "/service/branding-and-design/" },
-  { name: "Creative Web Design", link: "/service/creative-branding/" },
-  { name: "Productions", link: "/service/productions/" },
-  { name: "E-commerce Development", link: "/service/e-commerce-development/" },
-  { name: "Web & Mobile Apps", link: "/service/web-and-mobile-apps/" },
-  { name: "Custom Software Development", link: "/service/custom-software-development/" },
-];
+export const footerServices = innerServices.map(service => ({
+  name: service.title,
+  link: `/service/${service.slug}/`,
+}));
 
 export const footerCompany = [
   { name: "About Us", link: "/about-us/" },

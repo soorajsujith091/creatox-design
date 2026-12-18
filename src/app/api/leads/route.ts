@@ -3,6 +3,11 @@ import { configured, laravel, sameOrigin } from "@/lib/cms/server";
 import fs from "fs";
 import path from "path";
 
+function missingEnquiryPhone(body: Record<string, unknown>) {
+  const career = typeof body.service === "string" && /^Career(?: Application)?:/i.test(body.service);
+  return !career && (typeof body.phone !== "string" || !body.phone.trim());
+}
+
 export async function POST(request: Request) {
   const hasBackend = configured();
   if (process.env.NODE_ENV === "production" || hasBackend) {
@@ -16,10 +21,14 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Message is too long." }, { status: 413 });
     }
     try {
+      const body = await request.json();
+      if (missingEnquiryPhone(body)) {
+        return NextResponse.json({ error: "Please enter your phone number." }, { status: 400 });
+      }
       const response = await laravel("/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(await request.json()),
+        body: JSON.stringify(body),
       });
       return NextResponse.json(await response.json(), { status: response.status });
     } catch {
@@ -31,6 +40,9 @@ export async function POST(request: Request) {
     const body = await request.json();
     if (!body.name || !body.email || !body.message) {
       return NextResponse.json({ error: "Please fill in all required fields." }, { status: 400 });
+    }
+    if (missingEnquiryPhone(body)) {
+      return NextResponse.json({ error: "Please enter your phone number." }, { status: 400 });
     }
 
     const p = path.join(process.cwd(), "src/data/website/leads.json");

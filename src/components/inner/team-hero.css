@@ -19,7 +19,7 @@
 
 .team-hero-art img {
   object-fit: cover;
-  object-position: right center;
+  object-position: center top;
 }
 
 .team-hero-art::after {
@@ -106,7 +106,7 @@
   }
 
   .team-hero-art img {
-    object-position: 75% center;
+    object-position: 50% top;
   }
 
   .team-hero-art::after {
@@ -124,7 +124,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .team-hero-art img {
-    transform-origin: 72% 52%;
+    transform-origin: 50% 0;
     animation: team-hero-art-in 2.8s cubic-bezier(.22, 1, .36, 1) both;
   }
 

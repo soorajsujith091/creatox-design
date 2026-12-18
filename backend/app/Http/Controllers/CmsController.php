@@ -30,7 +30,10 @@ class CmsController extends Controller {
     }
     public function lead(Request $request) {
         if ($request->input('website')) return response()->json(['ok'=>true]);
-        $data=$request->validate(['name'=>'required|string|max:120','email'=>'required|email|max:254','phone'=>'nullable|string|max:40','service'=>'nullable|string|max:500','message'=>'required|string|max:5000']);
+        $service = $request->input('service');
+        $career = is_string($service) && preg_match('/^Career(?: Application)?:/i', $service);
+        $phoneRules = $career ? 'nullable|string|max:40' : 'required|string|max:40';
+        $data=$request->validate(['name'=>'required|string|max:120','email'=>'required|email|max:254','phone'=>$phoneRules,'service'=>'nullable|string|max:500','message'=>'required|string|max:5000']);
         DB::table('cms_leads')->insert([...$data,'id'=>(string)Str::uuid(),'status'=>'new','created_at'=>now(),'updated_at'=>now()]);
         return response()->json(['ok'=>true],201);
     }

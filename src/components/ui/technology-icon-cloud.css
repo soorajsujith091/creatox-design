@@ -1,0 +1,28 @@
+.technology-icon-cloud {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.technology-cloud-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 15%;
+  aspect-ratio: 1;
+  color: #fff;
+  will-change: transform, opacity;
+}
+
+.technology-cloud-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.technology-cloud-icon:hover {
+  color: #ff4b50;
+}

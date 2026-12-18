@@ -18,14 +18,12 @@ export function MarketGrowHero({ title, description, capabilitiesId }: {
       description={description}
       className="ip-hero-market-grow"
       backdrop={<div className="market-grow-hero-glow" />}
+      visual={<OrbitCardsHeroScene />}
       action={
-        <>
           <div className="market-grow-hero-actions">
             <a href={`#${capabilitiesId}`}>Explore capabilities <ArrowRight size={16} aria-hidden="true" /></a>
             <Link href="/contact-us/">Let’s talk</Link>
           </div>
-          <OrbitCardsHeroScene />
-        </>
       }
     />
   );

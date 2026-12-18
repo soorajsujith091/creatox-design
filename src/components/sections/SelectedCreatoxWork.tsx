@@ -155,7 +155,7 @@ export function SelectedCreatoxWork({ projects }: { projects: Omit<Project, "lay
         </div>
 
         <div className="selected-work-drum-caption">
-          <p>{project.tags.join(" · ")}</p>
+          <p>{project.tags.map(tag => tag.charAt(0).toUpperCase() + tag.slice(1)).join(" · ")}</p>
           <p aria-live="polite"><span className="sr-only">{project.title}. </span>{project.description}</p>
           <div className="selected-work-drum-links">
             <Link href={project.link}>View project <ArrowUpRight size={16} aria-hidden="true" /></Link>

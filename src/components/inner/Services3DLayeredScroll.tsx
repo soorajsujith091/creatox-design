@@ -346,7 +346,7 @@ export function Services3DLayeredScroll({ services }: Services3DLayeredScrollPro
           <div className="celestial-axis axis-horizontal" />
           <div className="celestial-axis axis-vertical" />
           <div ref={coreGlowRef} className="celestial-core-glow" />
-          <div className="celestial-spec-label">CREATOX // 14 CAPABILITIES SPECTRUM</div>
+          <div className="celestial-spec-label">CREATOX // {services.length} CAPABILITIES SPECTRUM</div>
         </div>
 
         {/* TOP HUD CONSOLE */}

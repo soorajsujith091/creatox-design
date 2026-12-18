@@ -4,7 +4,7 @@
 import { PageNativeImage } from "@/components/cms/PageContent";
 
 export interface PerspectiveMarqueeProps {
-  items: { name: string; file: string }[];
+  items: { name: string; file?: string; sunitha?: boolean }[];
   rotateY?: number;
   rotateX?: number;
   perspective?: number;
@@ -22,7 +22,7 @@ export function PerspectiveMarquee({ items, rotateY = -28, rotateX = 8, perspect
         {[...items, ...items, ...items].map((item, index) => {
           return <div key={`${index}-${item.name}`} style={{ width: itemWidth, flexShrink: 0, padding: "0 14px" }}>
             <div style={{ height: 112, background: "#ffffff", borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 20px", boxShadow: "0 8px 24px rgba(0, 0, 0, 0.06)", border: "1px solid rgba(0, 0, 0, 0.05)" }}>
-              <PageNativeImage field="87a7c7ac9_1" section="remocn perspective marquee" src={`/images/${item.file}`} alt={item.name} width={180} height={80} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", maxHeight: 72, objectFit: "contain" }} />
+              {item.sunitha ? <span className="home-marquee-sunitha-logo" role="img" aria-label={item.name} /> : item.file ? <PageNativeImage field="87a7c7ac9_1" section="remocn perspective marquee" src={`/images/${item.file}`} alt={item.name} width={180} height={80} loading="lazy" decoding="async" style={{ width: "100%", height: "100%", maxHeight: 72, objectFit: "contain" }} /> : <span className="home-marquee-client-name">{item.name}</span>}
             </div>
           </div>;
         })}

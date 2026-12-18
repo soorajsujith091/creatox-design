@@ -5,7 +5,7 @@ import {
 } from "react-icons/si";
 import "./technology-stack.css";
 
-const technologies = {
+export const technologies = {
   react: { name: "React", Logo: SiReact },
   next: { name: "Next.js", Logo: SiNextdotjs },
   typescript: { name: "TypeScript", Logo: SiTypescript },
