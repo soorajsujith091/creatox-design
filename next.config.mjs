@@ -6,8 +6,10 @@ const nextConfig = {
   trailingSlash: true,
   experimental: {
     outputFileTracingExcludes: {
-      // Work galleries read dimensions at build time. Vercel serves public assets separately.
+      // Galleries read dimensions at build time. Vercel serves public assets separately.
       "/works/*": ["./public/**/*"],
+      "/blog/*": ["./public/**/*"],
+      "/**": ["./public/**/*"],
       // The production CMS only allows reading the team JSON.
       "/api/cms/*": ["./public/**/*"],
     },
