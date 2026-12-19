@@ -127,9 +127,9 @@ const revealStarts = {
   scale: { opacity: 0, scale: .97 },
 };
 
-export function Reveal({ children, className = "", delay = 0, effect = "rise" }: { children: ReactNode; className?: string; delay?: number; effect?: keyof typeof revealStarts }) {
+export function Reveal({ children, className = "", delay = 0, effect = "rise", duration = .8 }: { children: ReactNode; className?: string; delay?: number; effect?: keyof typeof revealStarts; duration?: number }) {
   const reduced = useReducedMotion();
-  return <motion.div className={className} initial={reduced ? false : revealStarts[effect]} whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }} viewport={{ once: true, amount: .1 }} transition={{ duration: .8, delay: reduced ? 0 : delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
+  return <motion.div className={className} initial={reduced ? false : revealStarts[effect]} whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }} viewport={{ once: true, amount: .1 }} transition={{ duration: reduced ? 0 : duration, delay: reduced ? 0 : delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>;
 }
 
 // Adapted from Bundui's Magnetic Button interaction on 21st.dev with dynamic multi-layer spring physics

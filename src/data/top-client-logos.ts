@@ -15,11 +15,9 @@ export const topClientLogos: { name: string; file?: string; sunitha?: boolean }[
   { name: "Dubai Corporate Games", file: "client-logo-dcg-runner.png" },
   { name: "KVN Farm Rich", file: "client-logo-kvn-farm-rich.png" },
   { name: "Best Western Premier", file: "client-logo-bwp-premier.png" },
-  { name: "Misty Lounge" },
-  { name: "Pack N Fresh" },
+  { name: "Pack N Fresh", file: "Logo/Pack N Fresh-Logo-01.png" },
   { name: "Humble Jo", file: "client-logo-humble-jo.png" },
   { name: "Canice", file: "client-logo-can-ice.png" },
   { name: "Desham Brings", file: "client-logo-desham-brings.jpg" },
-  { name: "Hudayriyat Corporate Games" },
   { name: "Edusia", file: "client-logo-edusia-foreign-studies.png" },
 ];

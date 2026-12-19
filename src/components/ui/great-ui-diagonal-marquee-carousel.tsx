@@ -94,25 +94,18 @@ const MarqueeRow = ({
   const reducedMotion = useReducedMotion();
   const distance = 10 * (120 / Math.max(speed, 20));
   const x = useTransform(progress, [0, 1], direction === -1
-    ? ["-2%", `-${2 + distance}%`]
-    : [`-${2 + distance}%`, "-2%"]);
+    ? [`${distance / 2}%`, `-${distance / 2}%`]
+    : [`-${distance / 2}%`, `${distance / 2}%`]);
 
   return (
-    <div className="flex w-full overflow-hidden">
+    <div className="flex w-full justify-center overflow-hidden">
       <motion.div
         className="diagonal-marquee-track flex shrink-0"
-        style={{ x: reducedMotion ? "-2%" : x }}
+        style={{ x: reducedMotion ? "0%" : x }}
       >
         <div className="flex shrink-0">
           {cards.map((card, idx) => (
             <div key={`${card.id}-${idx}`} className="shrink-0 pr-8">
-              <Card card={card} className={cardClassName} />
-            </div>
-          ))}
-        </div>
-        <div className="flex shrink-0" aria-hidden="true">
-          {cards.map((card, idx) => (
-            <div key={`${card.id}-${idx}-copy`} className="shrink-0 pr-8">
               <Card card={card} className={cardClassName} />
             </div>
           ))}
@@ -141,8 +134,12 @@ export default function DiagonalMarqueeCarousel({
     transform: `rotate(${angle}deg)`,
   };
 
-  const rowCards = [...cards, ...cards, ...cards];
-  const rowCardsReverse = [...rowCards].reverse();
+  const uniqueCards = Array.from(new Map(cards.map(card => [card.url, card])).values());
+  const rowCards = Array.from({ length: 5 }, (_, rowIndex) => {
+    const row = uniqueCards.filter((_, index) => index % 5 === rowIndex);
+    const source = row.length ? row : uniqueCards;
+    return Array.from({ length: source.length ? Math.max(12, source.length) : 0 }, (_, index) => source[index % source.length]);
+  });
 
   return (
     <div
@@ -158,35 +155,35 @@ export default function DiagonalMarqueeCarousel({
       >
         <MarqueeRow
           progress={scrollYProgress}
-          cards={rowCards}
+          cards={rowCards[0]}
           speed={baseSpeed}
           direction={-1}
           cardClassName={cardClassName}
         />
         <MarqueeRow
           progress={scrollYProgress}
-          cards={rowCardsReverse}
+          cards={rowCards[1]}
           speed={baseSpeed - 15 > 20 ? baseSpeed - 15 : 30}
           direction={alternateDirections ? 1 : -1}
           cardClassName={cardClassName}
         />
         <MarqueeRow
           progress={scrollYProgress}
-          cards={rowCards}
+          cards={rowCards[2]}
           speed={baseSpeed + 15}
           direction={-1}
           cardClassName={cardClassName}
         />
         <MarqueeRow
           progress={scrollYProgress}
-          cards={rowCardsReverse}
+          cards={rowCards[3]}
           speed={baseSpeed - 6 > 20 ? baseSpeed - 6 : 35}
           direction={alternateDirections ? 1 : -1}
           cardClassName={cardClassName}
         />
         <MarqueeRow
           progress={scrollYProgress}
-          cards={rowCards}
+          cards={rowCards[4]}
           speed={baseSpeed + 24}
           direction={-1}
           cardClassName={cardClassName}

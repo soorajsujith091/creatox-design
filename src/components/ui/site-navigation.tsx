@@ -179,8 +179,8 @@ function ServiceMegaArt({ id, isOpen }: { id: string; isOpen: boolean }) {
   );
 }
 const campaigns = [
-  { label: "Malabar Jalolsavam", href: "/malabar-jalolsavam/" },
-  { label: "Grand Malabar Expo", href: "/grand-malabar-expo/" },
+  { label: "Malabar Jalolsavam 2026", href: "/malabar-jalolsavam/" },
+  { label: "Grand Malabar Expo 2025", href: "/grand-malabar-expo/" },
 ];
 const campaignGroups = [
   {

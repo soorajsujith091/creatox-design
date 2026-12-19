@@ -622,7 +622,7 @@ export function DaylightRevealHero({
   const rise = (delay: number, from: Record<string, number | string>) => ({
     initial: reduced ? (false as const) : from,
     animate: show ? Object.fromEntries(Object.keys(from).map((key) => [key, settled[key]])) : from,
-    transition: reduced ? { duration: 0 } : { duration: 0.95, ease: EASE, delay },
+    transition: reduced ? { duration: 0 } : { duration: 1.45, ease: EASE, delay },
   });
 
   return (

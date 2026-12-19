@@ -84,38 +84,38 @@ export function PrimePage() {
       </div>
 
       <section className="prime-wrap prime-section prime-about" aria-labelledby="prime-about-title">
-        <Reveal><p className="prime-label">About Creatox Prime</p><h2 id="prime-about-title">Beyond conventional<br /><em>marketing.</em></h2></Reveal>
-        <Reveal delay={.1}><p>Creatox Prime is the premium marketing division of Creatox Designs, created for established businesses, ambitious brands and organisations looking to elevate their market presence.</p><p>We go beyond conventional digital marketing by combining strategic brand development, creative communication, professional production, mass marketing and experiential campaigns into one integrated approach. Whether it is launching a new brand, entering a new market, celebrating a business milestone or transforming an existing brand, we bring the right strategy, creativity and execution together.</p></Reveal>
+        <Reveal duration={1.6}><p className="prime-label">About Creatox Prime</p><h2 id="prime-about-title">Beyond conventional<br /><em>marketing.</em></h2></Reveal>
+        <Reveal duration={1.6} delay={.18}><p>Creatox Prime is the premium marketing division of Creatox Designs, created for established businesses, ambitious brands and organisations looking to elevate their market presence.</p><p>We go beyond conventional digital marketing by combining strategic brand development, creative communication, professional production, mass marketing and experiential campaigns into one integrated approach. Whether it is launching a new brand, entering a new market, celebrating a business milestone or transforming an existing brand, we bring the right strategy, creativity and execution together.</p></Reveal>
       </section>
 
       <section id="prime-services" className="prime-wrap prime-section" aria-labelledby="prime-services-title">
-        <Reveal className="prime-section-heading"><div><p className="prime-label">Our services</p><h2 id="prime-services-title">Built for ambition.</h2></div><p>Integrated capabilities for the next stage of your brand.</p></Reveal>
+        <Reveal duration={1.6} className="prime-section-heading"><div><p className="prime-label">Our services</p><h2 id="prime-services-title">Built for ambition.</h2></div><p>Integrated capabilities for the next stage of your brand.</p></Reveal>
         <div className="prime-services-grid">
-          {services.map((service, index) => <Reveal key={service.title} delay={(index % 2) * .08} className="prime-service-card"><p className="prime-service-number">{String(index + 1).padStart(2, "0")}</p><h3>{service.title}</h3><p>{service.description}</p><ul>{service.offerings.map(offering => <li key={offering}>{offering}</li>)}</ul></Reveal>)}
+          {services.map((service, index) => <Reveal duration={1.6} key={service.title} delay={(index % 2) * .15} className="prime-service-card"><p className="prime-service-number">{String(index + 1).padStart(2, "0")}</p><h3>{service.title}</h3><p>{service.description}</p><ul>{service.offerings.map(offering => <li key={offering}>{offering}</li>)}</ul></Reveal>)}
         </div>
       </section>
 
       <section className="prime-industries" aria-labelledby="prime-industries-title">
-        <div className="prime-wrap prime-section prime-industries-inner"><Reveal><p className="prime-label">Industries we serve</p><h2 id="prime-industries-title">Different industries.<br /><em>Shared ambition.</em></h2></Reveal><Reveal delay={.12}><ul className="prime-industry-list">{industries.map(industry => <li key={industry}>{industry}</li>)}</ul></Reveal></div>
+        <div className="prime-wrap prime-section prime-industries-inner"><Reveal duration={1.6}><p className="prime-label">Industries we serve</p><h2 id="prime-industries-title">Different industries.<br /><em>Shared ambition.</em></h2></Reveal><Reveal duration={1.6} delay={.18}><ul className="prime-industry-list">{industries.map(industry => <li key={industry}>{industry}</li>)}</ul></Reveal></div>
       </section>
 
       <section className="prime-wrap prime-section" aria-labelledby="prime-approach-title">
-        <Reveal className="prime-section-heading"><div><p className="prime-label">Our approach</p><h2 id="prime-approach-title">From vision to impact.</h2></div></Reveal>
-        <ol className="prime-process-list">{approach.map(([title, description], index) => <li key={title}><Reveal className="prime-process-step"><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{description}</p></Reveal></li>)}</ol>
+        <Reveal duration={1.6} className="prime-section-heading"><div><p className="prime-label">Our approach</p><h2 id="prime-approach-title">From vision to impact.</h2></div></Reveal>
+        <ol className="prime-process-list">{approach.map(([title, description], index) => <li key={title}><Reveal duration={1.6} delay={(index % 2) * .1} className="prime-process-step"><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{description}</p></Reveal></li>)}</ol>
       </section>
 
       <section className="prime-wrap prime-section" aria-labelledby="prime-why-title">
-        <Reveal className="prime-section-heading"><div><p className="prime-label">Why Creatox Prime?</p><h2 id="prime-why-title">The difference is in<br /><em>the details.</em></h2></div></Reveal>
-        <div className="prime-reasons-grid">{reasons.map(([title, description]) => <Reveal className="prime-reason" key={title}><h3>{title}</h3><p>{description}</p></Reveal>)}</div>
+        <Reveal duration={1.6} className="prime-section-heading"><div><p className="prime-label">Why Creatox Prime?</p><h2 id="prime-why-title">The difference is in<br /><em>the details.</em></h2></div></Reveal>
+        <div className="prime-reasons-grid">{reasons.map(([title, description], index) => <Reveal duration={1.6} delay={(index % 3) * .12} className="prime-reason" key={title}><h3>{title}</h3><p>{description}</p></Reveal>)}</div>
       </section>
 
       <section className="prime-wrap prime-section" aria-labelledby="prime-work-title">
-        <Reveal className="prime-section-heading"><div><p className="prime-label">Selected work</p><h2 id="prime-work-title">Ideas that became impact.</h2></div><Link className="prime-text-link" href="/case-studies/">Explore our work <ArrowUpRight size={18} aria-hidden="true" /></Link></Reveal>
-        <p className="prime-work-intro">Explore our brand launches, integrated marketing campaigns, corporate associations and creative experiences.</p>
-        <div className="prime-work-grid">{selectedWork.map(work => <Reveal key={work.href} className="prime-work-card"><Link href={work.href}><div className="prime-work-image"><Image src={work.image} alt={`${work.name} campaign by Creatox`} fill sizes="(max-width: 767px) 92vw, 32vw" /></div><div className="prime-work-caption"><div><p>{work.category}</p><h3>{work.name}</h3></div><ArrowUpRight size={22} aria-hidden="true" /></div></Link></Reveal>)}</div>
+        <Reveal duration={1.6} className="prime-section-heading"><div><p className="prime-label">Selected work</p><h2 id="prime-work-title">Ideas that became impact.</h2></div><Link className="prime-text-link" href="/case-studies/">Explore our work <ArrowUpRight size={18} aria-hidden="true" /></Link></Reveal>
+        <Reveal duration={1.6} delay={.12}><p className="prime-work-intro">Explore our brand launches, integrated marketing campaigns, corporate associations and creative experiences.</p></Reveal>
+        <div className="prime-work-grid">{selectedWork.map((work, index) => <Reveal duration={1.6} delay={index * .14} key={work.href} className="prime-work-card"><Link href={work.href}><div className="prime-work-image"><Image src={work.image} alt={`${work.name} campaign by Creatox`} fill sizes="(max-width: 767px) 92vw, 32vw" /></div><div className="prime-work-caption"><div><p>{work.category}</p><h3>{work.name}</h3></div><ArrowUpRight size={22} aria-hidden="true" /></div></Link></Reveal>)}</div>
       </section>
 
-      <section className="prime-final" aria-labelledby="prime-final-title"><Reveal className="prime-wrap prime-section"><p className="prime-label">Built for ambitious brands.</p><h2 id="prime-final-title">Let's create something<br /><em>extraordinary.</em></h2><p>Your brand deserves more than ordinary marketing. Partner with Creatox Prime to build stronger brand experiences, reach wider audiences and unlock new possibilities.</p><div className="prime-actions"><Link className="prime-button" href="/contact-us/">Discuss your brand <ArrowUpRight size={18} aria-hidden="true" /></Link><Link className="prime-text-link" href="/contact-us/">Schedule a consultation <ArrowUpRight size={18} aria-hidden="true" /></Link></div></Reveal></section>
+      <section className="prime-final" aria-labelledby="prime-final-title"><Reveal duration={1.6} className="prime-wrap prime-section"><p className="prime-label">Built for ambitious brands.</p><h2 id="prime-final-title">Let's create something<br /><em>extraordinary.</em></h2><p>Your brand deserves more than ordinary marketing. Partner with Creatox Prime to build stronger brand experiences, reach wider audiences and unlock new possibilities.</p><div className="prime-actions"><Link className="prime-button" href="/contact-us/">Discuss your brand <ArrowUpRight size={18} aria-hidden="true" /></Link><Link className="prime-text-link" href="/contact-us/">Schedule a consultation <ArrowUpRight size={18} aria-hidden="true" /></Link></div></Reveal></section>
     </div>
   );
 }

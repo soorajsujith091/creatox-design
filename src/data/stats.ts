@@ -37,6 +37,7 @@ export const stats: Stat[] = [
 
 export const badges = [
   { label: "Official Social Media Partner — Grand Malabar Expo 2025", logo: "/images/client-logo-grand-malabar-expo-2025.png", alt: "Grand Malabar Expo 2025", width: 930, height: 215 },
+  { label: "Malabar Jalolsavam 2026", logo: "/images/Logo/malabar jalostavm.png", alt: "Malabar Jalolsavam 2026", width: 1080, height: 546, href: "/malabar-jalolsavam/" },
   { label: "Kerala Startup Mission", logo: "/images/Logo/Kerala Startup Mission.png", alt: "Kerala Startup Mission", width: 2362, height: 1782 },
   { label: "Proud BNI Member", logo: "/images/Logo/BNI Aspire.png", alt: "BNI Aspire Kannur", width: 1380, height: 344 },
 ];

@@ -14,7 +14,7 @@ export interface WorkflowProjectItem {
   href: string;
 }
 
-const tileSizes = "(max-width: 600px) 49vw, (max-width: 1024px) 33vw, 25vw";
+const tileSizes = "(max-width: 600px) 49vw, (max-width: 1024px) 33vw, 17vw";
 
 export function WorksWorkflowShowcase({ projects }: { projects: WorkflowProjectItem[] }) {
   const usedImages = new Set<string>();

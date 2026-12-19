@@ -40,7 +40,7 @@ const heroSlotKeys: Record<string, string> = {
   "ERP & Business Automation": "hero_erp",
 };
 
-export function PageHero({ eyebrow, title, description, image, backdrop, action, visual, compact = false, className = "", hideEyebrow = false, serviceBreadcrumb = false }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; visual?: ReactNode; compact?: boolean; className?: string; hideEyebrow?: boolean; serviceBreadcrumb?: boolean }) {
+export function PageHero({ eyebrow, title, description, image, backdrop, action, visual, compact = false, className = "", hideEyebrow = true, serviceBreadcrumb = false }: { eyebrow: string; title: string; description: string; image?: string; imageAlt?: string; backdrop?: ReactNode; action?: ReactNode; visual?: ReactNode; compact?: boolean; className?: string; hideEyebrow?: boolean; serviceBreadcrumb?: boolean }) {
   const customHeroImages: Record<string, string> = {
     "CRM Solutions": "/images/creatox-crm-solutions-hero.jpg",
     "ERP & Business Automation": "/images/creatox-erp-voxel-hero.jpg",

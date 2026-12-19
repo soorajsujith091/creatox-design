@@ -28,6 +28,7 @@ import { ProjectEditorialShowcase } from "./ProjectEditorialShowcase";
 import { StickyCardStack, StackCardItem } from "./StickyCardStack";
 import { LifeEditorial } from "./life-editorial";
 import { SelectedWorkScroll } from "../ui/selected-work-scroll";
+import { websiteProjects } from "./ServiceWorks";
 import { CaseStudiesHero } from "./case-studies-hero";
 import { ContactGlobe } from "@/components/ui/contact-globe";
 import { CmsImage } from "@/components/CmsImage";
@@ -301,6 +302,7 @@ export function ClientsPage() {
     { image: "/images/client-logo-fathima-hospital.png", name: "Fathima Hospital" },
     { image: "/images/client-logo-amana-toyota.png", name: "Amana Toyota" },
     { image: "/images/client-logo-grand-malabar-expo-2025.png", name: "Grand Malabar Expo" },
+    { image: "/images/Logo/Pack N Fresh-Logo-01.png", name: "Pack N Fresh" },
   ];
   const remainingLogos = source.images.filter(image => image !== "/images/client-logo-v-circle.png" && !topClients.some(client => client.image === image));
   return <>
@@ -366,6 +368,7 @@ export function CareerPage() {
     <>
       <PageHero
         eyebrow="Careers"
+        hideEyebrow
         title={companyPages.career.title}
         description={companyPages.career.description}
         image="/images/creatox-careers-studio.jpg"
@@ -377,7 +380,7 @@ export function CareerPage() {
   );
 }
 export function ContactPage() {
-  return <><InnerHeroNavigation /><section className="ip-section cx-contact-hello" aria-labelledby="contact-hello-heading"><header><span className="ip-eyebrow"><PageText field="748fdfbe0_38" section="page content" label="Text">{"SAY HELLO"}</PageText></span><h1 id="contact-hello-heading"><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h1></header>
+  return <><InnerHeroNavigation /><section className="ip-section cx-contact-hello" aria-labelledby="contact-hello-heading"><header><h1 id="contact-hello-heading"><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h1></header>
       <div className="cx-contact-hello-grid">
         <div className="cx-contact-hello-details"><dl className="ip-directory"><div><dt><PageText field="748fdfbe0_40" section="page content" label="Text">{"Email"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_42" section="page content" label="Text">{"Call us"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor><PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_45" section="page content" label="Text">{"Visit our studio"}</PageText></dt><dd><address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address><PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer"><PageText field="748fdfbe0_47" section="page content" label="Text">{"Get directions ↗"}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_48" section="page content" label="Text">{"Office hours"}</PageText></dt><dd><PageText field="748fdfbe0_49" section="page content" label="Text">{"Monday–Saturday"}</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">{"9:30 AM–6:00 PM IST"}</PageText></dd></div><div><dt><PageText field="748fdfbe0_51" section="page content" label="Text">{"Let’s connect"}</PageText></dt><dd><PageText field="748fdfbe0_52" section="page content" label="Text">{"Mithun Kana Veettil"}</PageText><br /><span style={{ color: "#888", fontSize: 14 }}><PageText field="748fdfbe0_53" section="page content" label="Text">{"Founder & CEO"}</PageText></span></dd></div></dl><ContactGlobe /></div>
         <div className="cx-contact-hello-form"><h2><PageText field="748fdfbe0_54" section="page content" label="Heading">{"Tell us what you have in mind."}</PageText></h2><EnquiryForm /></div>
@@ -452,6 +455,13 @@ const worksWorkflowCovers: Record<string, string> = {
   "best-western-plus": "/images/best-western-plus-showcase.webp",
 };
 
+const caseStudyCovers: Record<string, string> = {
+  "sunitha-furniture-social-media-marketing": "/images/works/SELECTED CREATOX WORK3.jpeg",
+  "bodhis-salon-social-media-marketing": "/images/works/SELECTED CREATOX WORK2.jpeg",
+  "hotel-grand-benale-website-launch-campaign": "/images/works/web/screenshots/benale internation.png",
+  "pack-n-fresh-website-development": "/images/works/web/screenshots/packnfreshuae.com.png",
+};
+
 export function WorkPage({ cases = false }: { cases?: boolean }) {
   const allProjects = getProjects();
   const info = companyPages[cases ? "case-studies" : "projects"];
@@ -459,6 +469,28 @@ export function WorkPage({ cases = false }: { cases?: boolean }) {
     .map(slug => allProjects.find(project => project.slug === slug))
     .filter((project): project is (typeof allProjects)[number] => Boolean(project))
     .map(project => ({ ...project, href: `/portfolio/${project.slug}/` })) : [];
+  const caseStudyRows = caseStudies.map(project => ({
+    title: project.title,
+    role: project.tags?.join(" · "),
+    description: project.description,
+    image: caseStudyCovers[project.slug] ?? project.image,
+    alt: project.title,
+    href: project.href,
+  }));
+  if (cases) {
+    const websitePositions = [6, 10, 15, 17, 19, 21, 24, 26, 29, 32];
+    websiteProjects.forEach((website, index) => {
+      if (website.url === "https://packnfreshuae.com/") return;
+      caseStudyRows.splice(websitePositions[index] - 1, 0, {
+        title: website.name,
+        role: website.summary,
+        description: new URL(website.url).hostname,
+        image: website.image,
+        alt: `${website.name} website homepage`,
+        href: website.url,
+      });
+    });
+  }
   const allWorkflowItems = allProjects
     .filter(project => !excludedWorksSlugs.has(project.slug))
     .map(project => ({
@@ -498,14 +530,7 @@ export function WorkPage({ cases = false }: { cases?: boolean }) {
       )}
       {cases ? (
         <SelectedWorkScroll
-          projects={caseStudies.map(project => ({
-            title: project.title,
-            role: project.tags?.join(" · "),
-            description: project.description,
-            image: project.image,
-            alt: project.title,
-            href: project.href,
-          }))}
+          projects={caseStudyRows}
           heading="Case / studies"
           kicker="Creatox Case Studies"
           ctaLabel="All works"

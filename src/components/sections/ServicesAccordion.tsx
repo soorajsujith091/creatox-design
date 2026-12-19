@@ -1,7 +1,7 @@
 "use client";
 
 /* cms-page-fields */
-import { PageText, PageLink } from "@/components/cms/PageContent";
+import { PageText } from "@/components/cms/PageContent";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { gsap } from "gsap";
@@ -9,7 +9,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 
 import { CmsImage } from "@/components/CmsImage";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { DestinationCard } from "@/components/ui/card-21";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
 import { innerServices } from "@/data/inner-services";
 import { SectionLabel } from "../SectionLabel";
@@ -190,43 +191,17 @@ export function ServicesAccordion() {
   );
 
   return (
-    <section ref={sectionRef} className="expertise-showcase site-gutter" aria-labelledby="expertise-heading">
+    <section ref={sectionRef} className="expertise-showcase" aria-labelledby="expertise-heading">
       <div ref={containerRef} className="expertise-showcase-scroll">
         <div className="expertise-showcase-sticky">
           <motion.header
-            className="expertise-editorial-header"
+            className="expertise-editorial-header site-gutter"
             initial={reduced ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <div>
-              <SectionLabel text="OUR EXPERTISE" />
-              <h2 id="expertise-heading">
-                <PageText field="9e2bafc67_1" section="Services Accordion" label="Heading">
-                  {"Big ideas."}
-                </PageText>
-                <br />
-                <span>
-                  <PageText field="9e2bafc67_2" section="Services Accordion" label="Text">
-                    {"Made to move you."}
-                  </PageText>
-                </span>
-              </h2>
-            </div>
-            <div className="expertise-header-note">
-              <p>
-                <PageText field="9e2bafc67_4" section="Services Accordion" label="Text">
-                  {"Branding, digital experiences and campaigns. Everything your brand needs to connect, create and grow."}
-                </PageText>
-              </p>
-              <PageLink field="9e2bafc67_5" section="Services Accordion" href="/services/">
-                <PageText field="9e2bafc67_6" section="Services Accordion" label="Text">
-                  {"Explore our services "}
-                </PageText>
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </PageLink>
-            </div>
+            <h2 id="expertise-heading"><SectionLabel text="OUR EXPERTISE" /></h2>
           </motion.header>
           <div className="expertise-editorial-body">
             <div className="expertise-editorial-intro">
@@ -373,7 +348,7 @@ export function ServicesAccordion() {
                       serviceDetails[service.id]?.tags ?? full?.offerings.slice(0, 2).map(item => item.title) ?? [];
                     const isActive = activeIndex === index;
                     return (
-                      <PageLink
+                      <DestinationCard
                         field="9e2bafc67_19"
                         section="Services Accordion"
                         href={service.link}
@@ -381,72 +356,41 @@ export function ServicesAccordion() {
                         tabIndex={isClone ? -1 : undefined}
                         aria-hidden={isClone || undefined}
                         className={`expertise-visual-card ${isActive ? "is-active-card" : ""}`}
+                        themeColor="357 85% 24%"
                         onFocus={event => {
                           if (isClone || !event.currentTarget.matches(":focus-visible")) return;
                           offsetRef.current = index * (cardStepRef.current || 360);
                           applyTransform();
                         }}
-                      >
-                        <CmsImage
+                        image={<CmsImage
                           slot={`service_${service.id}`}
                           src={image.src}
                           alt={isClone ? "" : image.alt}
                           fill
                           style={{ objectPosition: image.position }}
                           sizes="(max-width: 600px) 78vw, 320px"
-                        />
-                        <span className="expertise-card-index">
-                          <PageText field="9e2bafc67_20" section="Services Accordion" label="Text">
-                            {String(index + 1).padStart(2, "0")}
-                          </PageText>{" "}
-                          <PageText field="9e2bafc67_21" section="Services Accordion" label="Text">
-                            {"/ CREATOX"}
-                          </PageText>
-                        </span>
-                        <div className="expertise-card-caption">
-                          <p>
+                        />}
+                        details={
                             <PageText field="9e2bafc67_22" section="Services Accordion" label="Text">
                               {tags.slice(0, 2).join(" · ")}
                             </PageText>
-                          </p>
-                          <div>
-                            <h3>
+                        }
+                        title={
                               <PageText field="9e2bafc67_23" section="Services Accordion" label="Heading">
                                 {service.title}
                               </PageText>
-                            </h3>
-                            <span className="expertise-card-arrow">
-                              <ArrowUpRight size={20} aria-hidden="true" />
-                            </span>
-                          </div>
-                          <span className="expertise-card-description">
+                        }
+                        description={
                             <PageText field="9e2bafc67_24" section="Services Accordion" label="Text">
                               {cardDescriptions[service.id] ?? service.description}
                             </PageText>
-                          </span>
-                        </div>
-                      </PageLink>
+                        }
+                      />
                     );
                   });
                 })}
               </div>
             </div>
-          </div>
-          <div className="expertise-showcase-footer">
-            <span>
-              <PageText field="9e2bafc67_25" section="Services Accordion" label="Text">
-                {String(expertiseServices.length).padStart(2, "0")}
-              </PageText>{" "}
-              <PageText field="9e2bafc67_26" section="Services Accordion" label="Text">
-                {"SERVICES. ONE CREATIVE PARTNER."}
-              </PageText>
-            </span>
-            <span>
-              <PageText field="9e2bafc67_27" section="Services Accordion" label="Text">
-                {"Auto-sliding · Hover to pause "}
-              </PageText>
-              <ArrowRight size={15} aria-hidden="true" />
-            </span>
           </div>
         </div>
       </div>

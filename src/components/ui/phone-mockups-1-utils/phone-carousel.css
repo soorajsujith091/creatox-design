@@ -1,0 +1,107 @@
+.social-profile-works {
+  padding: clamp(48px, 6vw, 88px) 0;
+  color: #fff;
+  background: #080608;
+}
+.social-profile-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  padding-inline: var(--page-gutter, 24px);
+  margin-bottom: 28px;
+}
+.social-profile-header h2 {
+  font: 500 clamp(32px, 4.6vw, 64px)/1 var(--font-heading), sans-serif;
+  letter-spacing: -.04em;
+}
+.social-profile-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ff555b;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.phone-carousel {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 45%, #350b14 0%, #170c11 35%, #080608 73%);
+}
+.phone-carousel-track {
+  position: relative;
+  display: flex;
+  gap: clamp(20px, 3vw, 46px);
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding: 22px 24px 30px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  scrollbar-width: none;
+  list-style: none;
+}
+.phone-carousel-track::-webkit-scrollbar { display: none; }
+.phone-carousel-item {
+  flex: 0 0 clamp(230px, 26vw, 300px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-snap-align: start;
+  text-align: center;
+}
+.phone-carousel-device {
+  position: relative;
+  width: 100%;
+  padding: 7px;
+  border: 2px solid #aaa0a8;
+  border-radius: 35px;
+  background: linear-gradient(145deg, #6e656c, #151216 28%, #060506 70%, #847981);
+  box-shadow: inset 0 0 0 2px #28242a, 0 24px 50px #0009, 0 0 26px #dc02081a;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.phone-carousel-device::before, .phone-carousel-device::after {
+  content: "";
+  position: absolute;
+  height: 46px;
+  width: 3px;
+  top: 21%;
+  background: #988a93;
+  border-radius: 3px;
+}
+.phone-carousel-device::before { left: -4px; }
+.phone-carousel-device::after { right: -4px; top: 28%; height: 62px; }
+.phone-carousel-screen { overflow: hidden; border-radius: 26px; background: #fff; }
+.phone-carousel-screen img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1600; object-fit: contain; }
+.phone-carousel-item:hover .phone-carousel-device { transform: translateY(-6px); box-shadow: inset 0 0 0 2px #28242a, 0 28px 60px #000c, 0 0 32px #dc020840; }
+.phone-carousel-item h3 { margin: 22px 0 8px; font: 500 clamp(17px, 1.5vw, 22px)/1.2 var(--font-heading), sans-serif; }
+.phone-carousel-project { display: inline-flex; align-items: center; min-height: 44px; gap: 8px; font-size: 13px; color: #d8cfd4; }
+.phone-carousel-controls { display: flex; justify-content: center; gap: 10px; }
+.phone-carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff35;
+  background: #171114;
+  color: white;
+  border-radius: 50%;
+  transition: background .2s, border-color .2s;
+}
+.phone-carousel-controls button:not(:disabled):hover { background: #dc0208; border-color: #dc0208; }
+.phone-carousel-controls button:disabled { opacity: .35; cursor: default; }
+.social-profile-works :is(a, button, ul):focus-visible { outline: 2px solid #ff555b; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .social-profile-header { align-items: start; }
+  .social-profile-header a { font-size: 12px; padding-top: 5px; }
+  .phone-carousel-track { gap: 18px; padding-inline: max(20px, calc((100% - 72vw) / 2)); scroll-padding-inline: max(20px, calc((100% - 72vw) / 2)); }
+  .phone-carousel-item { flex-basis: min(72vw, 290px); }
+  .phone-carousel-device { border-radius: 30px; padding: 6px; }
+  .phone-carousel-screen { border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-carousel-device, .phone-carousel-controls button { transition: none; }
+  .phone-carousel-item:hover .phone-carousel-device { transform: none; }
+}

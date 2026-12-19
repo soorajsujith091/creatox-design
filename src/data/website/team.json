@@ -31,7 +31,7 @@
   },
   {
     "id": 22,
-    "image": "/images/team/SREENANDHU.jpg",
+    "image": "/images/team/SREENANDHU.png",
     "linkedin": "",
     "website": "",
     "email": "",
@@ -226,7 +226,7 @@
   },
   {
     "id": 25,
-    "image": "",
+    "image": "/images/team/Vishnu Vinod (1).png",
     "linkedin": "",
     "website": "",
     "email": "",
@@ -297,7 +297,7 @@
     "role": "Video Editor",
     "department": "Design & Video",
     "order": 20,
-    "active": true
+    "active": false
   },
   {
     "id": 11,
@@ -316,7 +316,7 @@
   },
   {
     "id": 27,
-    "image": "",
+    "image": "/images/team/M M MK Moinudheen.png",
     "linkedin": "",
     "website": "",
     "email": "",

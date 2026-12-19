@@ -7,11 +7,20 @@ import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  Aperture,
+  Camera,
+  Check,
   Clapperboard,
   Film,
+  Layers3,
+  Megaphone,
+  MessageCircle,
   Plus,
   Play,
+  Search,
   Sparkles,
+  Target,
+  Users,
 } from "lucide-react";
 import type { InnerService } from "@/data/inner-services";
 import { Reveal } from "./interactions";
@@ -35,6 +44,8 @@ const CAPABILITY_PREVIEWS = [
 ];
 
 const PROCESS_ICONS = [Clapperboard, Film, Sparkles];
+const WHY_ICONS = [Sparkles, Layers3, Aperture, Target, Camera, Users];
+const RELATED_ICONS = [MessageCircle, Target, Search, Megaphone];
 
 export function ProductionsShowcase({ service, otherServices }: ProductionsShowcaseProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -310,16 +321,18 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
 
       <section className="ip-section prod-section" aria-labelledby="prod-expertise-heading">
         <div className="prod-container">
-          <Reveal className="grid gap-10 md:grid-cols-2">
-            <div>
-              <h2 id="prod-expertise-heading" className="prod-section-heading mb-5">Our Capabilities</h2>
-              <ul className="space-y-3 text-[15px] text-white/80">
-                {["Creative direction and concept development", "Scriptwriting and visual storytelling", "Professional cinematography", "Multi-camera production", "Commercial photography", "Studio and on-location production", "Professional lighting and audio", "Aerial cinematography", "AI-assisted content creation", "Advanced post-production"].map(item => <li key={item}>{item}</li>)}
+          <Reveal className="prod-expertise-grid">
+            <div className="prod-expertise-panel">
+              <Aperture className="prod-panel-icon" size={26} aria-hidden="true" />
+              <h2 id="prod-expertise-heading" className="prod-section-heading">Our Capabilities</h2>
+              <ul className="prod-capability-checklist">
+                {["Creative direction and concept development", "Scriptwriting and visual storytelling", "Professional cinematography", "Multi-camera production", "Commercial photography", "Studio and on-location production", "Professional lighting and audio", "Aerial cinematography", "AI-assisted content creation", "Advanced post-production"].map(item => <li key={item}><Check size={16} aria-hidden="true" /><span>{item}</span></li>)}
               </ul>
             </div>
-            <div>
-              <h2 className="prod-section-heading mb-5">Who We Work With</h2>
-              <ul className="space-y-3 text-[15px] text-white/80">
+            <div className="prod-expertise-panel prod-audience-panel">
+              <Users className="prod-panel-icon" size={26} aria-hidden="true" />
+              <h2 className="prod-section-heading">Who We Work With</h2>
+              <ul className="prod-audience-list">
                 {["Corporate brands", "Advertising and marketing agencies", "Retail and lifestyle brands", "Healthcare institutions", "Hospitality brands", "Educational institutions", "Event organisers", "Content creators", "Entrepreneurs"].map(item => <li key={item}>{item}</li>)}
               </ul>
             </div>
@@ -328,8 +341,8 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
       </section>
       <section className="ip-section prod-section" aria-labelledby="prod-why-heading">
         <div className="prod-container">
-          <Reveal><h2 id="prod-why-heading" className="prod-section-heading mb-8">Why Creatox Productions?</h2></Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal className="prod-editorial-heading"><h2 id="prod-why-heading" className="prod-section-heading">Why Creatox Productions?</h2></Reveal>
+          <div className="prod-why-grid">
             {[
               ["Creativity Meets Technology", "We combine creative storytelling with modern production techniques."],
               ["End-to-End Production", "From concept development to final delivery, we bring every stage of production together."],
@@ -337,28 +350,34 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
               ["Brand-Focused Storytelling", "Every production is developed with your brand identity, audience and communication objectives in mind."],
               ["Versatile Production Capabilities", "From short-form digital content to corporate films and large-scale commercial productions."],
               ["Collaborative Approach", "We work closely with brands, agencies and creative partners to bring ideas to life."]
-            ].map(([title, description]) => (
-              <Reveal key={title}><article className="prod-ecosystem-card rounded-2xl border border-white/10 p-6">
-                <h3 className="text-lg font-semibold">{title}</h3>
-                <p className="mt-3 text-[15px] text-white/75">{description}</p>
-              </article></Reveal>
-            ))}
+            ].map(([title, description], index) => {
+              const Icon = WHY_ICONS[index];
+              return <Reveal key={title} delay={index * .06}><article className="prod-why-card">
+                <Icon className="prod-panel-icon" size={24} aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article></Reveal>;
+            })}
           </div>
         </div>
       </section>
       <section id="production-showreel" className="ip-section prod-section" aria-labelledby="prod-showreel-heading">
         <div className="prod-container">
-          <Reveal>
-            <span className="prod-kicker">Our Showreel</span>
-            <h2 id="prod-showreel-heading" className="prod-section-heading mt-3">Every Frame Has a Purpose.</h2>
-            <p className="my-5 text-[15px] text-white/80">Explore our creative productions, commercial films, corporate stories, photography and digital content.</p>
-            <video id="production-showreel-video" className="w-full rounded-2xl" src="/videos/creatox-agency-film-web.mp4" controls playsInline preload="none" poster="/images/agency-film-poster.webp" aria-label="Creatox showreel" />
-            <h3 className="prod-section-heading mt-10">Have a Story to Tell?</h3>
-            <p className="my-5 max-w-2xl text-[15px] text-white/80">A powerful idea deserves an equally powerful visual experience. Whether you are planning a commercial, corporate film, brand campaign or creative content series, we are ready to bring your vision to life.</p>
-            <div className="flex flex-wrap gap-3">
-              <Link className="prod-btn-primary rounded-full bg-[#DC2626] px-6 py-3 text-white" href="/contact-us/">Start Your Production</Link>
-              <Link className="rounded-full border border-white/20 px-6 py-3" href="/projects/">Explore Our Portfolio</Link>
-              <Link className="rounded-full border border-white/20 px-6 py-3" href="/contact-us/">Discuss Your Project</Link>
+          <Reveal className="prod-reel-header">
+            <div><span className="prod-kicker">Our Showreel</span><h2 id="prod-showreel-heading" className="prod-section-heading">Every Frame Has a Purpose.</h2></div>
+            <p>Explore our creative productions, commercial films, corporate stories, photography and digital content.</p>
+          </Reveal>
+          <Reveal className="prod-reel-frame">
+            <video id="production-showreel-video" src="/videos/creatox-agency-film-web.mp4" controls playsInline preload="none" poster="/images/agency-film-poster.webp" aria-label="Creatox showreel" />
+          </Reveal>
+          <Reveal className="prod-story-panel">
+            <h3 className="prod-section-heading">Have a Story to Tell?</h3>
+            <div><p>A powerful idea deserves an equally powerful visual experience. Whether you are planning a commercial, corporate film, brand campaign or creative content series, we are ready to bring your vision to life.</p>
+              <div className="prod-story-actions">
+                <Link className="prod-story-primary" href="/contact-us/">Start Your Production <ArrowUpRight size={17} aria-hidden="true" /></Link>
+                <Link href="/projects/">Explore Our Portfolio <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href="/contact-us/">Discuss Your Project <ArrowRight size={15} aria-hidden="true" /></Link>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -384,42 +403,33 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
                 const isOpen = openFaqIndex === index;
                 return (
                   <Reveal key={faq.question} delay={index * 0.06}>
-                    <div
-                      className={`prod-faq-pill overflow-hidden rounded-2xl border backdrop-blur-md transition-all duration-300 ${
-                        isOpen
-                          ? "border-[#DC2626]/55 bg-white/[0.05] shadow-[0_14px_34px_rgba(0,0,0,0.55),0_0_24px_rgba(220,38,38,0.16)]"
-                          : "border-white/[0.08] bg-white/[0.03] hover:border-[#DC2626]/40 hover:bg-white/[0.045]"
-                      }`}
-                    >
+                    <div className={`prod-faq-card${isOpen ? " is-open" : ""}`}>
                       <button
                         type="button"
                         aria-expanded={isOpen}
+                        aria-controls={`prod-faq-answer-${index}`}
                         onClick={() => toggleFaq(index)}
-                        className="flex w-full items-center gap-4 px-5 py-4 text-left"
+                        className="prod-faq-question"
                       >
-                        <span className="inline-flex h-6 min-w-[30px] items-center justify-center rounded-full bg-[#DC2626] px-2 font-mono text-[10.5px] font-semibold text-white">
+                        <span className="prod-faq-number" aria-hidden="true">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <span className="flex-1 text-[14.5px] font-semibold tracking-[-0.015em] text-white">
+                        <span className="prod-faq-label">
                           {faq.question}
                         </span>
                         <span
-                          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/80 transition-transform duration-300 ${
-                            isOpen ? "rotate-45 border-[#DC2626]/60 text-white" : ""
-                          }`}
+                          className="prod-faq-icon"
                           aria-hidden="true"
                         >
                           <Plus size={15} />
                         </span>
                       </button>
 
-                      {isOpen && (
-                        <div className="border-t border-white/[0.06] px-5 pb-4 pt-3 pl-[62px]">
-                          <p className="text-[13.5px] leading-relaxed text-[#94A3B8]">
+                        <div id={`prod-faq-answer-${index}`} className="prod-faq-answer" hidden={!isOpen}>
+                          <p>
                             {faq.answer}
                           </p>
                         </div>
-                      )}
                     </div>
                   </Reveal>
                 );
@@ -443,40 +453,29 @@ export function ProductionsShowcase({ service, otherServices }: ProductionsShowc
             </h2>
           </Reveal>
 
-          <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
-            {relatedServices.map((item, index) => (
+          <div className="prod-related-grid">
+            {relatedServices.map((item, index) => {
+              const Icon = RELATED_ICONS[index % RELATED_ICONS.length];
+              return (
               <Reveal
                 key={item.slug}
                 delay={index * 0.06}
-                className={index % 2 === 1 ? "md:mt-6" : undefined}
               >
-                <article className="prod-ecosystem-card group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-7 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#DC2626]/55">
-                  <div className="prod-ecosystem-glow" aria-hidden="true" />
-                  <div className="relative z-10">
-                    <h3 className="text-[19px] font-semibold tracking-[-0.025em] text-white">
+                <Link href={`/service/${item.slug}/`} className="prod-related-card">
+                  <Icon size={24} className="prod-panel-icon" aria-hidden="true" />
+                  <div>
+                    <h3>
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#94A3B8]">
+                    <p>
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="relative z-10 mt-6">
-                    <Link
-                      href={`/service/${item.slug}/`}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-2 text-[12px] font-medium text-white/90 backdrop-blur-md transition-all duration-300 group-hover:border-[#DC2626]/65 group-hover:bg-[#DC2626] group-hover:text-white"
-                    >
-                      <span>Explore service</span>
-                      <ArrowRight
-                        size={13}
-                        className="transition-transform duration-300 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </article>
+                  <span className="prod-related-link">Explore service <ArrowUpRight size={17} aria-hidden="true" /></span>
+                </Link>
               </Reveal>
-            ))}
+            ); })}
           </div>
         </div>
       </section>

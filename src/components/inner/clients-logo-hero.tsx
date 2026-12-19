@@ -8,6 +8,7 @@ export function ClientsLogoHero({ title, description }: { title: string; descrip
   return (
     <PageHero
       eyebrow="Our clients"
+      hideEyebrow
       title={title}
       description={description}
       className="ip-hero-clients-logos"

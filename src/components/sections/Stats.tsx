@@ -49,7 +49,11 @@ export function Stats() {
           <div className="achievement-partner-logo">
             <Image src={badge.logo} alt={badge.alt} width={badge.width} height={badge.height} sizes="160px" />
           </div>
-          <span><PageText field="f7f3e45a6_14" section="Stats" label="Text">{badge.label}</PageText></span>
+          {badge.href ? (
+            <PageLink field="malabar-jalolsavam-badge-link" section="Stats" href={badge.href}>
+              {badge.label}
+            </PageLink>
+          ) : <span><PageText field="f7f3e45a6_14" section="Stats" label="Text">{badge.label}</PageText></span>}
         </li>
       ))}
     </motion.ul>
