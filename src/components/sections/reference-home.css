@@ -2272,3 +2272,28 @@ html.lenis body {
     flex: 1 0 100%;
   }
 }
+
+@media (max-width: 767px) {
+  .about-page .reference-home {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .about-page .reference-home .ref-frame {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .inner-site .about-page .ref-hero.ref-hero-about-page {
+    width: 100%;
+    min-height: 0;
+    padding: 16px 20px 36px;
+  }
+  .inner-site .about-page .ref-hero-about-page > [data-parallax-layer="3"] {
+    margin-block-start: clamp(44px, 12svh, 100px);
+  }
+  .inner-site .about-page .ref-hero-about-page .ref-title { margin-top: 0; }
+}

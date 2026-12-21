@@ -321,3 +321,109 @@ body:has(.life-iris[data-iris-active]) { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   .life-link { transition: none; }
 }
+
+.life-event-filters, .life-media-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.life-event-filters button, .life-media-filters button, .life-event-empty button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 9px 15px; border: 1px solid #b6a8a1;
+  border-radius: 50px; font-size: 13px; font-weight: 600; color: var(--life-ink);
+  background: transparent; transition: border-color .25s, color .25s, background .25s;
+}
+.life-event-filters button:hover, .life-media-filters button:hover, .life-event-empty button:hover { border-color: var(--life-red); color: var(--life-red); }
+.life-event-filters button[aria-pressed="true"], .life-media-filters button[aria-pressed="true"] { background: var(--life-red); border-color: var(--life-red); color: #fff9f0; }
+.life-event-gallery button:focus-visible { outline: 2px solid var(--life-red); outline-offset: 3px; }
+.life-event-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 18px 0 30px; padding-top: 16px; border-top: 1px solid #b6a8a1; }
+.life-event-toolbar > p { color: #574b47; font-size: 12px; }
+.life-photo-frame video { display: block; width: 100%; height: auto; aspect-ratio: auto; background: #100c0d; object-fit: contain; }
+.life-event-gallery .life-photo figcaption { flex-wrap: wrap; }
+.life-event-caption { color: var(--life-red); font-size: 11px; }
+.life-event-empty { padding: clamp(40px, 5vw, 80px) 20px; border: 1px dashed #b6a8a1; text-align: center; display: grid; justify-items: center; gap: 12px; color: #574b47; }
+.life-event-empty svg { color: var(--life-red); }
+.life-event-empty h3 { font: 500 24px var(--font-heading), sans-serif; color: var(--life-ink); }
+@media (max-width: 600px) {
+  .life-event-filters button, .life-media-filters button { padding-inline: 13px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .life-event-gallery button { transition: none; } }
+
+.life-event-gallery .life-photo-grid {
+  display: block;
+  column-count: 4;
+  column-gap: 8px;
+}
+.life-event-gallery .life-photo-grid > .life-photo {
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 8px;
+  break-inside: avoid;
+}
+.life-event-gallery .life-photo figcaption {
+  margin-top: 6px;
+  padding-bottom: 5px;
+}
+@media (max-width: 1000px) {
+  .life-event-gallery .life-photo-grid { column-count: 2; }
+}
+@media (max-width: 680px) {
+  .life-event-gallery .life-photo-grid { column-count: 1; }
+}
+
+
+
+.life-photo-open { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+.life-photo-open:focus-visible { outline: 2px solid var(--life-red); outline-offset: -3px; }
+.life-photo-lightbox {
+  position: fixed; inset: 0; width: min(96vw, 1440px); max-width: none; max-height: 94svh;
+  margin: auto; padding: 0; border: 0; background: transparent; color: #fff9f0; overflow: visible;
+}
+.life-photo-lightbox::backdrop { background: #080608ed; }
+.life-photo-lightbox-content { position: relative; display: grid; justify-items: center; gap: 12px; padding: 52px 16px 16px; }
+.life-photo-lightbox-content img { display: block; max-width: 100%; max-height: 77svh; width: auto; height: auto; object-fit: contain; }
+.life-photo-lightbox-content p { text-align: center; font-size: 13px; }
+.life-photo-lightbox-close { position: absolute; top: 0; right: 16px; display: grid; place-items: center; width: 44px; height: 44px; color: white; background: #201b1c; border: 1px solid #ffffff44; border-radius: 50%; }
+.life-photo-lightbox-close:hover { background: var(--life-red); }
+.life-photo-lightbox-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Instagram-inspired social gallery, with real studio photos. */
+.life-instagram {
+  --insta-accent: linear-gradient(125deg, #f9a633, #ed426c 43%, #b331ad 72%, #663cc2);
+  background: radial-gradient(ellipse at 0% 0%, #fce7d3 0%, transparent 35%),
+    radial-gradient(ellipse at 100% 100%, #f2ddf7 0%, transparent 42%), #fff9f7;
+  color: #21191e;
+}
+.life-instagram-heading { align-items: center; }
+.life-instagram-profile { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); min-width: 0; }
+.life-instagram-avatar {
+  display: grid; place-items: center; flex-shrink: 0; width: clamp(62px, 7.8vw, 110px);
+  aspect-ratio: 1; border-radius: 50%; background: var(--insta-accent); color: #fff;
+  box-shadow: inset 0 0 0 5px #fff9f7, inset 0 0 0 8px #fff5; 
+}
+.life-instagram-label { color: #b52b80; font-size: 12px; font-weight: 650; letter-spacing: .04em; margin-bottom: 6px; }
+.life-instagram-heading h2 { font-size: clamp(28px, 4vw, 58px); }
+.life-instagram-profile-link {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+  padding: 10px 18px; margin-top: 12px; border-radius: 999px;
+  background: var(--insta-accent); color: #fff; font-weight: 650; font-size: 13px;
+}
+.life-instagram-profile-link:hover { filter: brightness(.94); }
+.life-instagram-profile-link:focus-visible, .life-instagram-post-top a:focus-visible,
+.life-instagram-controls button:focus-visible { outline: 2px solid #9b308d; outline-offset: 3px; }
+.life-instagram-controls button { border-color: #e1c6da; color: #a12d83; background: #fff; }
+.life-instagram-controls button:not(:disabled):hover { border-color: #b331ad; color: #b331ad; }
+.life-instagram-post { background: #fff; border: 1px solid #e9dce2; border-radius: 14px; overflow: hidden; margin: 0; }
+.life-instagram-post-top { display: flex; align-items: center; gap: 9px; padding: 11px 13px; font-size: 13px; font-weight: 650; }
+.life-instagram-post-avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; color: #fff; background: var(--insta-accent); }
+.life-instagram-post-top a { display: grid; place-items: center; margin-left: auto; width: 34px; height: 34px; border-radius: 50%; color: #a12d83; }
+.life-instagram-post-top a:hover { background: #f9ebf5; }
+.life-instagram-post .life-instagram-photo { aspect-ratio: 4 / 3; }
+.life-instagram-post .life-instagram-photo img { transition: transform .55s cubic-bezier(.22,1,.36,1); }
+.life-instagram-post .life-instagram-photo:hover img { transform: scale(1.035); }
+.life-instagram-post figcaption { color: #4d4048; font-size: 13px; padding: 13px; margin: 0; }
+.life-instagram-post-caption { font-weight: 700; color: #21191e; }
+@media (max-width: 600px) {
+  .life-instagram-profile { align-items: flex-start; }
+  .life-instagram-avatar { width: 58px; }
+  .life-instagram-avatar svg { width: 25px; height: 25px; }
+  .life-instagram-heading h2 { font-size: clamp(23px, 7vw, 38px); }
+  .life-instagram-profile-link { padding-inline: 12px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .life-instagram-post .life-instagram-photo img { transition: none; } }
