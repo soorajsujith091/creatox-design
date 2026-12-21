@@ -17,7 +17,7 @@ import fs from "fs";
 import path from "path";
 import Link from "next/link";
 import teamSeedData from "@/data/website/team.json";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Clock3, Mail, MapPin, Phone, UserRound } from "lucide-react";
 import { PageHero, SectionIntro } from "./shell";
 import { InnerHeroNavigation } from "./hero-navigation";
 import { EnquiryForm, MagneticLink } from "./interactions";
@@ -25,12 +25,12 @@ import { articles, companyPages, getProjects, innerServices, JsonLd, siteUrl, so
 import { AgencyPrinciples } from "./agency-principles";
 import { companyInfo } from "@/data/stats";
 import { ProjectEditorialShowcase } from "./ProjectEditorialShowcase";
-import { StickyCardStack, StackCardItem } from "./StickyCardStack";
 import { LifeEditorial } from "./life-editorial";
 import { SelectedWorkScroll } from "../ui/selected-work-scroll";
 import { websiteProjects } from "./ServiceWorks";
 import { CaseStudiesHero } from "./case-studies-hero";
 import { ContactGlobe } from "@/components/ui/contact-globe";
+import { MosaicPullbackGrid } from "@/components/ui/mosaic-pullback-grid";
 import { CmsImage } from "@/components/CmsImage";
 import "./contact-hello.css";
 import { CareersBentoShowcase } from "./CareersBentoShowcase";
@@ -43,72 +43,6 @@ import "./team-hero.css";
 import { WorksMosaicGrid } from "./WorksMosaicGrid";
 import { WorksWorkflowShowcase } from "./WorksWorkflowShowcase";
 import { SiriOrb } from "@/components/SiriOrb";
-
-const expoCards: StackCardItem[] = [
-  {
-    image: "/images/expo-celebration-aaha-armaadam.webp",
-    eyebrow: "01 / CAMPAIGN",
-    title: "Aaha Armaadam Celebrations",
-    description: "Vibrant regional cultural campaign that brought excitement and energy to audiences across Malabar.",
-    tags: ["Event Branding", "Creative Posters", "Regional Impact"],
-  },
-  {
-    image: "/images/expo-creatox-21m-reach.jpg",
-    eyebrow: "02 / DIGITAL ADS",
-    title: "21 Million+ Campaign Reach",
-    description: "Performance-driven social media ads and content that generated over 21M impressions and 1 Lakh+ walk-ins.",
-    tags: ["Viral Reach", "Social Marketing", "100k+ Visitors"],
-  },
-  {
-    image: "/images/expo-theyyam-night-roof.webp",
-    eyebrow: "03 / CULTURE",
-    title: "Theyyam Heritage & Night Lights",
-    description: "Fusing traditional Malabar artforms and festive night vibes with modern design execution.",
-    tags: ["Cultural Fusion", "Heritage Campaign", "Visual Art"],
-  },
-  {
-    image: "/images/expo-concert-friends-celebration.webp",
-    eyebrow: "04 / EXPERIENCES",
-    title: "Live Concert & Evening Revelry",
-    description: "Immersive on-ground music concerts and celebrations connecting thousands of visitors and families.",
-    tags: ["Mega Concert", "Crowd Engagement", "Live Event"],
-  },
-  {
-    image: "/images/expo-business-growth-booth.webp",
-    eyebrow: "05 / COMMERCE",
-    title: "Business Stalls & Trade Pavilions",
-    description: "Strategic exhibition layout, branded stalls, and trade booths driving high B2B networking and retail sales.",
-    tags: ["B2B Expo", "Trade Pavilions", "Brand Exposure"],
-  },
-  {
-    image: "/images/expo-its-time-2025.webp",
-    eyebrow: "06 / COUNTDOWN",
-    title: "It's Time — Grand Malabar Expo 2025",
-    description: "High-anticipation teaser poster building excitement ahead of the three-day mega showcase at Police Ground, Kannur.",
-    tags: ["Teaser Campaign", "Event Launch", "Visual Design"],
-  },
-  {
-    image: "/images/expo-kannur-travel-suitcase.webp",
-    eyebrow: "07 / DESTINATION",
-    title: "All Roads Lead to Kannur",
-    description: "Playful travel-themed creative highlighting shopping, live concerts, food, and family entertainment.",
-    tags: ["Destination", "Social Media", "Creative Poster"],
-  },
-  {
-    image: "/images/expo-tea-stall-news.webp",
-    eyebrow: "08 / STORYTELLING",
-    title: "Local Buzz & Breaking News",
-    description: "Illustrated storytelling creative capturing everyday conversations and community excitement around the expo.",
-    tags: ["Illustration", "Community", "Regional Connect"],
-  },
-  {
-    image: "/images/expo-stress-to-enjoyment.webp",
-    eyebrow: "09 / LIFESTYLE",
-    title: "From Stress to Enjoyment",
-    description: "Contrast-driven campaign visual inviting working professionals and families to unwind at the expo.",
-    tags: ["Lifestyle", "Brand Storytelling", "Campaign"],
-  },
-];
 
 type Block = { type: string; text: string };
 function Blocks({ blocks }: { blocks: Block[] }) {
@@ -380,12 +314,61 @@ export function CareerPage() {
   );
 }
 export function ContactPage() {
-  return <><InnerHeroNavigation /><section className="ip-section cx-contact-hello" aria-labelledby="contact-hello-heading"><header><h1 id="contact-hello-heading"><PageText field="748fdfbe0_39" section="page content" label="Heading">{"Good things start with a conversation."}</PageText></h1></header>
-      <div className="cx-contact-hello-grid">
-        <div className="cx-contact-hello-details"><dl className="ip-directory"><div><dt><PageText field="748fdfbe0_40" section="page content" label="Text">{"Email"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_42" section="page content" label="Text">{"Call us"}</PageText></dt><dd><PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor><PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_45" section="page content" label="Text">{"Visit our studio"}</PageText></dt><dd><address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address><PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer"><PageText field="748fdfbe0_47" section="page content" label="Text">{"Get directions ↗"}</PageText></PageAnchor></dd></div><div><dt><PageText field="748fdfbe0_48" section="page content" label="Text">{"Office hours"}</PageText></dt><dd><PageText field="748fdfbe0_49" section="page content" label="Text">{"Monday–Saturday"}</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">{"9:30 AM–6:00 PM IST"}</PageText></dd></div><div><dt><PageText field="748fdfbe0_51" section="page content" label="Text">{"Let’s connect"}</PageText></dt><dd><PageText field="748fdfbe0_52" section="page content" label="Text">{"Mithun Kana Veettil"}</PageText><br /><span style={{ color: "#888", fontSize: 14 }}><PageText field="748fdfbe0_53" section="page content" label="Text">{"Founder & CEO"}</PageText></span></dd></div></dl><ContactGlobe /></div>
-        <div className="cx-contact-hello-form"><h2><PageText field="748fdfbe0_54" section="page content" label="Heading">{"Tell us what you have in mind."}</PageText></h2><EnquiryForm /></div>
-      </div>
-    </section></>;
+  return (
+    <>
+      <section className="ip-section cx-contact-hello" aria-labelledby="contact-hello-heading">
+        <InnerHeroNavigation overlay />
+        <header className="cx-contact-heading">
+          <h1 id="contact-hello-heading"><PageText field="748fdfbe0_39" section="page content" label="Heading">Good things start with a conversation.</PageText></h1>
+          <p>Tell us about your next project, or connect directly with our team in Kannur.</p>
+        </header>
+        <div className="cx-contact-hello-grid">
+          <div className="cx-contact-hello-form" id="enquiry">
+            <h2><PageText field="748fdfbe0_54" section="page content" label="Heading">Tell us what you have in mind.</PageText></h2>
+            <p className="cx-contact-form-hint">Fields marked with an asterisk are required.</p>
+            <EnquiryForm />
+          </div>
+          <aside className="cx-contact-hello-details" aria-labelledby="contact-details-heading">
+            <h2 id="contact-details-heading">Get in touch.</h2>
+            <dl className="ip-directory">
+              <div>
+                <Mail className="cx-contact-icon" size={21} aria-hidden="true" />
+                <dt><PageText field="748fdfbe0_40" section="page content" label="Text">Email</PageText></dt>
+                <dd><PageAnchor field="anchor_7f7329be6_2" section="page-content" href={`mailto:${companyInfo.email}`}><PageText field="748fdfbe0_41" section="page content" label="Text">{companyInfo.email}</PageText><ArrowUpRight size={15} aria-hidden="true" /></PageAnchor></dd>
+              </div>
+              <div>
+                <Phone className="cx-contact-icon" size={21} aria-hidden="true" />
+                <dt><PageText field="748fdfbe0_42" section="page content" label="Text">Call us</PageText></dt>
+                <dd>
+                  <PageAnchor field="anchor_7f7329be6_3" section="page-content" href="tel:+918086082888"><PageText field="748fdfbe0_43" section="page content" label="Text">{companyInfo.phone1}</PageText></PageAnchor>
+                  <PageAnchor field="anchor_7f7329be6_4" section="page-content" href="tel:+919613882888"><PageText field="748fdfbe0_44" section="page content" label="Text">{companyInfo.phone2}</PageText></PageAnchor>
+                </dd>
+              </div>
+              <div>
+                <Clock3 className="cx-contact-icon" size={21} aria-hidden="true" />
+                <dt><PageText field="748fdfbe0_48" section="page content" label="Text">Office hours</PageText></dt>
+                <dd><PageText field="748fdfbe0_49" section="page content" label="Text">Monday–Saturday</PageText><br /><PageText field="748fdfbe0_50" section="page content" label="Text">9:30 AM–6:00 PM IST</PageText></dd>
+              </div>
+              <div>
+                <UserRound className="cx-contact-icon" size={21} aria-hidden="true" />
+                <dt><PageText field="748fdfbe0_51" section="page content" label="Text">Let’s connect</PageText></dt>
+                <dd><PageText field="748fdfbe0_52" section="page content" label="Text">Mithun Kana Veettil</PageText><br /><span className="cx-contact-secondary"><PageText field="748fdfbe0_53" section="page content" label="Text">Founder & CEO</PageText></span></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+        <section className="cx-contact-studio" aria-labelledby="contact-studio-heading">
+          <div className="cx-contact-studio-copy">
+            <MapPin className="cx-contact-studio-icon" size={26} aria-hidden="true" />
+            <h2 id="contact-studio-heading"><PageText field="748fdfbe0_45" section="page content" label="Text">Visit our studio</PageText></h2>
+            <address><PageText field="748fdfbe0_46" section="page content" label="Text">{companyInfo.address}</PageText></address>
+            <PageAnchor field="anchor_7f7329be6_5" section="page-content" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`} target="_blank" rel="noopener noreferrer" className="cx-contact-directions"><PageText field="748fdfbe0_47" section="page content" label="Text">Get directions</PageText><ArrowUpRight size={17} aria-hidden="true" /></PageAnchor>
+          </div>
+          <ContactGlobe />
+        </section>
+      </section>
+    </>
+  );
 }
 const worksMosaicSlugs = [
   "humble-jo",
@@ -679,13 +662,35 @@ export function ArticlePage({ slug }: { slug: string }) {
     </>
   );
 }
+const expoMosaicTiles = [
+  { src: "/images/expo-celebration-aaha-armaadam.webp", title: "Aaha Armaadam celebration poster" },
+  { src: "/images/expo-business-growth-booth.webp", title: "Expo business showcase" },
+  { src: "/images/expo-theyyam-night-roof.webp", title: "Theyyam heritage campaign" },
+  { src: "/images/expo-concert-friends-celebration.webp", title: "Expo live concert" },
+  { src: "/images/expo-kannur-travel-suitcase.webp", title: "Kannur destination campaign" },
+  { src: "/images/expo-tea-stall-news.webp", title: "Regional community campaign" },
+  { src: "/images/expo-painters-brick-wall.webp", title: "Expo street artwork" },
+  { src: "/images/expo-its-time-2025.webp", title: "Grand Malabar Expo 2025 launch poster" },
+  { src: "/images/expo-stress-to-enjoyment.webp", title: "From stress to enjoyment campaign" },
+  { src: "/images/expo-yellow-travel-suitcase.webp", title: "Expo travel creative" },
+  { src: "/images/expo-its-time-framing.webp", title: "It's Time campaign artwork" },
+  { src: "/images/expo-tea-shop-breaking-news.webp", title: "Breaking news campaign poster" },
+  { src: "/images/grand-expo-concept-launch.jpg", title: "Grand Malabar Expo concept launch" },
+  { src: "/images/grand-expo-poster-series.jpg", title: "Grand Malabar Expo poster series" },
+  { src: "/images/expo-creatox-21m-reach.jpg", title: "Grand Malabar Expo campaign reach" },
+];
 export function ExpoPage() {
   const source = sourcePages.find(page => page.slug === "grand-malabar-expo")!;
   return (
     <div className="expo-page-wrapper">
-      <PageHero eyebrow="Grand Malabar Expo 2025" title={companyPages["grand-malabar-expo"].title} description="A powerful convergence of brands, businesses and opportunities. Explore the creative work behind a remarkable event." image={source.images[0]} imageAlt="Grand Malabar Expo 2025" />
-      <section className="ip-section"><SectionIntro label="What we achieved" title="From strategic planning to powerful execution."><p><PageText field="748fdfbe0_65" section="page content" label="Text">{"A vibrant platform connecting businesses, brands and communities. Creatox helped the expo reach audiences through social media, branding, website development and digital advertising."}</PageText></p></SectionIntro><div className="ip-metrics"><div><strong><PageText field="748fdfbe0_66" section="page content" label="Text">{"1L+"}</PageText></strong><span><PageText field="748fdfbe0_67" section="page content" label="Text">{"Happy visitors"}</PageText></span></div><div><strong><PageText field="748fdfbe0_68" section="page content" label="Text">{"21M+"}</PageText></strong><span><PageText field="748fdfbe0_69" section="page content" label="Text">{"Social content views"}</PageText></span></div><div><strong><PageText field="748fdfbe0_70" section="page content" label="Text">{"2025"}</PageText></strong><span><PageText field="748fdfbe0_71" section="page content" label="Text">{"Grand Malabar Expo"}</PageText></span></div></div></section>
-      <section className="ip-section expo-campaign-section"><SectionIntro label="Visual storytelling" title="A closer look at the campaign."><p><PageText field="748fdfbe0_74" section="page content" label="Text">{"From eye-catching posters to engaging reels and performance-driven ad creatives, each piece brought together strategy and precise execution."}</PageText></p></SectionIntro><StickyCardStack items={expoCards} sectionEyebrow="VISUAL ARCHIVE" sectionTitle="A closer look at the campaign" /></section>
+      <PageHero eyebrow="Grand Malabar Expo 2025" title={companyPages["grand-malabar-expo"].title} description="A powerful convergence of brands, businesses and opportunities. Explore the creative work behind a remarkable event." image={source.images[0]} imageAlt="Grand Malabar Expo 2025" className="ip-hero-grand-expo" />
+      <MosaicPullbackGrid
+        tiles={expoMosaicTiles}
+        label="What we achieved"
+        title="From strategic planning to powerful execution."
+        description={<PageText field="748fdfbe0_65" section="page content" label="Text">A vibrant platform connecting businesses, brands and communities. Creatox helped the expo reach audiences through social media, branding, website development and digital advertising.</PageText>}
+        metrics={<div className="ip-metrics"><div><strong><PageText field="748fdfbe0_66" section="page content" label="Text">1L+</PageText></strong><span><PageText field="748fdfbe0_67" section="page content" label="Text">Happy visitors</PageText></span></div><div><strong><PageText field="748fdfbe0_68" section="page content" label="Text">21M+</PageText></strong><span><PageText field="748fdfbe0_69" section="page content" label="Text">Social content views</PageText></span></div><div><strong><PageText field="748fdfbe0_70" section="page content" label="Text">2025</PageText></strong><span><PageText field="748fdfbe0_71" section="page content" label="Text">Grand Malabar Expo</PageText></span></div></div>}
+      />
     </div>
   );
 }

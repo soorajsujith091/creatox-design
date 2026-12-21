@@ -34,6 +34,8 @@
 .prime-page a:focus-visible, .prime-home-intro a:focus-visible { outline: 2px solid var(--prime-gold); outline-offset: 4px; }
 .prime-about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 7vw, 100px); align-items: center; }
 .prime-about p:not(.prime-label) { color: var(--prime-muted); margin: 0 0 16px; }
+.prime-about-copy h2 { margin-bottom: 24px; }
+.prime-about-emblem { display: grid; place-items: center; min-width: 0; }
 .prime-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: clamp(26px, 4vw, 48px); }
 .prime-section-heading > p { max-width: 33ch; color: var(--prime-muted); margin: 0; }
 #prime-services { scroll-margin-top: 90px; }
@@ -144,4 +146,79 @@
 @media(max-width:767px) {
   .prime-home-intro .prime-home-inner { grid-template-columns:minmax(0,1fr); text-align:center; }
   .prime-home-coin { width:min(100%,340px); }
+}
+
+/* Premium scroll-driven service cards. */
+.prime-page .card-deal-static { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.prime-deal-face { container-type: inline-size; height: 100%; width: 100%; border: 1px solid #e9c98d38; border-radius: 18px; background: var(--deal-bg, #161114); color: var(--deal-ink, #f8f4ee); }
+.prime-deal-content { padding: clamp(15px, 4.5cqw, 26px); }
+.prime-deal-face .prime-service-number { color: var(--deal-ink, #e9c98d); margin: 0 0 12px; }
+.prime-deal-face h3 { font: 500 clamp(19px, 5.5cqw, 30px)/1.12 var(--font-heading), sans-serif; letter-spacing: -.035em; margin: 0; }
+.prime-page .prime-deal-face p.prime-deal-description { font-size: clamp(12px, 3cqw, 15px); line-height: 1.45; color: var(--deal-mute, #c6bec0); margin: 10px 0 15px; }
+.prime-deal-face ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; list-style: none; padding: 0; margin: 0; }
+.prime-deal-face li { display: flex; align-items: baseline; gap: 6px; font-size: clamp(11px, 2.8cqw, 14px); line-height: 1.35; overflow-wrap: anywhere; }
+.prime-deal-face li::before { content: ""; flex: 0 0 4px; height: 4px; border-radius: 50%; background: var(--deal-ink, #e9c98d); }
+.card-deal-static .prime-deal-face { min-height: 300px; }
+@media (max-width: 799px) {
+  .prime-page .card-deal-static { grid-template-columns: minmax(0, 1fr); }
+  .card-deal-static .prime-deal-face { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+
+
+
+.prime-page .prime-about { padding-bottom: clamp(24px, 3vw, 48px); }
+#prime-services { padding-block: clamp(20px, 2.5vw, 40px); }
+#prime-services .prime-section-heading { margin-bottom: 12px; }
+
+#prime-services { width: 100%; max-width: none; }
+#prime-services .prime-section-heading { padding-inline: 4%; }
+#prime-services .card-deal-static { margin-inline: 16px; }
+
+@media (min-width: 1440px) {
+  #prime-services .card-deal-static { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.prime-page .prime-about {
+  width: 100%;
+  max-width: none;
+  padding-inline: 4%;
+}
+
+.prime-page .prime-final {
+  position: relative;
+  background: linear-gradient(180deg, #080608 0%, #08060830 18%, #08060820 75%, #080608 100%),
+    url("/images/prime-final-gold-architecture.png") center / cover no-repeat, #080608;
+}
+.prime-final > .prime-section { padding-block: clamp(80px, 10vw, 160px); }
+.prime-final p:not(.prime-label) { color: #eee6da; }
+@media (max-width: 640px) {
+  .prime-page .prime-final {
+    background-image: linear-gradient(180deg, #080608 0%, #08060835 20%, #08060835 80%, #080608 100%),
+      url("/images/prime-final-gold-architecture.png");
+  }
+  .prime-final > .prime-section { padding-block: 72px; }
+}
+
+
+.prime-reveal-hero .dlr-photo { filter: none; object-fit: cover; }
+.prime-reveal-hero .dlr-picture::after {
+  background: linear-gradient(90deg, #080608ec 0%, #08060880 34%, transparent 72%),
+    linear-gradient(180deg, #080608 0%, transparent 22%, transparent 78%, #080608 100%);
+}
+@media (max-width: 767px) {
+  .prime-reveal-hero .dlr-picture::after {
+    background: linear-gradient(180deg, #080608 0%, #08060880 35%, transparent 70%, #080608 100%);
+  }
+}
+
+.prime-page .prime-industries {
+  background: linear-gradient(180deg, #080608 0%, #08060830 24%, #08060830 75%, #080608 100%),
+    linear-gradient(90deg, #08060830, #08060815 50%, #08060880),
+    url("/images/prime-industries-gold-network.png") center / cover no-repeat, #080608;
+}
+.prime-industries .prime-industry-list li { background: #080608c9; border-color: #e9c98d60; }
+@media (max-width: 767px) {
+  .prime-page .prime-industries { background-position: center, center, 65% center; }
 }

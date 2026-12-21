@@ -50,7 +50,6 @@ const marketGrowServices = new Set(["social-media-management", "ads-and-campaign
 const marketPortfolioSlugs = [sunitha, amana, bodhis, fizzy, sheetal, secura, "fathima-hospital", "nile-food-products", "kamath-ceramics", greenTrail];
 const designPortfolioSlugs: Record<string, string[]> = {
   "branding-and-design": ["humble-jo", "pink-papilio", "best-western-plus", "nile-food-products", "desham-brings", "canice-branding-digital-marketing-case-study", "kamath-ceramics"],
-  "creative-branding": [farmRich, "pack-n-fresh-website-development", "best-western-premier", "humble-jo", "canice-branding-digital-marketing-case-study", "desham-brings"],
   productions: [amana, greenTrail, sheetal, "fathima-hospital", "nile-food-products", "edusia"],
 };
 
@@ -114,7 +113,7 @@ export function ServiceWorks({ slug, projects }: { slug: string; projects: Proje
       </section>
     );
   }
-  if (buildTransformServices.has(slug)) {
+  if (slug === "creative-branding" || buildTransformServices.has(slug)) {
     return <WebsiteWorks />;
   }
   const featured = (selection?.slugs ?? []).flatMap(projectSlug => {

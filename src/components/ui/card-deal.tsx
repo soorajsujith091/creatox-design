@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import "./card-deal.css";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 export type DealCard = {
   /** The card's face. It fills the card, so size type with container units (cqw) if you like. It's drawn twice:
@@ -36,10 +36,13 @@ type Props = {
    *  landed, 0 to 1) and --pan (how far a phone's stack has scrolled up, in pixels). */
   children?: ReactNode;
   footer?: ReactNode;
+  minCardHeight?: number;
+  bendCards?: boolean;
+  fullWidth?: boolean;
   className?: string;
 };
 
-const SEG = 24; // strips per card, so the curl reads as one smooth bend
+const SEG = 16; // strips per card, so the curl reads as one smooth bend
 const HALF = SEG / 2;
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (t: number) => t * t * (3 - 2 * t);
@@ -150,11 +153,14 @@ export function CardDeal({
   footroom = 0.12,
   children,
   footer,
+  minCardHeight = 0,
+  bendCards = true,
+  fullWidth = false,
   className = "",
 }: Props) {
+  
   const section = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDivElement>(null);
-  const hasIntro = Boolean(children);
   const settings = useRef({
     columns,
     aspect,
@@ -172,12 +178,10 @@ export function CardDeal({
     const pane = panel.current!;
     const els = Array.from(pane.querySelectorAll<HTMLDivElement>("[data-card]"));
     const light = pane.querySelector<HTMLDivElement>("[data-light]")!;
-    if (
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver === "undefined" ||
-      typeof ResizeObserver === "undefined"
-    ) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const n = els.length;
+    if (reduced || !n) return;
+    sec.setAttribute("data-deal-active", "");
     let raf = 0;
     let then = performance.now();
     let P = -1;
@@ -196,19 +200,19 @@ export function CardDeal({
       const { columns, aspect, length, headroom, footroom } = settings.current;
       // Phones get one column at full width; when that's taller than the screen the section grows and the stack
       // scrolls up as the cards land, so every card is seen arriving.
-      const phone = W < 640;
-      const cols = phone ? 1 : Math.min(columns, n);
+      const phone = W < (minCardHeight ? 800 : 640);
+      const cols = phone ? 1 : Math.min(fullWidth && W < 1440 ? 2 : columns, n);
       const rows = Math.ceil(n / cols);
       const gap = phone ? 14 : Math.min(22, Math.max(12, W * 0.014));
-      const availW = Math.min(W * 0.9, 1100);
+      const availW = fullWidth ? W - 2 * gap : Math.min(W * 0.9, 1100);
       const availH = H * (1 - headroom - footroom);
       const w = phone
         ? Math.min(availW, 520)
-        : Math.min(
+        : fullWidth ? (availW - gap * (cols - 1)) / cols : Math.min(
             (availW - gap * (cols - 1)) / cols,
-            (availH - gap * (rows - 1)) / rows / aspect,
+            Math.max(minCardHeight ? 360 : 0, (availH - gap * (rows - 1)) / rows / aspect),
           );
-      size = { w, h: w * aspect };
+      size = { w, h: Math.max(minCardHeight, fullWidth && !phone ? Math.min(w * aspect, (availH - gap * (rows - 1)) / rows) : w * aspect) };
       const totalW = cols * w + (cols - 1) * gap;
       const totalH = rows * size.h + (rows - 1) * gap;
       overflow = Math.max(0, totalH - availH);
@@ -242,14 +246,18 @@ export function CardDeal({
       const { curl } = settings.current;
 
       const rect = sec.getBoundingClientRect();
-      const target = clamp(-rect.top / Math.max(1, rect.height - H));
-      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 7));
+      const target = reduced
+        ? 1
+        : minCardHeight
+          ? clamp((H * 0.65 - rect.top) / Math.max(1, rect.height - H + H * 0.65))
+          : clamp(-rect.top / Math.max(1, rect.height - H));
+      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 12));
       pane.style.setProperty("--p", P.toFixed(4));
 
       // One card after another: each starts STEP after the last and takes FLIGHT to land.
       // Each flight is long and the next starts well before it ends, so two cards are usually in the air.
-      const START = hasIntro ? 0.19 : 0.04;
-      const FLIGHT = (0.8 - START) / (1 + (n - 1) * 0.32);
+      const START = minCardHeight ? 0 : 0.04;
+      const FLIGHT = n > 1 ? (0.8 - START) / (1 + (n - 1) * 0.32) : 0.76;
       const STEP = FLIGHT * 0.32;
       const pt = clamp(
         (P - (START + FLIGHT * 0.8)) / (0.95 - (START + FLIGHT * 0.8)),
@@ -261,16 +269,16 @@ export function CardDeal({
       els.forEach((el, i) => {
         const g = { x: grid[i].x, y: grid[i].y - pan };
         const s = side[i];
-        const run = (P - START - i * STEP) / FLIGHT;
+        const run = reduced ? 9 : (P - START - i * STEP) / FLIGHT;
         const t = clamp(run);
         // Rising from below its own corner, almost straight up into the cell, fast then settling.
         const e = 1 - (1 - t) ** 1.45;
         const u = 1 - e;
         const from = {
-          x: g.x + s * W * 0.2,
-          y: H / 2 + size.h * 0.75 + H * 0.08,
+          x: g.x + s * W * (minCardHeight ? 0.08 : 0.2),
+          y: minCardHeight ? g.y + size.h * 0.3 : H / 2 + size.h * 0.75 + H * 0.08,
         };
-        const via = { x: g.x + s * W * 0.03, y: g.y + H * 0.3 };
+        const via = { x: g.x + s * W * 0.03, y: g.y + H * (minCardHeight ? 0.06 : 0.3) };
         const x = u * u * from.x + 2 * u * e * via.x + e * e * g.x;
         const y = u * u * from.y + 2 * u * e * via.y + e * e * g.y;
         const z = Math.sin(Math.PI * t) * 140;
@@ -282,10 +290,11 @@ export function CardDeal({
         const rz = -s * 58 * v ** 1.2;
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
         el.style.visibility = t <= 0 ? "hidden" : "visible";
+        if (!bendCards) el.style.opacity = smooth(clamp(t / 0.18)).toFixed(3);
 
         // Curled on its inner edge (the side facing the middle of the grid), bending away like a sheet caught by
         // the wind, and still a little curled until it's down.
-        const bend = curl * (1 - t) ** 1.2;
+        const bend = reduced || !bendCards ? 0 : curl * (1 - t) ** 1.2;
         const inner = bend / HALF;
         const outer = (bend * 0.08) / HALF;
         const flat = bend < 0.25;
@@ -304,7 +313,10 @@ export function CardDeal({
         // coming up from the bottom left, about as the next card lands.
         el.style.setProperty(
           "--fill",
-          (smooth(clamp(t / 0.55)) * (1 - smooth(clamp((run - 0.95) / 0.4)))).toFixed(3),
+          (reduced
+            ? 0
+            : smooth(clamp(t / 0.55)) * (1 - smooth(clamp((run - 0.95) / 0.4)))
+          ).toFixed(3),
         );
         landed += smooth(clamp((t - 0.6) / 0.4)) / n;
       });
@@ -336,6 +348,12 @@ export function CardDeal({
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
+        if (!visible) {
+          cancelAnimationFrame(raf);
+          running = false;
+          P = -1;
+          return;
+        }
         wake();
       },
       { rootMargin: "100px" },
@@ -343,7 +361,6 @@ export function CardDeal({
     io.observe(sec);
     addEventListener("scroll", wake, { passive: true });
 
-    sec.dataset.dealActive = "";
     layout();
     const ro = new ResizeObserver(() => {
       layout();
@@ -367,30 +384,32 @@ export function CardDeal({
     pane.addEventListener("pointermove", onMove);
     pane.addEventListener("pointerleave", onLeave);
     return () => {
+      sec.removeAttribute("data-deal-active");
+      sec.style.height = "";
       cancelAnimationFrame(raf);
       io.disconnect();
       removeEventListener("scroll", wake);
       ro.disconnect();
       pane.removeEventListener("pointermove", onMove);
       pane.removeEventListener("pointerleave", onLeave);
-      delete sec.dataset.dealActive;
-      sec.style.removeProperty("height");
     };
-  }, [cards.length, hasIntro]);
+  }, [cards.length, minCardHeight, bendCards, fullWidth]);
 
   return (
     <section
       ref={section}
       className={`relative card-deal ${className}`}
+
     >
       <div
         ref={panel}
+
         className="card-deal-stage sticky top-0 h-svh overflow-hidden"
         style={
           {
             "--tint": tint,
             "--tint-ink": tintInk,
-            "--shade": "#18070a",
+            "--shade": "#160d07",
             "--radius": `${radius}px`,
             "--p": 0,
             "--form": 0,
@@ -399,13 +418,16 @@ export function CardDeal({
         }
       >
         {children}
+        <div className="card-deal-static">
+          {cards.map((card) => <div key={card.label}>{card.content}</div>)}
+        </div>
         {/* The light behind the grid: grows as the cards land, follows the pointer, shows through the gaps. */}
         <div
           data-light
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            opacity: "var(--form)",
+            opacity: "calc(var(--form) * .35)",
             background:
               "radial-gradient(circle 34vmax at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--tint) 90%, white) 0%, color-mix(in srgb, var(--tint) 45%, transparent) 38%, transparent 70%)",
           }}
@@ -426,8 +448,8 @@ export function CardDeal({
                 data-strips
                 className="absolute inset-0 [transform-style:preserve-3d]"
               >
-                <Strip card={card} side={1} k={0} />
-                <Strip card={card} side={-1} k={0} />
+                {bendCards && <Strip card={card} side={1} k={0} />}
+                {bendCards && <Strip card={card} side={-1} k={0} />}
               </div>
               <div
                 data-flat
@@ -438,9 +460,6 @@ export function CardDeal({
               </div>
             </div>
           ))}
-        </div>
-        <div className="card-deal-static">
-          {cards.map(card => <div key={card.label}>{card.content}</div>)}
         </div>
         {footer}
       </div>

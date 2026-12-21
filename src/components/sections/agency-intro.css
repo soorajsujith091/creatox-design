@@ -36,8 +36,8 @@
 /* Compact AI robot, anchored to the upper right of the partner column. */
 .brand-perspective-marquee{position:relative;min-width:0;min-height:180px}
 .brand-perspective-track{animation:brand-perspective-scroll linear infinite}
-@keyframes brand-perspective-scroll{to{transform:translate3d(-33.333333%,0,0)}}
-@media(prefers-reduced-motion:reduce){.brand-perspective-track{animation:none}}
+@keyframes brand-perspective-scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-33.333333%,0,0)}}
+@media(prefers-reduced-motion:reduce){.brand-perspective-track{animation:none!important}}
 .brand-perspective-toggle{display:flex;align-items:center;gap:6px;margin-left:auto;min-height:36px;padding:6px 12px;color:#aaa;font-size:11px}
 .brand-perspective-toggle:hover{color:#fff}
 .brand-perspective-toggle:focus-visible{outline:2px solid #DC0208;outline-offset:3px}

@@ -1,10 +1,12 @@
 import Image from "next/image";
+import { CardDeal, type DealCard } from "@/components/ui/card-deal";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { InnerHeroNavigation } from "./hero-navigation";
 import { Reveal } from "./interactions";
 import "./prime-page.css";
 import { DaylightRevealHero } from "./PrimeRevealHero";
+import { PrimeEmblem } from "@/components/sections/PrimeEmblem";
 
 const services = [
   {
@@ -84,15 +86,28 @@ export function PrimePage() {
       </div>
 
       <section className="prime-wrap prime-section prime-about" aria-labelledby="prime-about-title">
-        <Reveal duration={1.6}><p className="prime-label">About Creatox Prime</p><h2 id="prime-about-title">Beyond conventional<br /><em>marketing.</em></h2></Reveal>
-        <Reveal duration={1.6} delay={.18}><p>Creatox Prime is the premium marketing division of Creatox Designs, created for established businesses, ambitious brands and organisations looking to elevate their market presence.</p><p>We go beyond conventional digital marketing by combining strategic brand development, creative communication, professional production, mass marketing and experiential campaigns into one integrated approach. Whether it is launching a new brand, entering a new market, celebrating a business milestone or transforming an existing brand, we bring the right strategy, creativity and execution together.</p></Reveal>
+        <Reveal duration={1.6} className="prime-about-copy"><p className="prime-label">About Creatox Prime</p><h2 id="prime-about-title">Beyond conventional<br /><em>marketing.</em></h2><p>Creatox Prime is the premium marketing division of Creatox Designs, created for established businesses, ambitious brands and organisations looking to elevate their market presence.</p><p>We go beyond conventional digital marketing by combining strategic brand development, creative communication, professional production, mass marketing and experiential campaigns into one integrated approach. Whether it is launching a new brand, entering a new market, celebrating a business milestone or transforming an existing brand, we bring the right strategy, creativity and execution together.</p></Reveal>
+        <Reveal duration={1.6} delay={.18} className="prime-about-emblem"><PrimeEmblem /></Reveal>
       </section>
 
       <section id="prime-services" className="prime-wrap prime-section" aria-labelledby="prime-services-title">
         <Reveal duration={1.6} className="prime-section-heading"><div><p className="prime-label">Our services</p><h2 id="prime-services-title">Built for ambition.</h2></div><p>Integrated capabilities for the next stage of your brand.</p></Reveal>
-        <div className="prime-services-grid">
-          {services.map((service, index) => <Reveal duration={1.6} key={service.title} delay={(index % 2) * .15} className="prime-service-card"><p className="prime-service-number">{String(index + 1).padStart(2, "0")}</p><h3>{service.title}</h3><p>{service.description}</p><ul>{service.offerings.map(offering => <li key={offering}>{offering}</li>)}</ul></Reveal>)}
-        </div>
+        {[0].map((offset) => {
+          const cards: DealCard[] = services.map((service, index) => ({
+            label: [service.title, service.description, ...service.offerings].join(". "),
+            content: (
+              <article className="prime-deal-face">
+                <div className="prime-deal-content">
+                  <p className="prime-service-number">{String(offset + index + 1).padStart(2, "0")}</p>
+                  <h3>{service.title}</h3>
+                  <p className="prime-deal-description">{service.description}</p>
+                  <ul>{service.offerings.map((offering) => <li key={offering}>{offering}</li>)}</ul>
+                </div>
+              </article>
+            ),
+          }));
+          return <CardDeal key={offset} cards={cards} columns={4} tint="#d3ad65" tintInk="#211608" aspect={0.8} minCardHeight={350} bendCards={false} fullWidth radius={18} length={2.2} headroom={0.07} footroom={0.1} />;
+        })}
       </section>
 
       <section className="prime-industries" aria-labelledby="prime-industries-title">

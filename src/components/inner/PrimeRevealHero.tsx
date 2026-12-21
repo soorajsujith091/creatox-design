@@ -5,8 +5,8 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { motion, useAnimationFrame, useInView, useReducedMotion } from "framer-motion";
 
-const BARE = "/images/prime-reveal/asset-00.webp";
-const FLOWERING = "/images/prime-reveal/asset-01.webp";
+const BARE = "/images/prime-reveal/prime-hero-rest.png";
+const FLOWERING = "/images/prime-reveal/prime-hero-hover.png";
 
 const INK = "#f8f4ee";
 const MOSS = "#b88a49";

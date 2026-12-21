@@ -9,8 +9,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 
 import { CmsImage } from "@/components/CmsImage";
-import { DestinationCard } from "@/components/ui/card-21";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { LiftedServiceCard } from "@/components/ui/lifted-step-deck";
+import { ArrowLeft, ArrowRight, Palette, MessageCircle, Monitor, Megaphone, Search, Users, Clapperboard, ShoppingBag, Code2, Smartphone, type LucideIcon } from "lucide-react";
 import { services } from "@/data/services";
 import { innerServices } from "@/data/inner-services";
 import { SectionLabel } from "../SectionLabel";
@@ -56,6 +56,11 @@ const serviceImages: Record<string, { src: string; alt: string; position?: strin
 };
 
 const trackCopies = [0, 1] as const;
+const serviceIcons: Record<string, LucideIcon> = {
+  "branding-design": Palette, "social-media": MessageCircle, "web-design": Monitor, "ads-campaigns": Megaphone,
+  seo: Search, "influencer-marketing": Users, productions: Clapperboard, ecommerce: ShoppingBag,
+  "custom-software": Code2, "web-mobile-apps": Smartphone,
+};
 
 export function ServicesAccordion() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -71,6 +76,8 @@ export function ServicesAccordion() {
   const inViewRef = useRef(true);
   const activeIndexRef = useRef(0);
   const touchLastXRef = useRef<number | null>(null);
+  const mouseDrag = useRef<{ start: number; last: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const reduced = useReducedMotion();
 
@@ -181,8 +188,7 @@ export function ServicesAccordion() {
     (direction: number) => {
       const step = cardStepRef.current || 360;
       if (reduced) {
-        offsetRef.current += direction * step;
-        applyTransform();
+        frameRef.current?.scrollBy({ left: direction * step, behavior: "instant" });
         return;
       }
       targetDeltaRef.current += direction * step;
@@ -201,77 +207,20 @@ export function ServicesAccordion() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <h2 id="expertise-heading"><SectionLabel text="OUR EXPERTISE" /></h2>
-          </motion.header>
-          <div className="expertise-editorial-body">
-            <div className="expertise-editorial-intro">
-              <p className="expertise-values">
-                <PageText field="9e2bafc67_7" section="Services Accordion" label="Text">
-                  {"Strategy "}
-                </PageText>
-                <span>
-                  <PageText field="9e2bafc67_10" section="Services Accordion" label="Text">
-                    {"·"}
-                  </PageText>
-                </span>{" "}
-                <PageText field="9e2bafc67_8" section="Services Accordion" label="Text">
-                  {"Creativity "}
-                </PageText>
-                <span>
-                  <PageText field="9e2bafc67_11" section="Services Accordion" label="Text">
-                    {"·"}
-                  </PageText>
-                </span>{" "}
-                <PageText field="9e2bafc67_9" section="Services Accordion" label="Text">
-                  {"Connection"}
-                </PageText>
-              </p>
-              <div className="expertise-intro-bottom">
-                <h3>
-                  <PageText field="9e2bafc67_15" section="Services Accordion" label="Heading">
-                    {"Your next"}
-                  </PageText>
-                  <br />
-                  <span>
-                    <PageText field="9e2bafc67_17" section="Services Accordion" label="Text">
-                      {"big chapter"}
-                    </PageText>
-                  </span>
-                  <br />
-                  <PageText field="9e2bafc67_16" section="Services Accordion" label="Heading">
-                    {"starts here."}
-                  </PageText>
-                </h3>
-                <p>
-                  <PageText field="9e2bafc67_18" section="Services Accordion" label="Text">
-                    {"We bring the creative and technical skills to turn your ambitions into meaningful results."}
-                  </PageText>
-                </p>
-                <div
-                  className="expertise-showcase-controls"
-                  onMouseEnter={() => {
-                    pausedRef.current = true;
-                  }}
-                  onMouseLeave={() => {
-                    pausedRef.current = false;
-                  }}
-                >
-                  <button
-                    type="button"
-                    onClick={() => move(-1)}
-                    aria-label="Previous service"
-                    aria-controls="expertise-service-grid"
-                  >
-                    <ArrowLeft size={19} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => move(1)}
-                    aria-label="Next service"
-                    aria-controls="expertise-service-grid"
-                  >
-                    <ArrowRight size={19} />
-                  </button>
+            <div className="expertise-header-title">
+              <h2 id="expertise-heading"><SectionLabel text="OUR EXPERTISE" /></h2>
+              <h3 className="expertise-header-headline">
+                <PageText field="9e2bafc67_15" section="Services Accordion" label="Heading">Your next</PageText>{" "}
+                <span><PageText field="9e2bafc67_17" section="Services Accordion" label="Text">big chapter</PageText></span><br />
+                <PageText field="9e2bafc67_16" section="Services Accordion" label="Heading">starts here.</PageText>
+              </h3>
+            </div>
+            <div className="expertise-header-copy">
+              <p><PageText field="9e2bafc67_18" section="Services Accordion" label="Text">We bring the creative and technical skills to turn your ambitions into meaningful results.</PageText></p>
+              <div className="expertise-header-navigation">
+                <div className="expertise-showcase-controls" onMouseEnter={() => { pausedRef.current = true; }} onMouseLeave={() => { pausedRef.current = false; }}>
+                  <button type="button" onClick={() => move(-1)} aria-label="Previous service" aria-controls="expertise-service-grid"><ArrowLeft size={19} aria-hidden="true" /></button>
+                  <button type="button" onClick={() => move(1)} aria-label="Next service" aria-controls="expertise-service-grid"><ArrowRight size={19} aria-hidden="true" /></button>
                 </div>
                 <div className="expertise-intro-counter" aria-hidden="true">
                   <span className="current">{String(activeIndex + 1).padStart(2, "0")}</span>
@@ -280,9 +229,35 @@ export function ServicesAccordion() {
                 </div>
               </div>
             </div>
+          </motion.header>
+          <div className="expertise-editorial-body">
             <div
               ref={frameRef}
               className="expertise-card-frame"
+              onPointerDown={event => {
+                suppressClick.current = false;
+                if (reduced || event.pointerType !== "mouse" || event.button !== 0) return;
+                mouseDrag.current = { start: event.clientX, last: event.clientX, moved: false };
+              }}
+              onPointerMove={event => {
+                const drag = mouseDrag.current;
+                if (!drag || event.pointerType !== "mouse" || !(event.buttons & 1)) return;
+                if (!drag.moved && Math.abs(event.clientX - drag.start) < 6) return;
+                if (!drag.moved) event.currentTarget.setPointerCapture(event.pointerId);
+                drag.moved = true;
+                suppressClick.current = true;
+                offsetRef.current -= event.clientX - drag.last;
+                drag.last = event.clientX;
+                applyTransform();
+              }}
+              onPointerUp={() => { mouseDrag.current = null; }}
+              onPointerCancel={() => { mouseDrag.current = null; suppressClick.current = false; }}
+              onClickCapture={event => {
+                if (!suppressClick.current) return;
+                event.preventDefault();
+                event.stopPropagation();
+                suppressClick.current = false;
+              }}
               onMouseEnter={() => {
                 pausedRef.current = true;
               }}
@@ -298,6 +273,7 @@ export function ServicesAccordion() {
                 }
               }}
               onTouchStart={event => {
+                if (reduced) return;
                 pausedRef.current = true;
                 touchLastXRef.current = event.touches[0]?.clientX ?? null;
               }}
@@ -348,15 +324,17 @@ export function ServicesAccordion() {
                       serviceDetails[service.id]?.tags ?? full?.offerings.slice(0, 2).map(item => item.title) ?? [];
                     const isActive = activeIndex === index;
                     return (
-                      <DestinationCard
+                      <LiftedServiceCard
                         field="9e2bafc67_19"
                         section="Services Accordion"
                         href={service.link}
                         key={`${copyIdx}-${service.id}`}
                         tabIndex={isClone ? -1 : undefined}
                         aria-hidden={isClone || undefined}
+                        draggable={false}
                         className={`expertise-visual-card ${isActive ? "is-active-card" : ""}`}
-                        themeColor="357 85% 24%"
+                        number={String(index + 1).padStart(2, "0")}
+                        icon={serviceIcons[service.id] ?? Palette}
                         onFocus={event => {
                           if (isClone || !event.currentTarget.matches(":focus-visible")) return;
                           offsetRef.current = index * (cardStepRef.current || 360);
