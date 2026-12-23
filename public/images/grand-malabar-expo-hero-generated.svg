@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="960" y1="0" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#211016"/>
+      <stop offset=".54" stop-color="#100b0e"/>
+      <stop offset="1" stop-color="#080608"/>
+    </linearGradient>
+    <linearGradient id="canopy" x1="1200" y1="80" x2="1510" y2="890" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e9b881"/>
+      <stop offset=".3" stop-color="#a33a37"/>
+      <stop offset="1" stop-color="#330d18"/>
+    </linearGradient>
+    <linearGradient id="red" x1="950" y1="330" x2="1500" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff5b4d"/>
+      <stop offset="1" stop-color="#a80019"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="970" y1="720" x2="1500" y2="1030" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#40202a"/>
+      <stop offset="1" stop-color="#09080a"/>
+    </linearGradient>
+    <radialGradient id="warm" cx="0" cy="0" r="1" gradientTransform="matrix(390 260 -280 420 1320 460)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e94c39" stop-opacity=".43"/>
+      <stop offset="1" stop-color="#e94c39" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lines" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="skewX(-16)">
+      <path d="M0 0v34" stroke="#f7c9a2" stroke-opacity=".1"/>
+    </pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1920v1080H0z"/>
+  <path fill="url(#warm)" d="M700 0h1220v1080H700z"/>
+  <!-- Exhibition hall architecture -->
+  <path d="M755 0h1165v1080H755z" fill="#110b0f"/>
+  <path d="M838 0h1082v600H838z" fill="url(#canopy)" opacity=".22"/>
+  <path d="M838 0h1082v600H838z" fill="url(#lines)"/>
+  <path d="m880 0 380 580m-170-580 350 580M1280 0l270 580M1500 0l180 580M1700 0l125 580" stroke="#f0c5a5" stroke-opacity=".16" stroke-width="3"/>
+  <path d="M825 596h1095v484H825z" fill="url(#floor)"/>
+  <path d="M825 596h1095" stroke="#eb4a3e" stroke-opacity=".58" stroke-width="4"/>
+  <!-- Main expo pavilion / entry -->
+  <path d="m1050 594 88-210h455l92 210v338h-635V594Z" fill="#201116" stroke="#a63b39" stroke-width="5"/>
+  <path d="m1112 528 63-150h375l67 150h-505Z" fill="#3b1820" stroke="#d65a4d" stroke-width="4"/>
+  <path d="m1170 508 42-95h298l45 95h-385Z" fill="#171014"/>
+  <path d="M1163 526h402v21h-402z" fill="url(#red)" opacity=".9"/>
+  <path d="M1090 594h555v338h-555z" fill="#0b090b" stroke="#76313a" stroke-width="3"/>
+  <path d="M1122 622h491v277h-491z" fill="#29151b"/>
+  <path d="M1146 648h443v238h-443z" fill="#180f13" stroke="#d34a3c" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M1168 676h399v210h-399z" fill="#bd4a3c" fill-opacity=".08"/>
+  <path d="M1170 886h397" stroke="#f0b28b" stroke-opacity=".55" stroke-width="3"/>
+  <!-- Exhibition stands -->
+  <g stroke="#d49b79" stroke-opacity=".55" stroke-width="3">
+    <path d="M858 668h152v264H858z" fill="#24141a"/><path d="M858 668h152v42H858z" fill="#a63031"/>
+    <path d="M1695 648h191v284h-191z" fill="#211218"/><path d="M1695 648h191v44h-191z" fill="#9e292d"/>
+    <path d="M874 738h120m-120 30h120m-120 30h120m-120 30h120"/>
+    <path d="M1715 725h150m-150 30h150m-150 30h150m-150 30h150"/>
+  </g>
+  <!-- Crowd silhouettes -->
+  <g fill="#080709">
+    <circle cx="1005" cy="840" r="27"/><path d="M970 876q35-26 70 0l23 122h-116l23-122Z"/>
+    <circle cx="1038" cy="868" r="21"/><path d="M1009 896q29-22 58 0l19 101h-96l19-101Z"/>
+    <circle cx="1668" cy="850" r="27"/><path d="M1633 886q35-26 70 0l23 112h-116l23-112Z"/>
+    <circle cx="1606" cy="872" r="20"/><path d="M1578 899q28-20 56 0l18 99h-92l18-99Z"/>
+    <circle cx="1275" cy="882" r="18"/><path d="M1251 904q24-18 48 0l16 94h-80l16-94Z"/>
+    <circle cx="1380" cy="874" r="21"/><path d="M1352 901q28-21 56 0l18 97h-92l18-97Z"/>
+    <circle cx="1480" cy="886" r="17"/><path d="M1457 907q23-16 46 0l15 91h-76l15-91Z"/>
+  </g>
+  <!-- restrained red architectural accents -->
+  <path d="M0 916h780" stroke="#dc0208" stroke-opacity=".36" stroke-width="2"/>
+  <path d="M930 1008h990" stroke="#dc0208" stroke-opacity=".48" stroke-width="3"/>
+  <path d="M100 0v1080M710 0v1080" stroke="#fff" stroke-opacity=".035" stroke-width="2"/>
+  <path d="M0 0h1920v1080H0z" fill="url(#bg)" opacity=".28"/>
+</svg>

@@ -52,6 +52,8 @@ const serviceImages: Record<string, { src: string; alt: string; position?: strin
   "web-design": { src: "/images/expertise/web-immersive.jpeg", alt: "Person exploring an immersive digital world through a VR headset", position: "50% 40%" },
   "social-media": { src: "/images/Creatoxx.jpeg", alt: "Close-up of galloping horses kicking up sand" },
   "ads-campaigns": { src: "/images/expertise/campaign-momentum.jpeg", alt: "Horse bursting through debris, suggesting momentum and breakthrough", position: "60% 47%" },
+  seo: { src: "/images/Services/SEO.png", alt: "Search Engine Optimisation service visual", position: "50% 50%" },
+  "web-mobile-apps": { src: "/images/Services/Website.png", alt: "Web and mobile application service visual", position: "50% 50%" },
   "custom-software": { src: "/images/custom-software-development.jpg", alt: "Laptop displaying code and glowing digital interface on wooden desk", position: "50% 50%" },
 };
 

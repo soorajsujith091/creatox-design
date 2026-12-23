@@ -8,17 +8,18 @@ import "./first-load-intro.css";
 
 const SESSION_KEY = "creatox_intro_seen";
 const HOME_VIDEO = "/videos/creatox-14sec-new-site.mp4";
-const WORKS_VIDEO = "/videos/creatox-showreel-15s.mp4";
 const playedInMemory = new Set<string>();
 
 export function FirstLoadIntro() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
+  const [stage, setStage] = useState<"launch" | "playing">("launch");
   const [reducedMotion, setReducedMotion] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const introType = pathname === "/" ? "home" : /^\/projects\/?$/.test(pathname) ? "works" : null;
-  const videoSrc = introType === "works" ? WORKS_VIDEO : HOME_VIDEO;
+  const checkedInitialHomeVisit = useRef(false);
+  const introType = pathname === "/" ? "home" : null;
+  const videoSrc = HOME_VIDEO;
   const sessionKey = `${SESSION_KEY}_${introType || "none"}`;
 
   useEffect(() => {
@@ -26,12 +27,19 @@ export function FirstLoadIntro() {
       setVisible(false);
       return;
     }
+    if (checkedInitialHomeVisit.current) return;
+    checkedInitialHomeVisit.current = true;
     let seen = playedInMemory.has(introType);
     try { seen ||= sessionStorage.getItem(sessionKey) === "1"; } catch {}
-    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    const replayHome = introType === "home" && navigation?.type === "reload";
     setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    setVisible(!seen || replayHome);
+    setVisible(!seen);
+    setStage("launch");
+    if (!seen) {
+      // Consume the one-time intro on the first visit, so refreshing from the
+      // launch screen or during playback opens the site directly next time.
+      playedInMemory.add(introType);
+      try { sessionStorage.setItem(sessionKey, "1"); } catch {}
+    }
   }, [introType, sessionKey]);
 
   const finish = () => {
@@ -51,58 +59,31 @@ export function FirstLoadIntro() {
     } });
   }, [visible, reducedMotion, introType]);
 
-  useEffect(() => {
-    if (!visible || reducedMotion) return;
+  const launch = () => {
+    if (reducedMotion) {
+      finish();
+      return;
+    }
+    setStage("playing");
     const player = video.current;
     if (!player) return;
-    // Try audible playback first. Browsers commonly block that before a user
-    // gesture, so fall back to muted autoplay to ensure the intro never hangs
-    // on its poster/first frame. Unmute on the first ordinary user gesture.
     player.muted = false;
     player.volume = 0.8;
-    let active = true;
-    let started = false;
-    let starting = false;
-    const startPlayback = () => {
-      if (!active || started || starting) return;
-      starting = true;
-      void player.play().then(() => {
-        started = true;
-        starting = false;
-      }).catch(() => {
-        starting = false;
-        if (!active) return;
-        player.muted = true;
-        void player.play().then(() => {
-          started = true;
-        }).catch(() => {
-          // The canplay event below retries if the media was not ready yet.
-        });
-      });
-    };
-    const unmuteOnGesture = () => {
-      if (!active || !started) return;
-      player.muted = false;
-      player.volume = 0.8;
-      void player.play().then(() => {
-        window.removeEventListener("pointerdown", unmuteOnGesture);
-        window.removeEventListener("keydown", unmuteOnGesture);
-      }).catch(() => {
-        player.muted = true;
-      });
-    };
-    player.addEventListener("canplay", startPlayback);
-    window.addEventListener("pointerdown", unmuteOnGesture);
-    window.addEventListener("keydown", unmuteOnGesture);
-    startPlayback();
-    return () => {
-      active = false;
-      player.removeEventListener("canplay", startPlayback);
-      window.removeEventListener("pointerdown", unmuteOnGesture);
-      window.removeEventListener("keydown", unmuteOnGesture);
-      player.pause();
-    };
-  }, [visible, reducedMotion, videoSrc]);
+    void player.play().catch(() => {
+      // Keep the launch screen available if the browser cannot start playback.
+      setStage("launch");
+    });
+  };
+
+  useEffect(() => {
+    if (!visible || stage !== "playing") return;
+    const player = video.current;
+    if (!player) return;
+    player.muted = false;
+    player.volume = 0.8;
+    void player.play().catch(() => setStage("launch"));
+    return () => player.pause();
+  }, [visible, stage, videoSrc]);
 
   useEffect(() => {
     if (!visible) return;
@@ -118,15 +99,23 @@ export function FirstLoadIntro() {
       ref={video}
       className="intro-showreel"
       src={videoSrc}
-      autoPlay
       muted={false}
       playsInline
-      preload="auto"
+      preload={stage === "playing" ? "auto" : "metadata"}
+      controls={false}
+      hidden={stage !== "playing"}
       onEnded={finish}
       onError={finish}
       aria-label="Creatox Designs launch showreel"
     />}
-    <button type="button" className="intro-skip" onClick={finish}>Skip intro <ArrowRight size={16} aria-hidden="true" /></button>
+    {stage === "launch" && !reducedMotion && <div className="intro-launch-panel">
+      <img className="intro-launch-logo" src="/images/Creatox%20Logo-%20new.png" alt="Creatox Designs" />
+      <p>Creative thinking. Real impact.</p>
+      <button type="button" className="intro-launch-button" onClick={launch}>
+        Launch Creatox <ArrowRight size={17} aria-hidden="true" />
+      </button>
+    </div>}
+    {stage === "playing" && <button type="button" className="intro-skip" onClick={finish}>Skip intro <ArrowRight size={16} aria-hidden="true" /></button>}
     {reducedMotion && <img className="intro-reduced-logo" src="/images/Creatox%20Logo-%20new.png" alt="Creatox Designs" />}
   </div>;
 }

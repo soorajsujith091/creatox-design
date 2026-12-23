@@ -128,6 +128,7 @@ export function Testimonials() {
             <div className="client-stories-track" ref={trackRef}>
               {testimonials.map((item, index) => {
                 const embedUrl = getInstagramEmbedUrl(item.videoUrl);
+                const storyTitle = item.title.match(/^(.*?)\s*\((.*?)\)\s*$/);
                 return (
                   <article
                     key={item.id}
@@ -180,7 +181,12 @@ export function Testimonials() {
                       </span>
                       <span className="client-story-bottom">
                         <span className="client-story-quote">
-                          <PageText field="cbea6cc4e_3" section="Client Stories" label="Text">{item.title}</PageText>
+                          <span className="client-story-quote-name">
+                            {storyTitle?.[1] ?? item.title}
+                          </span>
+                          {storyTitle?.[2] && (
+                            <span className="client-story-quote-company">({storyTitle[2]})</span>
+                          )}
                         </span>
                         <span className="client-story-action">
                           <Play size={14} fill="currentColor" />{" "}

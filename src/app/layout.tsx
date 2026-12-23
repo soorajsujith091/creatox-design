@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { PageContentProvider } from "@/components/cms/PageContent";
 import { PageTransition } from "@/components/PageTransition";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { siteUrl } from "@/lib/inner-content";
 
 const dmSans = localFont({
@@ -33,6 +34,10 @@ const clashDisplay = localFont({
 });
 
 export const metadata: Metadata = {
+  applicationName: "Creatox Designs",
+  creator: "Creatox Designs",
+  publisher: "Creatox Designs",
+  category: "Digital marketing and creative services",
   icons: { icon: { url: "/images/creatox-emblem-red.png?v=2", type: "image/png" } },
   metadataBase: new URL(siteUrl),
   title: "Creatox Designs — Full-Service Digital Agency in Kannur, Kerala",
@@ -94,6 +99,7 @@ export default function RootLayout({
       className={`${dmSans.variable} ${jetBrainsMono.variable} ${clashDisplay.variable}`}
     >
       <body className="bg-black text-white font-body antialiased">
+        <SmoothScroll />
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>

@@ -1283,8 +1283,6 @@ function Dial({value,onChange}:{value:number;onChange:(i:number)=>void}){
   </div>
 }
 
-const views = ["Overview", "Inside the lens", "Depth of field"];
-
 function Photo({ value, far, onFocusChange }: {
   value: number; far: boolean; onFocusChange: (far: boolean) => void;
 }) {
@@ -1360,9 +1358,6 @@ export function ProductionLensHero({ title, description }: { title: string; desc
 
         <header className="ap-chapter-header">
           <nav className="site-breadcrumb ap-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><ArrowRight size={12} aria-hidden="true" /><Link href="/services/">Services</Link><ArrowRight size={12} aria-hidden="true" /><span aria-current="page">{title}</span></nav>
-          <nav className="ap-view-nav" aria-label="Lens views">
-            {views.map((label, i) => <button type="button" key={label} onClick={() => go(i)} aria-current={i === chapter ? "step" : undefined}>{label}</button>)}
-          </nav>
           <a className="ap-spec" href="#prod-capabilities-heading" onClick={() => controls.current?.cancel()}>Explore capabilities <ArrowUpRight size={15} aria-hidden="true" /></a>
         </header>
 

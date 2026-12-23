@@ -19,6 +19,63 @@
   background: #080608;
 }
 
+.intro-launch-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 32px;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(220, 2, 8, .16), transparent 42%),
+    #080608;
+  text-align: center;
+}
+
+.intro-launch-logo {
+  display: block;
+  width: min(230px, 52vw);
+  height: auto;
+  object-fit: contain;
+}
+
+.intro-launch-panel p {
+  margin: 0 0 12px;
+  color: rgba(255, 255, 255, .68);
+  font-size: clamp(13px, 1.3vw, 16px);
+  letter-spacing: .02em;
+}
+
+.intro-launch-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  background: #dc0208;
+  color: #fff;
+  font: 600 14px/1 var(--font-body), sans-serif;
+  box-shadow: 0 10px 34px rgba(220, 2, 8, .22);
+  cursor: pointer;
+  transition: background .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.intro-launch-button:hover {
+  background: #f0141a;
+  box-shadow: 0 14px 40px rgba(220, 2, 8, .3);
+  transform: translateY(-2px);
+}
+
+.intro-launch-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
 .intro-skip {
   position: absolute;
   z-index: 2;

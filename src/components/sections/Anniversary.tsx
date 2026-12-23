@@ -9,7 +9,8 @@ export function Anniversary() {
         alt="Creatox Sevelution: 7 years of creativity and growth. Evolving together, creating tomorrow. Human creativity, amplified by AI. One journey, infinite possibilities."
         width={3240}
         height={1440}
-        unoptimized
+        sizes="100vw"
+        quality={72}
       />
     </section>
   );

@@ -1,13 +1,14 @@
 ﻿"use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageText, PageImage, PageLink } from "@/components/cms/PageContent";
 import type { ProjectRecord } from "@/lib/inner-content";
 import { InnerHeroNavigation } from "./hero-navigation";
-import { PhotoWheel } from "@/components/ui/photo-wheel";
 import "./service-works.css";
+import "./market-works-grid.css";
 import "./project-editorial.css";
 
 export function ProjectEditorialShowcase({ project, heroImage }: {
@@ -117,11 +118,25 @@ export function ProjectEditorialShowcase({ project, heroImage }: {
       </section>
 
       {!!gallery.length && (
-        <section className="case-detail-gallery case-detail-gallery-wheel" aria-labelledby="case-gallery-heading">
-          <PhotoWheel gallery items={gallery.map((image, index) => ({ image, slug: project.slug, title: `${project.title} — gallery view ${index + 1}`, contain: true }))}>
-            <span className="case-detail-label">Project gallery</span>
-            <h2 id="case-gallery-heading">The work in detail.</h2>
-          </PhotoWheel>
+        <section className="market-works case-detail-gallery" aria-labelledby="case-gallery-heading">
+          <div className="market-works-inner">
+            <header className="market-works-header">
+              <div>
+                <span className="case-detail-label">Project gallery</span>
+                <h2 id="case-gallery-heading">The work in detail.</h2>
+              </div>
+            </header>
+            <div className="market-works-grid">
+              {gallery.map((image, index) => (
+                <figure className="market-works-cell" key={`${image}-${index}`}>
+                  <a className="market-works-photo" href={image} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} gallery image ${index + 1}`}>
+                    <Image src={image} alt={`${project.title} project gallery image ${index + 1}`} fill sizes="(max-width: 360px) 50vw, (max-width: 600px) 25vw, (max-width: 1024px) 20vw, 13vw" />
+                    <span className="market-works-photo-label"><span>{project.title}</span><ArrowUpRight size={14} aria-hidden="true" /></span>
+                  </a>
+                </figure>
+              ))}
+            </div>
+          </div>
         </section>
       )}
 

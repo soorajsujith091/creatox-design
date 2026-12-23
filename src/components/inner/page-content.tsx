@@ -31,7 +31,6 @@ import { SelectedWorkScroll } from "../ui/selected-work-scroll";
 import { websiteProjects } from "./ServiceWorks";
 import { CaseStudiesHero } from "./case-studies-hero";
 import { ContactGlobe } from "@/components/ui/contact-globe";
-import { MosaicPullbackGrid } from "@/components/ui/mosaic-pullback-grid";
 import { CmsImage } from "@/components/CmsImage";
 import "./contact-hello.css";
 import { CareersBentoShowcase } from "./CareersBentoShowcase";
@@ -43,7 +42,9 @@ import "./blog-editorial-grid.css";
 import "./team-hero.css";
 import { WorksMosaicGrid } from "./WorksMosaicGrid";
 import { WorksWorkflowShowcase } from "./WorksWorkflowShowcase";
+import { StickyCardStack, type StackCardItem } from "./StickyCardStack";
 import { SiriOrb } from "@/components/SiriOrb";
+import GlowHorizonFM from "@/components/ui/glow-horizon";
 
 type Block = { type: string; text: string };
 function Blocks({ blocks }: { blocks: Block[] }) {
@@ -665,35 +666,378 @@ export function ArticlePage({ slug }: { slug: string }) {
     </>
   );
 }
-const expoMosaicTiles = [
-  { src: "/images/expo-celebration-aaha-armaadam.webp", title: "Aaha Armaadam celebration poster" },
-  { src: "/images/expo-business-growth-booth.webp", title: "Expo business showcase" },
-  { src: "/images/expo-theyyam-night-roof.webp", title: "Theyyam heritage campaign" },
-  { src: "/images/expo-concert-friends-celebration.webp", title: "Expo live concert" },
-  { src: "/images/expo-kannur-travel-suitcase.webp", title: "Kannur destination campaign" },
-  { src: "/images/expo-tea-stall-news.webp", title: "Regional community campaign" },
-  { src: "/images/expo-painters-brick-wall.webp", title: "Expo street artwork" },
-  { src: "/images/expo-its-time-2025.webp", title: "Grand Malabar Expo 2025 launch poster" },
-  { src: "/images/expo-stress-to-enjoyment.webp", title: "From stress to enjoyment campaign" },
-  { src: "/images/expo-yellow-travel-suitcase.webp", title: "Expo travel creative" },
-  { src: "/images/expo-its-time-framing.webp", title: "It's Time campaign artwork" },
-  { src: "/images/expo-tea-shop-breaking-news.webp", title: "Breaking news campaign poster" },
-  { src: "/images/grand-expo-concept-launch.jpg", title: "Grand Malabar Expo concept launch" },
-  { src: "/images/grand-expo-poster-series.jpg", title: "Grand Malabar Expo poster series" },
-  { src: "/images/expo-creatox-21m-reach.jpg", title: "Grand Malabar Expo campaign reach" },
+const expoCards: StackCardItem[] = [
+  {
+    image: "/images/expo-celebration-aaha-armaadam.webp",
+    eyebrow: "01 / CAMPAIGN",
+    title: "Aaha Armaadam Celebrations",
+    description: "Vibrant regional cultural campaign that brought excitement and energy to audiences across Malabar.",
+    tags: ["Event Branding", "Creative Posters", "Regional Impact"],
+  },
+  {
+    image: "/images/expo-creatox-21m-reach.jpg",
+    eyebrow: "02 / DIGITAL ADS",
+    title: "21 Million+ Campaign Reach",
+    description: "Performance-driven social media ads and content that generated over 21M impressions and 1 Lakh+ walk-ins.",
+    tags: ["Viral Reach", "Social Marketing", "100k+ Visitors"],
+  },
+  {
+    image: "/images/expo-theyyam-night-roof.webp",
+    eyebrow: "03 / CULTURE",
+    title: "Theyyam Heritage & Night Lights",
+    description: "Fusing traditional Malabar artforms and festive night vibes with modern design execution.",
+    tags: ["Cultural Fusion", "Heritage Campaign", "Visual Art"],
+  },
+  {
+    image: "/images/expo-concert-friends-celebration.webp",
+    eyebrow: "04 / EXPERIENCES",
+    title: "Live Concert & Evening Revelry",
+    description: "Immersive on-ground music concerts and celebrations connecting thousands of visitors and families.",
+    tags: ["Mega Concert", "Crowd Engagement", "Live Event"],
+  },
+  {
+    image: "/images/expo-business-growth-booth.webp",
+    eyebrow: "05 / COMMERCE",
+    title: "Business Stalls & Trade Pavilions",
+    description: "Strategic exhibition layout, branded stalls, and trade booths driving high B2B networking and retail sales.",
+    tags: ["B2B Expo", "Trade Pavilions", "Brand Exposure"],
+  },
+  {
+    image: "/images/expo-its-time-2025.webp",
+    eyebrow: "06 / COUNTDOWN",
+    title: "It's Time — Grand Malabar Expo 2025",
+    description: "High-anticipation teaser poster building excitement ahead of the three-day mega showcase at Police Ground, Kannur.",
+    tags: ["Teaser Campaign", "Event Launch", "Visual Design"],
+  },
+  {
+    image: "/images/expo-kannur-travel-suitcase.webp",
+    eyebrow: "07 / DESTINATION",
+    title: "All Roads Lead to Kannur",
+    description: "Playful travel-themed creative highlighting shopping, live concerts, food, and family entertainment.",
+    tags: ["Destination", "Social Media", "Creative Poster"],
+  },
+  {
+    image: "/images/expo-tea-stall-news.webp",
+    eyebrow: "08 / STORYTELLING",
+    title: "Local Buzz & Breaking News",
+    description: "Illustrated storytelling creative capturing everyday conversations and community excitement around the expo.",
+    tags: ["Illustration", "Community", "Regional Connect"],
+  },
+  {
+    image: "/images/expo-stress-to-enjoyment.webp",
+    eyebrow: "09 / LIFESTYLE",
+    title: "From Stress to Enjoyment",
+    description: "Contrast-driven campaign visual inviting working professionals and families to unwind at the expo.",
+    tags: ["Lifestyle", "Brand Storytelling", "Campaign"],
+  },
 ];
+
 export function ExpoPage() {
-  const source = sourcePages.find(page => page.slug === "grand-malabar-expo")!;
+  const deliverables = [
+    {
+      number: "01",
+      tag: "SOCIAL & REACH",
+      title: "Social Media Campaigns",
+      description:
+        "Strategic posts and high-engagement reels that generated massive digital visibility and contributed to 21M+ views.",
+    },
+    {
+      number: "02",
+      tag: "IDENTITY",
+      title: "Branding",
+      description:
+        "Complete visual identity implementation, premium stall branding, and consistent brand presence across all touchpoints.",
+    },
+    {
+      number: "03",
+      tag: "WEB PLATFORM",
+      title: "Website Development",
+      description:
+        "A structured, user-focused website that effectively showcased the expo and strengthened its credibility.",
+    },
+    {
+      number: "04",
+      tag: "PERFORMANCE ADS",
+      title: "Ads Campaigns",
+      description:
+        "Targeted advertising campaigns designed to maximize reach and increase walk-ins throughout the expo.",
+    },
+    {
+      number: "05",
+      tag: "ON-GROUND",
+      title: "Creative Execution",
+      description:
+        "Eye-catching stall designs, impactful visuals, and on-ground branding that strengthened presence and drew attention.",
+    },
+  ];
+
+  const outcomes = [
+    {
+      badge: "SUCCESS · 01",
+      title: "High Walk-Ins",
+      description:
+        "Strong on-ground footfall with continuous visitor engagement throughout the event days.",
+    },
+    {
+      badge: "SUCCESS · 02",
+      title: "Powerful Business Connections",
+      description:
+        "Meaningful B2B networking, partnership discussions, and direct client interactions.",
+    },
+  ];
+
   return (
     <div className="expo-page-wrapper">
-      <PageHero eyebrow="Grand Malabar Expo 2025" title={companyPages["grand-malabar-expo"].title} description="A powerful convergence of brands, businesses and opportunities. Explore the creative work behind a remarkable event." image={source.images[0]} imageAlt="Grand Malabar Expo 2025" className="ip-hero-grand-expo" />
-      <MosaicPullbackGrid
-        tiles={expoMosaicTiles}
-        label="What we achieved"
-        title="From strategic planning to powerful execution."
-        description={<PageText field="748fdfbe0_65" section="page content" label="Text">A vibrant platform connecting businesses, brands and communities. Creatox helped the expo reach audiences through social media, branding, website development and digital advertising.</PageText>}
-        metrics={<div className="ip-metrics"><div><strong><PageText field="748fdfbe0_66" section="page content" label="Text">1L+</PageText></strong><span><PageText field="748fdfbe0_67" section="page content" label="Text">Happy visitors</PageText></span></div><div><strong><PageText field="748fdfbe0_68" section="page content" label="Text">21M+</PageText></strong><span><PageText field="748fdfbe0_69" section="page content" label="Text">Social content views</PageText></span></div><div><strong><PageText field="748fdfbe0_70" section="page content" label="Text">2025</PageText></strong><span><PageText field="748fdfbe0_71" section="page content" label="Text">Grand Malabar Expo</PageText></span></div></div>}
+      <PageHero
+        eyebrow="Grand Malabar Expo 2025"
+        title={companyPages["grand-malabar-expo"].title}
+        description="Grand Malabar Expo 2025: A Remarkable Achievement — a powerful convergence of brands, businesses, and opportunities that created lasting impact."
+        image="/images/grand-malabar-expo-hero-generated.svg"
+        imageAlt="Grand Malabar Expo 2025 exhibition showcase"
+        className="ip-hero-grand-expo"
+        backdrop={
+          <div className="expo-hero-backdrop">
+            <PageImage
+              field="35bbb6e58_15"
+              section="shell"
+              src="/images/grand-malabar-expo-hero-generated.svg"
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+            />
+            <GlowHorizonFM className="expo-hero-glow" variant="top" />
+          </div>
+        }
       />
+
+      <section className="ip-section">
+        <SectionIntro
+          label="What we achieved"
+          title="A Dynamic Expo Showcasing Innovation, Trade, & Opportunities."
+        >
+          <p>
+            <PageText field="748fdfbe0_65" section="page content" label="Text">
+              {"Strategic Planning to Powerful Execution — carefully executed at every stage to drive maximum visibility, engagement, and real business impact."}
+            </PageText>
+          </p>
+          <p>
+            <PageText field="expo_intro_sub" section="page content" label="Text">
+              {"A vibrant platform connecting businesses, brands, and communities. Creatox helped the expo reach audiences through social media, branding, website development and digital advertising."}
+            </PageText>
+          </p>
+        </SectionIntro>
+
+        <div className="ip-metrics">
+          <div>
+            <strong><PageText field="748fdfbe0_66" section="page content" label="Text">{"1L+"}</PageText></strong>
+            <span><PageText field="748fdfbe0_67" section="page content" label="Text">{"Happy visitors"}</PageText></span>
+          </div>
+          <div>
+            <strong><PageText field="748fdfbe0_68" section="page content" label="Text">{"21M+"}</PageText></strong>
+            <span><PageText field="748fdfbe0_69" section="page content" label="Text">{"Social content views"}</PageText></span>
+          </div>
+          <div>
+            <strong><PageText field="748fdfbe0_70" section="page content" label="Text">{"2025"}</PageText></strong>
+            <span><PageText field="748fdfbe0_71" section="page content" label="Text">{"Grand Malabar Expo"}</PageText></span>
+          </div>
+        </div>
+
+        <div className="expo-outcomes-grid">
+          {outcomes.map((item) => (
+            <article key={item.title} className="expo-outcome-card">
+              <span className="expo-outcome-badge">
+                <PageText field="expo_outcome_badge" section="page content" label="Text">
+                  {item.badge}
+                </PageText>
+              </span>
+              <h3>
+                <PageText field="expo_outcome_title" section="page content" label="Heading">
+                  {item.title}
+                </PageText>
+              </h3>
+              <p>
+                <PageText field="expo_outcome_desc" section="page content" label="Text">
+                  {item.description}
+                </PageText>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="ip-section expo-deliverables-section">
+        <SectionIntro
+          label="What all we did"
+          title="From strategic planning to powerful execution."
+        >
+          <p>
+            <PageText field="expo_did_lead" section="page content" label="Text">
+              {"From digital strategy and web design to stall branding and performance ads, every touchpoint was built to maximize expo visibility and engagement."}
+            </PageText>
+          </p>
+        </SectionIntro>
+
+        <div className="expo-deliverables-grid">
+          {deliverables.map((item) => (
+            <article key={item.number} className="expo-deliverable-card">
+              <div className="expo-deliverable-head">
+                <span className="expo-deliverable-num">{item.number}</span>
+                <span className="expo-deliverable-tag">{item.tag}</span>
+              </div>
+              <h3>
+                <PageText field="expo_deliv_title" section="page content" label="Heading">
+                  {item.title}
+                </PageText>
+              </h3>
+              <p>
+                <PageText field="expo_deliv_desc" section="page content" label="Text">
+                  {item.description}
+                </PageText>
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="ip-section expo-campaign-section">
+        <SectionIntro label="Visual storytelling" title="A closer look at the campaign.">
+          <p>
+            <PageText field="748fdfbe0_74" section="page content" label="Text">
+              {"From eye-catching posters to engaging reels and performance-driven ad creatives, every piece was designed with strategy and executed with precision to maximize expo impact."}
+            </PageText>
+          </p>
+        </SectionIntro>
+        <StickyCardStack items={expoCards} sectionEyebrow="VISUAL ARCHIVE" sectionTitle="A closer look at the campaign" />
+      </section>
+
+      <section className="ip-section expo-stories-section">
+        <SectionIntro
+          label="Expo success stories"
+          title="On-ground energy and full brand presence."
+        >
+          <p>
+            <PageText field="expo_stories_lead" section="page content" label="Text">
+              {"A closer look at Creatox on the ground at Grand Malabar Expo 2025 — from venue activations and direct business interactions to the full branding and poster series."}
+            </PageText>
+          </p>
+        </SectionIntro>
+
+        <div className="expo-stories-grid">
+          <figure className="expo-story-reel-card">
+            <div className="expo-story-reel-frame">
+              <video
+                src="/videos/Grand%20Malabar%20Expo%202025%20%E2%80%93%20Creatox%20Moments.mp4"
+                poster="/images/grand-expo-full-branding.jpg"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="Grand Malabar Expo 2025 Creatox Moments"
+              />
+            </div>
+            <figcaption>
+              <span className="expo-story-kicker">CREATOX MOMENTS · EVENT REEL</span>
+              <h3>Grand Malabar Expo 2025 Highlights</h3>
+              <p>On-ground coverage, brand interactions, and digital media partner highlights from Kannur.</p>
+            </figcaption>
+          </figure>
+
+          <div className="expo-story-visuals">
+            <figure className="expo-story-photo-card">
+              <div className="expo-story-photo-frame">
+                <PageImage
+                  field="expo_story_branding_img"
+                  section="page content"
+                  src="/images/grand-expo-full-branding.jpg"
+                  alt="Grand Malabar Expo 2025 full branding showcase"
+                  width={1080}
+                  height={1350}
+                  sizes="(max-width: 960px) 100vw, 34vw"
+                />
+              </div>
+              <figcaption>
+                <span className="expo-story-kicker">BRANDING · ON-GROUND</span>
+                <h3>Complete Event &amp; Stall Branding</h3>
+                <p>Consistent visual identity across kiosks, stage backdrops, and promotional signage.</p>
+              </figcaption>
+            </figure>
+
+            <figure className="expo-story-photo-card">
+              <div className="expo-story-photo-frame">
+                <PageImage
+                  field="expo_story_posters_img"
+                  section="page content"
+                  src="/images/grand-expo-poster-series.jpg"
+                  alt="Grand Malabar Expo 2025 complete poster series"
+                  width={1080}
+                  height={1350}
+                  sizes="(max-width: 960px) 100vw, 34vw"
+                />
+              </div>
+              <figcaption>
+                <span className="expo-story-kicker">VISUAL STORYTELLING</span>
+                <h3>Complete Poster &amp; Campaign Series</h3>
+                <p>Coordinated campaign creatives covering teaser launches, BNI programs, and cultural highlights.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="ip-section expo-engage-section" aria-labelledby="expo-engage-heading">
+        <div className="expo-engage-card">
+          <div className="expo-engage-media">
+            <PageImage
+              field="expo_website_mockup_img"
+              section="page content"
+              src="/images/grand-expo-website-laptop.jpg"
+              alt="Grand Malabar Expo 2025 official website built by Creatox"
+              width={1080}
+              height={1350}
+              sizes="(max-width: 960px) 100vw, 44vw"
+            />
+          </div>
+          <div className="expo-engage-copy">
+            <span className="ip-eyebrow">Website development</span>
+            <h2 id="expo-engage-heading">
+              <PageText field="expo_engage_title" section="page content" label="Heading">
+                {"Explore Before You Engage"}
+              </PageText>
+            </h2>
+            <p>
+              <PageText field="expo_engage_desc" section="page content" label="Text">
+                {"Visit the website to explore detailed insights about our services and solutions. Discover our latest projects, achievements, and brand stories."}
+              </PageText>
+            </p>
+            <div className="expo-engage-actions">
+              <PageAnchor
+                field="expo_view_website_link"
+                section="page content"
+                href="https://grandmalabarexpo.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="expo-engage-primary"
+              >
+                <PageText field="expo_view_website_label" section="page content" label="Text">
+                  {"View Website"}
+                </PageText>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </PageAnchor>
+              <PageLink
+                field="expo_contact_link"
+                section="page content"
+                href="/contact-us/"
+                className="expo-engage-secondary"
+              >
+                <PageText field="expo_contact_label" section="page content" label="Text">
+                  {"Let’s talk now"}
+                </PageText>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </PageLink>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

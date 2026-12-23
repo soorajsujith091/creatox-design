@@ -453,14 +453,37 @@ body:has(.inner-site)>nav {
   z-index: 2;
 }
 
-.expo-page-wrapper > .ip-hero h1 {
+.expo-page-wrapper>.ip-hero h1 {
   font-size: clamp(36px, 5.5vw, 86px);
 }
-.expo-page-wrapper > .ip-hero.ip-hero-grand-expo h1 {
+
+.expo-page-wrapper>.ip-hero.ip-hero-grand-expo h1 {
   font-size: clamp(32px, 4vw, 60px);
 }
 
-.expo-page-wrapper > .ip-hero .ip-lead {
+.expo-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.expo-hero-backdrop img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.expo-hero-backdrop .expo-hero-glow {
+  opacity: .32;
+  mix-blend-mode: screen;
+}
+
+.expo-page-wrapper>.ip-hero.ip-hero-grand-expo::before {
+  background:
+    linear-gradient(90deg, rgba(8, 6, 8, .92) 0%, rgba(8, 6, 8, .72) 48%, rgba(8, 6, 8, .28) 100%),
+    linear-gradient(180deg, rgba(8, 6, 8, .35) 0%, rgba(8, 6, 8, .12) 45%, rgba(8, 6, 8, .85) 88%, #000 100%);
+}
+
+.expo-page-wrapper>.ip-hero .ip-lead {
   font-size: clamp(15px, 1.2vw, 18px);
 }
 
@@ -2787,7 +2810,9 @@ body:has(.inner-site)>nav {
   transition: transform .45s cubic-bezier(.16, 1, .3, 1);
 }
 
-.ip-client-grid div:hover .client-sunitha-logo { transform: scale(1.07); }
+.ip-client-grid div:hover .client-sunitha-logo {
+  transform: scale(1.07);
+}
 
 @media (max-width: 1200px) {
   .ip-client-grid {
@@ -3071,6 +3096,284 @@ body:has(.inner-site)>nav {
   .expo-page-wrapper .ip-metrics {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+}
+
+.expo-outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.expo-outcome-card,
+.expo-deliverable-card {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(14, 11, 13, 0.78);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.expo-outcome-card:hover,
+.expo-deliverable-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(220, 2, 8, 0.48);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72), 0 0 26px rgba(220, 2, 8, 0.16);
+}
+
+.expo-outcome-badge,
+.expo-deliverable-tag,
+.expo-story-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: rgba(220, 2, 8, 0.1);
+  border: 1px solid rgba(220, 2, 8, 0.35);
+  color: #f87171;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.expo-outcome-card h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 20px 0 10px;
+}
+
+.expo-outcome-card p,
+.expo-deliverable-card p {
+  color: #b5b5bd;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.expo-deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.expo-deliverable-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.expo-deliverable-num {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.expo-deliverable-card h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.expo-stories-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.expo-story-reel-card,
+.expo-story-photo-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0d0a0c;
+}
+
+.expo-story-reel-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 620px;
+  background: #000;
+  overflow: hidden;
+}
+
+.expo-story-reel-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.expo-story-visuals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.expo-story-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #080608;
+}
+
+.expo-story-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.expo-story-reel-card figcaption,
+.expo-story-photo-card figcaption {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expo-story-reel-card figcaption h3,
+.expo-story-photo-card figcaption h3 {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 4px 0 0;
+}
+
+.expo-story-reel-card figcaption p,
+.expo-story-photo-card figcaption p {
+  color: #b5b5bd;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.expo-engage-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 85% 20%, rgba(220, 2, 8, 0.16) 0%, #0d0a0c 68%);
+}
+
+.expo-engage-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #080608;
+  aspect-ratio: 4 / 5;
+}
+
+.expo-engage-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.expo-engage-copy h2 {
+  margin: 12px 0 18px;
+}
+
+.expo-engage-copy p {
+  color: #c4c4cc;
+  font-size: 15px;
+  line-height: 1.75;
+  max-width: 48ch;
+}
+
+.expo-engage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.expo-engage-primary,
+.expo-engage-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.expo-engage-primary {
+  background: #DC0208;
+  border: 1px solid #DC0208;
+  color: #ffffff;
+}
+
+.expo-engage-primary:hover {
+  background: #a50106;
+  border-color: #a50106;
+  transform: translateY(-2px);
+}
+
+.expo-engage-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.expo-engage-secondary:hover {
+  border-color: #DC0208;
+  background: rgba(220, 2, 8, 0.14);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 1100px) {
+  .expo-deliverables-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .expo-stories-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+
+  .expo-outcomes-grid,
+  .expo-story-visuals,
+  .expo-engage-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .expo-deliverables-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3423,6 +3726,7 @@ body:has(.inner-site)>nav {
 }
 
 @media (max-width: 900px) {
+
   .about-bento-span-7,
   .about-bento-span-5 {
     grid-column: span 12;
@@ -3438,22 +3742,19 @@ body:has(.inner-site)>nav {
   }
 }
 
-.about-page :is(
-  .ref-hero-middle,
+.about-page :is(.ref-hero-middle,
   .story-circles-intro,
   .story-circles-deal [data-card] .story-circle,
   .about-studio-robot,
   .agency-history-copy,
   .agency-principle-copy,
-  .about-bento-card-body
-) p,
+  .about-bento-card-body) p,
 .about-page .about-bento-modal-copy {
   font-size: 15px;
 }
 
 /* Public inner-page descriptions share the same type size. */
-.inner-site :is(
-  .ip-lead,
+.inner-site :is(.ip-lead,
   .ip-intro-copy,
   .ip-hero .ip-lead,
   .expo-page-wrapper > .ip-hero .ip-lead,
@@ -3497,8 +3798,7 @@ body:has(.inner-site)>nav {
   .sm-faq-answer p,
   .sm-journey-card p,
   .sm-narrative-card p,
-  .sm-specialty-body p
-) {
+  .sm-specialty-body p) {
   font-size: 15px;
 }
 
@@ -3530,8 +3830,8 @@ body:has(.inner-site)>nav {
 
 .inner-site :is(.expo-page-wrapper > .ip-hero, .ip-hero.ip-hero-build-transform) .ip-lead,
 .inner-site .ip-hero .ip-lead,
-.inner-site .scattered-case-copy > p,
-.inner-site .team-hero-copy > p {
+.inner-site .scattered-case-copy>p,
+.inner-site .team-hero-copy>p {
   margin-block-start: var(--page-title-gap);
 }
 

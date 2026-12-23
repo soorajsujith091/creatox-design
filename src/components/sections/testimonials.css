@@ -207,6 +207,20 @@ header .client-stories-eyebrow {
   margin-bottom: 12px;
 }
 
+.client-story-quote-name,
+.client-story-quote-company {
+  display: block;
+}
+
+.client-story-quote-company {
+  margin-top: 4px;
+  color: #dc0208;
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
 .client-story-action {
   display: inline-flex;
   align-items: center;
