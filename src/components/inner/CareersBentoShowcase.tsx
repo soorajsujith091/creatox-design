@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, FormEvent } from "react";
 import { ArrowUpRight, Fingerprint, CheckCircle2, Upload } from "lucide-react";
+import { sendEmailJs } from "@/lib/emailjs";
 import "./careers-showcase.css";
 
 const departments = [
@@ -111,15 +112,21 @@ export function CareersBentoShowcase() {
         }
         requestBody.set("cv", cv);
       }
+      await sendEmailJs("career", {
+        name: payload.name,
+        email: payload.email,
+        phone: payload.phone,
+        service: payload.service,
+        role: String(formData.get("role") || selectedRole || "General Application"),
+        portfolio: String(formData.get("portfolio") || ""),
+        message: payload.message,
+      }, cv instanceof File ? cv : null);
       Object.entries(payload).forEach(([key, value]) => requestBody.set(key, value));
-      const res = await fetch("/api/leads/", {
-        method: "POST",
-        body: requestBody,
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || data.message || "Failed to submit application.");
+      try {
+        const res = await fetch("/api/leads/", { method: "POST", body: requestBody });
+        if (!res.ok) console.warn("Career email sent, but lead storage returned an error.");
+      } catch {
+        console.warn("Career email sent, but lead storage is unavailable.");
       }
 
       setSubmitStatus("success");

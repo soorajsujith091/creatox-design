@@ -9,6 +9,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { companyInfo } from "@/data/stats";
 import { services } from "@/data/services";
+import { sendEmailJs } from "@/lib/emailjs";
 import { SectionLabel } from "../SectionLabel";
 import "./contact-mini.css";
 
@@ -26,9 +27,17 @@ export function ContactMini() {
     const data = new FormData(form);
     setSending(true); setError(""); setDraftOpened(false);
     try {
-      const response = await fetch("/api/leads/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || result.message || "Unable to send your enquiry.");
+      await sendEmailJs("contact", {
+        name: String(data.get("name") || ""), email: String(data.get("email") || ""),
+        phone: String(data.get("phone") || ""), service: String(data.get("service") || "General enquiry"),
+        message: String(data.get("message") || ""),
+      });
+      try {
+        const response = await fetch("/api/leads/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) });
+        if (!response.ok) console.warn("Email sent, but lead storage returned an error.");
+      } catch {
+        console.warn("Email sent, but lead storage is unavailable.");
+      }
       form.reset(); setDraftOpened(true);
     } catch (cause) { setError((cause as Error).message); } finally { setSending(false); }
   }

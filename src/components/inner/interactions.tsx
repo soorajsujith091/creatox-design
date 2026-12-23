@@ -7,6 +7,7 @@ import { motion, useReducedMotion, useInView } from "framer-motion";
 import { ArrowUpRight, Search } from "lucide-react";
 import { NotchedProjectCard } from "@/components/ui/notched-project-card";
 import { innerServices } from "@/data/inner-services";
+import { sendEmailJs } from "@/lib/emailjs";
 import "./projects-showcase.css";
 
 export function StatCounter({
@@ -193,8 +194,18 @@ export function EnquiryForm({ career = false }: { career?: boolean }) {
     const data = new FormData(form);
     setBusy(true);setStatus("");
     try {
-      const response = await fetch("/api/leads/", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:String(data.get("name")||""),email:String(data.get("email")||""),phone:String(data.get("phone")||""),service:`${career?"Career: ":""}${data.get("service")||"General enquiry"}`,message:String(data.get("message")||""),website:String(data.get("website")||"")})});
-      const result=await response.json();if(!response.ok)throw new Error(result.error || result.message || "Please check the form and try again.");
+      const name=String(data.get("name")||"");
+      const email=String(data.get("email")||"");
+      const phone=String(data.get("phone")||"");
+      const service=String(data.get("service")||"General enquiry");
+      const message=String(data.get("message")||"");
+      await sendEmailJs(career ? "career" : "contact", {name,email,phone,service:career?`Career: ${service}`:service,role:career?service:undefined,message});
+      try {
+        const response = await fetch("/api/leads/", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,phone,service:`${career?"Career: ":""}${service}`,message,website:String(data.get("website")||"")})});
+        if (!response.ok) console.warn("Email sent, but lead storage returned an error.");
+      } catch {
+        console.warn("Email sent, but lead storage is unavailable.");
+      }
       form.reset();setStatus("Thank you. Your enquiry has reached our team. We will be in touch soon.");
     } catch(error){setStatus((error as Error).message||"Unable to send. Please email hello@creatoxdesigns.com.");}finally{setBusy(false);}
   };

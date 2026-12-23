@@ -40,6 +40,7 @@
 .intro-skip:hover { border-color: var(--color-red); }
 .intro-skip:focus-visible { outline: 2px solid var(--color-red); outline-offset: 4px; }
 
+
 .first-load-intro-reduced { background: #080608; }
 .intro-reduced-logo { width: min(260px, 58vw); height: auto; object-fit: contain; }
 

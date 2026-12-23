@@ -3,32 +3,43 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
+import { usePathname } from "next/navigation";
 import "./first-load-intro.css";
 
-const SESSION_KEY = "creatox_first_load_intro_seen";
-let playedInMemory = false;
+const SESSION_KEY = "creatox_intro_seen";
+const HOME_VIDEO = "/videos/creatox-14sec-new-site.mp4";
+const WORKS_VIDEO = "/videos/creatox-showreel-15s.mp4";
+const playedInMemory = new Set<string>();
 
 export function FirstLoadIntro() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const introType = pathname === "/" ? "home" : /^\/projects\/?$/.test(pathname) ? "works" : null;
+  const videoSrc = introType === "works" ? WORKS_VIDEO : HOME_VIDEO;
+  const sessionKey = `${SESSION_KEY}_${introType || "none"}`;
 
   useEffect(() => {
-    let seen = playedInMemory;
-    try { seen ||= sessionStorage.getItem(SESSION_KEY) === "1"; } catch {}
-    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    const homepageReload = window.location.pathname === "/" && navigation?.type === "reload";
-    if (!seen || homepageReload) {
-      setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-      setVisible(true);
+    if (!introType) {
+      setVisible(false);
+      return;
     }
-  }, []);
+    let seen = playedInMemory.has(introType);
+    try { seen ||= sessionStorage.getItem(sessionKey) === "1"; } catch {}
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const replayHome = introType === "home" && navigation?.type === "reload";
+    setReducedMotion(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setVisible(!seen || replayHome);
+  }, [introType, sessionKey]);
 
   const finish = () => {
     video.current?.pause();
-    playedInMemory = true;
-    try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
+    if (introType) {
+      playedInMemory.add(introType);
+      try { sessionStorage.setItem(sessionKey, "1"); } catch {}
+    }
     setVisible(false);
   };
 
@@ -38,39 +49,60 @@ export function FirstLoadIntro() {
     gsap.fromTo(element, { autoAlpha: 0 }, { autoAlpha: 1, duration: .18, onComplete: () => {
       gsap.to(element, { autoAlpha: 0, duration: .28, delay: .25, onComplete: finish });
     } });
-  }, [visible, reducedMotion]);
+  }, [visible, reducedMotion, introType]);
 
   useEffect(() => {
     if (!visible || reducedMotion) return;
     const player = video.current;
     if (!player) return;
-    player.volume = .8;
-    // Request audible autoplay immediately. If the browser blocks it, retry with
-    // audio on the first page interaction without introducing a sound toggle.
+    // Try audible playback first. Browsers commonly block that before a user
+    // gesture, so fall back to muted autoplay to ensure the intro never hangs
+    // on its poster/first frame. Unmute on the first ordinary user gesture.
     player.muted = false;
+    player.volume = 0.8;
     let active = true;
-    const retryPlayback = (event: PointerEvent) => {
-      if (event.target instanceof Element && event.target.closest(".intro-skip")) return;
-      player.muted = false;
-      void player.play().catch(() => {});
+    let started = false;
+    let starting = false;
+    const startPlayback = () => {
+      if (!active || started || starting) return;
+      starting = true;
+      void player.play().then(() => {
+        started = true;
+        starting = false;
+      }).catch(() => {
+        starting = false;
+        if (!active) return;
+        player.muted = true;
+        void player.play().then(() => {
+          started = true;
+        }).catch(() => {
+          // The canplay event below retries if the media was not ready yet.
+        });
+      });
     };
-    void player.play().then(() => {
-      if (active) window.addEventListener("pointerdown", retryPlayback, { once: true });
-    }).catch(() => {
-      if (!active) return;
-      // Browsers commonly reject audible autoplay. Start the reel immediately
-      // without audio so it never freezes on its first frame, then enable sound
-      // from the first trusted page interaction.
-      player.muted = true;
-      void player.play().catch(finish);
-      window.addEventListener("pointerdown", retryPlayback, { once: true });
-    });
+    const unmuteOnGesture = () => {
+      if (!active || !started) return;
+      player.muted = false;
+      player.volume = 0.8;
+      void player.play().then(() => {
+        window.removeEventListener("pointerdown", unmuteOnGesture);
+        window.removeEventListener("keydown", unmuteOnGesture);
+      }).catch(() => {
+        player.muted = true;
+      });
+    };
+    player.addEventListener("canplay", startPlayback);
+    window.addEventListener("pointerdown", unmuteOnGesture);
+    window.addEventListener("keydown", unmuteOnGesture);
+    startPlayback();
     return () => {
       active = false;
-      window.removeEventListener("pointerdown", retryPlayback);
+      player.removeEventListener("canplay", startPlayback);
+      window.removeEventListener("pointerdown", unmuteOnGesture);
+      window.removeEventListener("keydown", unmuteOnGesture);
       player.pause();
     };
-  }, [visible, reducedMotion]);
+  }, [visible, reducedMotion, videoSrc]);
 
   useEffect(() => {
     if (!visible) return;
@@ -82,11 +114,12 @@ export function FirstLoadIntro() {
   if (!visible) return null;
   return <div ref={root} className={`first-load-intro${reducedMotion ? " first-load-intro-reduced" : ""}`} data-first-load-intro>
     {!reducedMotion && <video
+      key={videoSrc}
       ref={video}
       className="intro-showreel"
-      src="/videos/creatox-showreel-15s.mp4"
+      src={videoSrc}
       autoPlay
-      muted
+      muted={false}
       playsInline
       preload="auto"
       onEnded={finish}
