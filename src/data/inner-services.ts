@@ -149,7 +149,13 @@ export const agencyHistory: AgencyHistoryMilestone[] = [
   { year: '2019', title: 'An independent beginning', description: 'Started as a freelance agency, working on websites and international projects.' },
   { year: '2020', title: 'A home in Kannur', description: 'Established an office in Kannur and worked on social media, design and websites in Kerala and Dubai.' },
   { year: '2023', title: 'Creative partnerships', description: 'Partnered with design and marketing agencies on international branding and website projects.' },
-  { year: '2024', title: 'Space to grow', description: 'Moved into a dedicated agency space with a team of more than 15 people.' },
+  {
+    year: '2024',
+    title: 'Space to grow',
+    description: 'Moved into a dedicated agency space with a team of more than 15 people.',
+    image: '/images/office/2024 office2.jpeg',
+    imageAlt: 'Creatox’s 2024 office space',
+  },
   {
     year: '2025',
     title: 'New connections',
@@ -168,7 +174,7 @@ export const agencyHistory: AgencyHistoryMilestone[] = [
     year: '2027',
     title: 'Building forward',
     description: 'Expanding our creative team, capabilities, and studio culture together.',
-    image: '/images/creatox-team-full-studio.webp',
+    image: '/images/team/creatox team image .jpg.jpeg',
     imageAlt: 'The Creatox team together at the Kannur office',
   },
 ];

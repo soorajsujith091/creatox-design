@@ -34,12 +34,35 @@ class CmsController extends Controller {
         $career = is_string($service) && preg_match('/^Career(?: Application)?:/i', $service);
         $phoneRules = $career ? 'nullable|string|max:40' : 'required|string|max:40';
         $data=$request->validate(['name'=>'required|string|max:120','email'=>'required|email|max:254','phone'=>$phoneRules,'service'=>'nullable|string|max:500','message'=>'required|string|max:5000']);
-        DB::table('cms_leads')->insert([...$data,'id'=>(string)Str::uuid(),'status'=>'new','created_at'=>now(),'updated_at'=>now()]);
+        if ($request->hasFile('cv') && !$career) return response()->json(['error'=>'CV uploads are for career applications.'],422);
+        $request->validate(['cv'=>'nullable|file|mimes:pdf|max:2048']);
+        $id=(string)Str::uuid();
+        $cvPath=null;
+        if ($request->hasFile('cv')) {
+            $cvPath=$request->file('cv')->storeAs('career-cvs',$id.'.pdf','local');
+            if (!$cvPath) return response()->json(['error'=>'Unable to store your CV.'],500);
+        }
+        try {
+            DB::table('cms_leads')->insert([...$data,'id'=>$id,'status'=>'new','created_at'=>now(),'updated_at'=>now()]);
+        } catch (\Throwable $error) {
+            if ($cvPath) Storage::disk('local')->delete($cvPath);
+            throw $error;
+        }
         return response()->json(['ok'=>true],201);
     }
     public function index(string $resource) {
         abort_unless(in_array($resource,['posts','leads','media','images','projects','testimonials','logos','team','studio']),404);
-        return DB::table('cms_'.$resource)->orderByDesc('created_at')->limit(500)->get();
+        $records=DB::table('cms_'.$resource)->orderByDesc('created_at')->limit(500)->get();
+        if ($resource==='leads') {
+            $records->each(function ($lead) { $lead->has_cv=Storage::disk('local')->exists('career-cvs/'.$lead->id.'.pdf'); });
+        }
+        return $records;
+    }
+    public function downloadCv(string $id) {
+        abort_unless(Str::isUuid($id) && DB::table('cms_leads')->where('id',$id)->exists(),404);
+        $path='career-cvs/'.$id.'.pdf';
+        abort_unless(Storage::disk('local')->exists($path),404);
+        return Storage::disk('local')->download($path,'CV.pdf',['Content-Type'=>'application/pdf','Cache-Control'=>'private, no-store','X-Content-Type-Options'=>'nosniff']);
     }
     public function save(Request $request, string $resource) {
         if ($resource==='media') {

@@ -1,4 +1,4 @@
-.ip-hero.ip-hero-clients-logos {
+﻿.ip-hero.ip-hero-clients-logos {
   --client-hero-gutter: clamp(20px, 6vw, 120px);
   align-items: center;
   min-height: clamp(580px, 88svh, 860px);

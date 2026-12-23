@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import { CardDeal, type DealCard } from "@/components/ui/card-deal";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -134,3 +134,11 @@ export function PrimePage() {
     </div>
   );
 }
+
+
+
+
+
+
+
+

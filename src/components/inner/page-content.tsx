@@ -5,6 +5,7 @@ import { PageText, PageImage, PageLink } from "@/components/cms/PageContent";
 import { StoryCircles } from "./story-circles";
 import { ReferenceHome } from "@/components/sections/ReferenceHome";
 import { AboutStudioRobot } from "./about-studio-robot";
+import { GoogleReviews } from "./GoogleReviews";
 import { AboutStoryBento } from "./AboutStoryBento";
 import Team01 from "@/components/ui/team-01";
 import { DesignExperienceHero } from "@/components/inner/design-experience-hero";
@@ -226,6 +227,7 @@ export function AboutPage() {
       <AgencyHistory />
       <AgencyPrinciples />
       <AboutStoryBento />
+      <GoogleReviews />
     </div>
   );
 }
@@ -308,6 +310,7 @@ export function CareerPage() {
         image="/images/creatox-careers-studio.jpg"
         className="ip-hero-careers"
         compact
+        action={<div className="careers-hero-actions"><a href="#open-roles" className="careers-hero-primary">Explore open positions <ArrowDown size={17} aria-hidden="true" /></a><a href="/lifecreatox/" className="careers-hero-secondary">Life at Creatox <ArrowUpRight size={17} aria-hidden="true" /></a></div>}
       />
       <CareersBentoShowcase />
     </>

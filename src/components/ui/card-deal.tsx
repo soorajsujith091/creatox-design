@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import "./card-deal.css";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
@@ -468,3 +468,13 @@ export function CardDeal({
 }
 
 export default CardDeal;
+
+
+
+
+
+
+
+
+
+

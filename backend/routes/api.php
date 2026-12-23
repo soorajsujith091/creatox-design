@@ -30,6 +30,7 @@ Route::middleware(CmsAdmin::class)->group(function () {
         $user = User::create($data);
         return response()->json(['name' => $user->name, 'email' => $user->email], 201);
     })->middleware('throttle:10,1');
+    Route::get('/admin/leads/{id}/cv',[CmsController::class,'downloadCv']);
     Route::get('/admin/{resource}',[CmsController::class,'index']);
     Route::post('/admin/{resource}',[CmsController::class,'save']);
 });

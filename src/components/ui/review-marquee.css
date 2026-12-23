@@ -1,0 +1,17 @@
+.review-marquee{margin-top:24px}
+.review-marquee-stage{height:490px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:950px;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+.review-marquee-tilt{display:flex;align-items:center;justify-content:center;gap:16px;width:max-content;transform:rotateX(20deg) rotateY(-10deg) rotateZ(20deg);flex:none}
+.review-marquee-column{width:clamp(210px,20vw,280px);height:1000px;overflow:hidden}
+.review-marquee-track{display:flex;flex-direction:column;gap:16px;animation:review-marquee-scroll 48s linear infinite}
+.review-marquee-column:nth-child(even) .review-marquee-track{animation-direction:reverse}
+.review-marquee-group{display:flex;flex-direction:column;gap:16px;flex:none}
+.review-marquee-stage article{min-height:180px}
+@keyframes review-marquee-scroll{to{transform:translateY(calc((-100% - 16px)/3))}}
+.review-marquee-stage:hover .review-marquee-track{animation-play-state:paused}
+.review-marquee-readable{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.review-marquee-readable:focus-within{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+.review-marquee:has(.review-marquee-readable:focus-within) .review-marquee-stage{display:none}
+@media(max-width:767px),(prefers-reduced-motion:reduce){
+ .review-marquee-stage{display:none}
+ .review-marquee-readable{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+}

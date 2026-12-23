@@ -2956,6 +2956,7 @@ export default function Admin() {
                   <a href={`mailto:${l.email}`}>{l.email}</a> · <span>{l.phone}</span>
                   <p><strong>{l.service || "General enquiry"}</strong></p>
                   <p className="cms-message">{l.message}</p>
+                  {l.has_cv && <a className="cms-reply" href={`/api/cms/leads/${encodeURIComponent(l.id)}/cv/`} download>Download CV (PDF)</a>}
                   <a className="cms-reply" href={`mailto:${l.email}`}>Reply by email ↗</a>
                 </article>
               ))}

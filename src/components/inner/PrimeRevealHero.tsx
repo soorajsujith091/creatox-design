@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
@@ -766,3 +766,4 @@ export function DaylightRevealHero({
 }
 
 export default DaylightRevealHero;
+

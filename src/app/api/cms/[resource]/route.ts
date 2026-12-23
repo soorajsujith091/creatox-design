@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 import { randomUUID } from "node:crypto";
-import { isAdmin, sameOrigin } from "@/lib/cms/server";
+import { configured, isAdmin, laravel, sameOrigin } from "@/lib/cms/server";
 import { imageOverridesFile, readImageOverrides, readLocalImageOverrides } from "@/lib/cms/image-overrides";
 
 export const dynamic = "force-dynamic";
@@ -93,12 +93,16 @@ export async function GET(_: Request, { params }: { params: { resource: string }
   }
 
   if (params.resource === "leads") {
+    const local = process.env.NODE_ENV === "production" ? [] : safeReadJson<LeadItem[]>("src/data/website/leads.json", []);
+    if (!configured()) return NextResponse.json(local);
     try {
-      const p = path.join(process.cwd(), "src/data/website/leads.json");
-      const list = JSON.parse(fs.readFileSync(p, "utf8"));
-      return NextResponse.json(list);
+      const response = await laravel("/admin/leads", {}, true);
+      if (!response.ok) return NextResponse.json({ error: "Unable to load the lead inbox." }, { status: response.status });
+      const remote = await response.json() as LeadItem[];
+      const ids = new Set(remote.map(lead => String(lead.id)));
+      return NextResponse.json([...remote, ...local.filter(lead => !ids.has(String(lead.id)))]);
     } catch {
-      return NextResponse.json([]);
+      return NextResponse.json({ error: "Unable to load the lead inbox." }, { status: 503 });
     }
   }
 
@@ -334,14 +338,17 @@ export async function POST(request: Request, { params }: { params: { resource: s
     try {
       const payload = await request.json();
       const p = path.join(process.cwd(), "src/data/website/leads.json");
-      const list = JSON.parse(fs.readFileSync(p, "utf8")) as LeadItem[];
-
-      const existingIndex = list.findIndex((l) => String(l.id) === String(payload.id));
+      const list = process.env.NODE_ENV === "production" ? [] : safeReadJson<LeadItem[]>("src/data/website/leads.json", []);
+      const existingIndex = list.findIndex(lead => String(lead.id) === String(payload.id));
       if (existingIndex >= 0) {
-        list[existingIndex] = { ...list[existingIndex], ...payload };
+        if (!["new", "contacted", "closed"].includes(payload.status)) return NextResponse.json({error: "Invalid status."}, {status: 400});
+        list[existingIndex] = { ...list[existingIndex], status: payload.status };
         fs.writeFileSync(p, JSON.stringify(list, null, 2), "utf8");
+        return NextResponse.json({ ok: true });
       }
-      return NextResponse.json({ ok: true, leads: list });
+      if (!configured()) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+      const response = await laravel("/admin/leads", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(payload)}, true);
+      return NextResponse.json(await response.json(), {status: response.status});
     } catch (e: unknown) {
       return NextResponse.json({ error: errMsg(e, "Failed to update lead status") }, { status: 500 });
     }

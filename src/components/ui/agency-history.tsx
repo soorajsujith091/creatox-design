@@ -76,7 +76,7 @@ export default function AgencyHistory() {
             {agencyHistory.map((item, index) => <li key={item.year} className={`agency-history-item ${index % 2 ? "is-bottom" : "is-top"}${item.image ? " has-media" : ""}`}>
               <div className="agency-history-copy">
                 {item.image && (
-                  <div className="agency-history-milestone-media">
+                  <div className={`agency-history-milestone-media${item.year === "2027" ? " is-full-image" : ""}`}>
                     <PageImage
                       field={item.year === "2027" ? "bc7148ea8_5" : `bc7148ea8_img_${item.year}`}
                       section="agency history"

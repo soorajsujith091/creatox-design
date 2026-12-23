@@ -28,7 +28,9 @@ yarn-error.log*
 .next-dev-server*.log
 
 # local env files
+/.env
 .env*.local
+/backend/.env
 
 # vercel
 .vercel
@@ -39,4 +41,8 @@ next-env.d.ts
 /.tools/
 /backend/storage/mysql/
 /backend/storage/app/public/uploads/
+/backend/database/creatox_2026_complete_export.sql
+/backend/database/creatox_full_dump.sql
+/src/data/website/leads.json
+/public/videos/NAVODAYA HIGHLIGHTS.mp4
 /docs/LOCAL-CMS-ACCESS.txt

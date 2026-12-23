@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -66,3 +66,5 @@ export function LifeEditorial({ title, description, images }: { title: string; d
     </div>
   );
 }
+
+

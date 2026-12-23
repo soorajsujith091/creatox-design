@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Camera, Film, Images } from "lucide-react";
+import { Camera, Film, Images, Menu, X } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PageImage } from "@/components/cms/PageContent";
@@ -22,9 +22,19 @@ export function LifeEventGallery({ images }: { images: string[] }) {
   const [type, setType] = useState<MediaFilter>("all");
   const grid = useRef<HTMLDivElement>(null);
   const [preview, setPreview] = useState<LifePhotoPreview | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const media = getLifeMedia(images);
   const visible = media.filter(item => (event === "all" || item.event === event) && (type === "all" || item.type === type));
   const eventName = lifeEvents.find(item => item.id === event)?.name;
+  const activeFilterCount = Number(event !== "all") + Number(type !== "all");
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const closeOnEscape = (keyEvent: KeyboardEvent) => {
+      if (keyEvent.key === "Escape") setFiltersOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [filtersOpen]);
   useEffect(() => {
     const element = grid.current;
     if (!element) return;
@@ -59,22 +69,36 @@ export function LifeEventGallery({ images }: { images: string[] }) {
 
   return (
     <div className="life-event-gallery">
-      <div className="life-event-filters" role="group" aria-label="Filter by event">
-        <button type="button" aria-pressed={event === "all"} onClick={() => setEvent("all")}>All events</button>
-        {lifeEvents.map(item => (
-          <button type="button" key={item.id} aria-pressed={event === item.id} onClick={() => setEvent(item.id)}>{item.name}</button>
-        ))}
-      </div>
       <div className="life-event-toolbar">
-        <div className="life-media-filters" role="group" aria-label="Filter by media type">
-          {types.map(({ id, label, Icon }) => (
-            <button key={id} type="button" aria-pressed={type === id} onClick={() => setType(id)}>
-              <Icon size={15} aria-hidden="true" /> {label}
-            </button>
-          ))}
-        </div>
+        <button className="life-filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="life-filter-sidebar" onClick={() => setFiltersOpen(true)}>
+          <Menu size={17} aria-hidden="true" /> Filters
+          {activeFilterCount > 0 && <span className="life-filter-count">{activeFilterCount}</span>}
+        </button>
+        <p className="life-filter-summary">{eventName ?? "All events"} · {types.find(item => item.id === type)?.label}</p>
         <p role="status" aria-live="polite">{visible.length} {visible.length === 1 ? "memory" : "memories"}</p>
       </div>
+      {filtersOpen && <div className="life-filter-layer">
+        <button className="life-filter-backdrop" type="button" aria-label="Close filters" onClick={() => setFiltersOpen(false)} />
+        <aside className="life-filter-sidebar" id="life-filter-sidebar" role="dialog" aria-modal="true" aria-labelledby="life-filter-title">
+          <div className="life-filter-sidebar-head">
+            <div><span className="life-filter-kicker">STUDIO ALBUM</span><h3 id="life-filter-title">Filter memories</h3></div>
+            <button className="life-filter-close" type="button" aria-label="Close filters" onClick={() => setFiltersOpen(false)}><X size={19} /></button>
+          </div>
+          <div className="life-filter-sidebar-group" role="group" aria-label="Filter by event">
+            <h4>Events</h4>
+            <button type="button" aria-pressed={event === "all"} onClick={() => setEvent("all")}>All events</button>
+            {lifeEvents.map(item => <button type="button" key={item.id} aria-pressed={event === item.id} onClick={() => setEvent(item.id)}>{item.name}</button>)}
+          </div>
+          <div className="life-filter-sidebar-group" role="group" aria-label="Filter by media type">
+            <h4>Media</h4>
+            {types.map(({ id, label, Icon }) => <button key={id} type="button" aria-pressed={type === id} onClick={() => setType(id)}><Icon size={15} aria-hidden="true" />{label}</button>)}
+          </div>
+          <div className="life-filter-sidebar-actions">
+            <button type="button" className="life-filter-reset" onClick={() => { setEvent("all"); setType("all"); }}>Clear filters</button>
+            <button type="button" className="life-filter-done" onClick={() => setFiltersOpen(false)}>Show {visible.length} {visible.length === 1 ? "memory" : "memories"}</button>
+          </div>
+        </aside>
+      </div>}
       {visible.length ? (
         <div ref={grid} className="life-photo-grid" key={`${event}-${type}`}>
           {visible.map(item => (

@@ -23,6 +23,8 @@
 .agency-history-copy p{font-size:14px;line-height:1.65;color:#aaa}
 .agency-history-milestone-media{position:relative;width:280px;height:205px;flex-shrink:0;border-radius:14px;overflow:hidden;background:#171717;border:1px solid #ffffff1c}
 .agency-history-milestone-media img{object-fit:cover;object-position:center 20%}
+.agency-history-milestone-media.is-full-image{height:auto;aspect-ratio:16/9;background:#080608}
+.agency-history-milestone-media.is-full-image img{object-fit:contain;object-position:center}
 .agency-history-stem{position:absolute;left:0;width:1px;height:calc(50% - 16px);background:#DC020880}
 .is-top .agency-history-stem{top:16px}.is-bottom .agency-history-stem{top:50%}
 .agency-history-dot{position:absolute;left:-5px;top:calc(50% - 5px);width:11px;height:11px;background:#DC0208;border-radius:50%;box-shadow:0 0 0 5px #DC020815}

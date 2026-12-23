@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
@@ -75,3 +75,7 @@ export function LifeInstagramCarousel({ photos }: { photos: { src: string; label
     </section>
   );
 }
+
+
+
+

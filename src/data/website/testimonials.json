@@ -1,27 +1,27 @@
 [
   {
     "id": 3,
-    "title": "AK Client Story",
+    "title": "Zeeshan Ali (AK Brothers)",
     "videoUrl": "/videos/AK%20Testimonial%20Creatox%20video.mp4"
   },
   {
     "id": 4,
-    "title": "Creatox Client Story",
+    "title": "Nirmal Narayanan(Sunitha Furniture)",
     "videoUrl": "/videos/Creatox%20Testimonial1_1.mp4"
   },
   {
     "id": 5,
-    "title": "BNI Client Story",
+    "title": "Vipin Nambiar(GTH)",
     "videoUrl": "/videos/BNI%20Testimonial%202.mp4"
   },
   {
     "id": 1,
-    "title": "Client Story 01",
+    "title": "Nathasha Sathyan (influencer )",
     "videoUrl": "/videos/client-testimonial-01.mp4"
   },
   {
     "id": 2,
-    "title": "Client Story 02",
+    "title": "jintesh john (jintas learning )",
     "videoUrl": "/videos/client-testimonial-02.mp4"
   }
 ]
